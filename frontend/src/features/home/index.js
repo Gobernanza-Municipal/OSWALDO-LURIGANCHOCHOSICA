@@ -1,0 +1,20 @@
+import { hydrateIcons, initNav, initNewsletter, observeReveals, initCounters, initMediaModal, initManifesto, initMagnets } from '../../core/index.js';
+import { initEjes } from './ejes.js';
+import { initComparador } from './comparador.js';
+import { initReelsPhone } from './multimedia.js';
+import { initEnPantalla } from './enPantalla.js';
+import { initGaleriaSlider } from './galeriaSlider.js';
+
+initNav();
+observeReveals();
+initManifesto();
+initMagnets();
+initCounters();
+initMediaModal();
+initEjes();
+initComparador();
+initReelsPhone();
+initEnPantalla();
+initGaleriaSlider();
+initNewsletter();
+hydrateIcons();

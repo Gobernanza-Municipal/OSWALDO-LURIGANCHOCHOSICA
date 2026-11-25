@@ -1,0 +1,149 @@
+/* Motion & UI Controls: Navbar Frosted Glass, sfDashboardFrameIn, marquee-scroll, Back-to-Top */
+:root {
+  --motion-mech: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --motion-nav: 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+  --nav-glass-dark: rgba(15, 28, 20, 0.88);
+  --btt-forest: #103b15;
+  --btt-cream: #fcf9f0;
+}
+
+/* 1. Top Navigation Bar & Navigation Pill Links (transparente -> vidrio esmerilado oscuro en scroll) */
+#site-header {
+  background-color: transparent !important;
+  border-bottom-color: transparent !important;
+  backdrop-filter: blur(0px);
+  -webkit-backdrop-filter: blur(0px);
+  transition: background-color var(--motion-nav), border-color var(--motion-nav), backdrop-filter var(--motion-nav), box-shadow var(--motion-nav);
+}
+#site-header .nav-link {
+  border-radius: 40px;
+  padding: 7px 14px;
+  transition: color var(--motion-mech), background-color var(--motion-mech), border-color var(--motion-mech);
+}
+#site-header .nav-link::after { left: 14px; right: 14px; bottom: 2px; }
+#site-header .nav-link:hover { background-color: rgba(31, 82, 22, 0.08); }
+
+#site-header.is-scrolled {
+  background-color: var(--nav-glass-dark) !important;
+  border-bottom-color: rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+}
+#site-header.is-scrolled nav > a span span:first-child { color: #ededf3; }
+#site-header.is-scrolled nav > a span span:last-child { color: #c3c3cc; }
+#site-header.is-scrolled .nav-link { color: #ededf3; }
+#site-header.is-scrolled .nav-link:hover,
+#site-header.is-scrolled .nav-link[aria-current="page"] { color: #ffffff; background-color: rgba(255, 255, 255, 0.1); }
+#site-header.is-scrolled #menu-btn { color: #ededf3; border-color: rgba(255, 255, 255, 0.22); background-color: rgba(255, 255, 255, 0.06); }
+
+/* 2. sfDashboardFrameIn — Entrada única para el panel de dashboard/KPIs en el Hero */
+@keyframes sfDashboardFrameIn {
+  from { opacity: 0; transform: translate3d(0, 22px, 0) scale(0.975); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.sf-dashboard-frame {
+  animation: sfDashboardFrameIn 0.65s cubic-bezier(0.4, 0, 0.2, 1) 0.12s both;
+  will-change: transform, opacity;
+}
+
+/* 3. marquee-scroll — Desplazamiento lento y continuo para la tira de logos */
+@keyframes marquee-scroll {
+  from { transform: translate3d(0, 0, 0); }
+  to { transform: translate3d(-50%, 0, 0); }
+}
+.logo-marquee-wrap {
+  overflow: hidden;
+  position: relative;
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.logo-marquee-track {
+  display: flex;
+  align-items: center;
+  gap: 2.5rem;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-scroll 34s linear infinite;
+}
+.logo-marquee-wrap:hover .logo-marquee-track { animation-play-state: paused; }
+.logo-marquee-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  white-space: nowrap;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #546a50;
+  transition: color var(--motion-mech);
+}
+.logo-marquee-item:hover { color: #1f5216; }
+.logo-marquee-dot { width: 6px; height: 6px; border-radius: 9999px; background-color: #97d13f; flex: none; }
+
+/* 4. Back-to-Top Circular Button — Control flotante tras hacer scroll */
+.back-to-top {
+  position: fixed;
+  right: 24px;
+  bottom: 80px;
+  z-index: 45;
+  width: 44px;
+  height: 44px;
+  border-radius: 40px;
+  border: 0;
+  background-color: var(--btt-forest);
+  color: var(--btt-cream);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate3d(0, 12px, 0) scale(0.92);
+  transition: opacity var(--motion-mech), visibility var(--motion-mech), transform var(--motion-mech), background-color var(--motion-mech);
+}
+@media (min-width: 768px) { .back-to-top { bottom: 24px; } }
+.back-to-top.is-visible { opacity: 1; visibility: visible; pointer-events: auto; transform: translate3d(0, 0, 0) scale(1); }
+.back-to-top:hover { background-color: #1f5216; transform: translate3d(0, -2px, 0) scale(1.04); }
+
+/* 5. Glosario (Transparencia): acordeón limpio sin rebote + giro suave de la cruz */
+.glosario-card { transition: border-color 0.24s ease, box-shadow 0.28s ease; }
+.glosario-card.is-open { border-color: rgba(151, 209, 63, 0.65); }
+.glosario-trigger:active { transform: none !important; }
+.glosario-panel { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.32s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.24s ease; }
+.glosario-card.is-open .glosario-panel { grid-template-rows: 1fr; opacity: 1; }
+.glosario-inner { overflow: hidden; min-height: 0; }
+.glosario-cross {
+  transform: rotate(var(--spin, 0deg));
+  transition: transform 0.38s cubic-bezier(0.4, 0, 0.2, 1), color 0.22s ease;
+}
+.glosario-card.is-open .glosario-cross { color: #2e741e; }
+
+/* 6. CTA "Tu pregunta importa" con entrada cinematográfica al scrollear */
+.cta-scroll-banner.reveal {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) scale(0.96);
+  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cta-scroll-banner.reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+
+/* 7. Galería en territorio: desplazamiento vertical arriba/abajo solo en filtro "Todas" */
+@keyframes galSlideUp { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
+@keyframes galSlideDown { from { transform: translate3d(0, -50%, 0); } to { transform: translate3d(0, 0, 0); } }
+.gal-vmarquee {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; height: 540px; overflow: hidden;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0%, #000 7%, #000 93%, transparent 100%);
+}
+@media (min-width: 768px) { .gal-vmarquee { grid-template-columns: repeat(4, minmax(0, 1fr)); height: 620px; } }
+.gal-vcol { overflow: hidden; height: 100%; }
+.gal-vtrack { display: flex; flex-direction: column; gap: 1rem; height: max-content; will-change: transform; animation: galSlideUp var(--dur, 20s) linear infinite; }
+.gal-vcol.is-down .gal-vtrack { animation-name: galSlideDown; }
+.gal-vcol:hover .gal-vtrack { animation-play-state: paused; }
+.gal-tile { flex: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sf-dashboard-frame, .logo-marquee-track, .glosario-card.is-pressing, .gal-vtrack { animation: none !important; }
+  #site-header, #site-header .nav-link, .back-to-top, .glosario-card, .glosario-panel, .glosario-cross, .cta-scroll-banner.reveal { transition: none !important; }
+}

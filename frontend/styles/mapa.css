@@ -1,0 +1,76 @@
+#map { height: 100%; width: 100%; background-color: #E6EFE3; font-family: Inter, sans-serif; }
+#map-wrap { position: relative; z-index: 0; isolation: isolate; }
+
+/* Pines 3D isométricos flotando sobre cada figura 3D del mapa (estilo Canva) */
+.pin3d {
+  display: flex; flex-direction: column; align-items: center; background: none; border: 0; padding: 0; cursor: pointer;
+  transform-origin: bottom center; transition: transform .25s cubic-bezier(.22,1,.36,1);
+}
+.pin3d:hover, .pin3d.is-active { transform: translate3d(0, -6px, 0) scale(1.12); z-index: 20; }
+.pin3d-card {
+  display: flex; align-items: center; gap: 6px; padding: 3px 8px 3px 3px; border-radius: 999px;
+  background: rgba(255, 255, 255, .96); border: 2px solid var(--c);
+  box-shadow: 0 12px 24px -6px rgba(15, 23, 42, .42); backdrop-filter: blur(4px);
+}
+.pin3d-card img { width: 26px; height: 26px; border-radius: 999px; object-fit: cover; flex: none; }
+.pin3d-label { font: 700 10.5px/1 "Plus Jakarta Sans", sans-serif; color: #1E293B; white-space: nowrap; max-width: 110px; overflow: hidden; text-overflow: ellipsis; }
+.pin3d-stem { width: 2px; height: 14px; background: var(--c); }
+.pin3d-dot {
+  width: 12px; height: 12px; border-radius: 999px; background: var(--c); border: 2.5px solid #fff;
+  box-shadow: 0 0 0 4px rgba(38, 88, 19, .24), 0 4px 10px rgba(15, 23, 42, .45);
+}
+
+/* Popup 3D MapLibre con entrada fluida */
+@keyframes popup3DIn {
+  from { opacity: 0; transform: translate3d(0, 14px, 0) scale(0.92); }
+  to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+}
+.maplibregl-popup-content {
+  padding: 0 !important; border-radius: 20px !important; overflow: hidden;
+  box-shadow: 0 24px 50px -12px rgba(15,23,42,.52) !important; border: 1px solid rgba(38,88,19,.14); width: 300px;
+  animation: popup3DIn .32s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+/* Panel izquierdo del mapa: deslizado suave, barra lateral activa y respuesta táctil */
+.map-list-btn {
+  position: relative;
+  transition: background-color .24s ease, transform .24s cubic-bezier(.22, 1, .36, 1), padding-left .24s cubic-bezier(.22, 1, .36, 1);
+}
+.map-list-btn::before {
+  content: ""; position: absolute; left: 0; top: 10px; bottom: 10px; width: 4px; border-radius: 0 4px 4px 0;
+  background: var(--c, #265813); transform: scaleY(0); transform-origin: center;
+  transition: transform .28s cubic-bezier(.22, 1, .36, 1);
+}
+.map-list-btn:hover { transform: translate3d(3px, 0, 0); }
+.map-list-btn[aria-current="true"]::before { transform: scaleY(1); }
+.map-list-btn[aria-current="true"] { padding-left: 1.5rem; }
+
+/* Pulso sutil cuando Orbitar 360° está activo */
+@keyframes orbitPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(100, 149, 82, .55), 0 10px 20px -6px rgba(15,23,42,.3); }
+  50% { box-shadow: 0 0 0 8px rgba(100, 149, 82, 0), 0 10px 20px -6px rgba(15,23,42,.3); }
+}
+.btn-orbit-active { background: #265813 !important; color: #fff !important; animation: orbitPulse 1.8s ease-in-out infinite; }
+.maplibregl-popup-close-button { top: 8px !important; right: 8px !important; width: 28px; height: 28px; border-radius: 999px; background: rgba(255,255,255,.94) !important; color: #265813 !important; font-size: 19px; line-height: 26px; z-index: 5; }
+.popup-photo { position: relative; height: 132px; display: block; overflow: hidden; }
+.popup-photo img { transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.popup-photo:hover img { transform: scale(1.08); }
+.popup-vr-badge { position: absolute; left: 10px; bottom: 10px; background: rgba(15,23,42,.84); color: #E09F3E; border: 1px solid rgba(224,159,62,.5); font: 700 9.5px/1 Inter, sans-serif; letter-spacing: .05em; text-transform: uppercase; padding: 5px 8px; border-radius: 999px; backdrop-filter: blur(4px); }
+.popup-status { position: absolute; left: 10px; top: 10px; font: 700 10.5px/1 Inter, sans-serif; padding: 5px 9px; border-radius: 999px; z-index: 2; }
+.popup-status.ok { background: #D1FAE5; color: #064E3B; }
+.popup-status.wip { background: #FEF3C7; color: #78350F; }
+.popup-body { padding: 14px 16px 16px; }
+.popup-eje { display: flex; align-items: center; gap: 6px; margin: 0; font: 700 10.5px/1.2 Inter, sans-serif; letter-spacing: .05em; text-transform: uppercase; color: #3B7327; }
+.popup-eje .dot { width: 9px; height: 9px; border-radius: 50%; flex: none; }
+.popup-body h3 { margin: 6px 0 4px; font: 800 15.5px/1.25 "Plus Jakarta Sans", sans-serif; color: #265813; }
+.popup-meta-box { margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: #F4F8F2; border: 1px solid #E2ECE0; font-size: 11.5px; color: #1E293B; display: grid; gap: 4px; }
+.popup-reason { margin: 8px 0 0; font-size: 12.5px; color: #334155; }
+.popup-actions { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 12px; padding-top: 10px; border-top: 1px solid #E2E8F0; }
+.popup-vr-btn { display: inline-flex; align-items: center; gap: 6px; background: #265813; color: #fff !important; font: 700 11.5px/1 Inter, sans-serif; padding: 8px 12px; border-radius: 999px; cursor: pointer; border: 0; transition: background .2s, transform .2s; }
+.popup-vr-btn:hover { background: #3B7327; transform: translateY(-1px); }
+.popup-link { font-size: 12px; font-weight: 700; color: #3B7327 !important; }
+
+/* Escenario 3D interactivo del Visor VR */
+.vr-stage { perspective: 1100px; overflow: hidden; }
+.vr-card-3d { transform-style: preserve-3d; transition: transform .18s ease-out; will-change: transform; }
+@media (max-width: 1023px) { .m-hide { display: none !important; } }

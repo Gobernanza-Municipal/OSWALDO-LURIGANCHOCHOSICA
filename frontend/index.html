@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="es-PE" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oswaldo Vargas — Gestión & Visión | Lurigancho-Chosica 2023–2026</title>
+  <meta name="description" content="Sitio personal de Oswaldo Vargas, alcalde de Lurigancho-Chosica (2023–2026). Legado de gestión, mapa de obras, innovación y rendición de cuentas con datos y evidencia.">
+  <meta name="theme-color" content="#1F5216">
+  <link rel="canonical" href="https://oswaldovargas.com/">
+
+  <!-- Open Graph (reemplazar og-cover.jpg por una imagen real de 1200×630) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_PE">
+  <meta property="og:title" content="Oswaldo Vargas — Gestión & Visión">
+  <meta property="og:description" content="Cuatro años de gestión en Lurigancho-Chosica, documentados con obras, datos y evidencia.">
+  <meta property="og:url" content="https://oswaldovargas.com/">
+  <meta property="og:image" content="https://oswaldovargas.com/assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F5216'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' text-anchor='middle' fill='%2397D13F'%3EOV%3C/text%3E%3C/svg%3E">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="src/core/tailwind.config.js"></script>
+
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/components.css">
+  <link rel="stylesheet" href="styles/motion.css">
+  <link rel="stylesheet" href="styles/limon.css?v=202604">
+</head>
+
+<body class="bg-white text-ink antialiased">
+  <a href="#contenido" class="skip-link">Saltar al contenido</a>
+
+  <!-- ============ NAVBAR ============ -->
+  <header id="site-header" class="sticky top-0 z-50 bg-white/90 backdrop-blur border-b border-slate-200/80 transition-shadow">
+    <nav class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 h-[76px] flex items-center justify-between gap-6" aria-label="Navegación principal">
+      <a href="index.html" class="flex items-center gap-3 shrink-0" aria-label="Oswaldo Vargas — Gestión & Visión, ir al inicio">
+        <span class="grid place-items-center h-11 w-11 rounded-xl bg-bosque text-oro-light font-display font-extrabold text-lg" aria-hidden="true">OV</span>
+        <span class="leading-tight">
+          <span class="block font-display font-extrabold text-bosque text-[17px]">Oswaldo Vargas</span>
+          <span class="block text-[12px] font-medium tracking-wide text-muted">Gestión &amp; Visión</span>
+        </span>
+      </a>
+
+      <ul class="hidden xl:flex items-center gap-7">
+        <li><a class="nav-link" href="index.html" aria-current="page">Inicio</a></li>
+        <li><a class="nav-link" href="legado.html">Legado 2023–2026</a></li>
+        <li><a class="nav-link" href="mapa.html">Mapa de Obras</a></li>
+        <li><a class="nav-link" href="innovacion.html">Innovación</a></li>
+        <li><a class="nav-link" href="trayectoria.html">Trayectoria y Prensa</a></li>
+        <li><a class="nav-link" href="transparencia.html">Transparencia</a></li>
+      </ul>
+
+      <div class="flex items-center gap-3">
+        <a href="contacto.html" class="hidden sm:inline-flex items-center gap-2 rounded-full bg-oro px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-[#64961E] transition-colors">
+          Conversemos
+          <svg class="h-4 w-4" data-icon="arrow-right" aria-hidden="true"></svg>
+        </a>
+        <button id="menu-btn" type="button" class="hidden md:grid xl:hidden place-items-center h-11 w-11 rounded-xl border border-slate-200 text-bosque" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menú">
+          <svg class="h-6 w-6" data-icon="menu" aria-hidden="true"></svg>
+        </button>
+      </div>
+    </nav>
+
+    <div id="mobile-menu" class="xl:hidden hidden border-t border-slate-200 bg-white">
+      <ul class="mx-auto max-w-7xl px-4 py-4 grid gap-1">
+        <li><a class="block rounded-lg px-3 py-3 font-semibold text-bosque bg-mist" href="index.html" aria-current="page">Inicio</a></li>
+        <li><a class="block rounded-lg px-3 py-3 font-medium hover:bg-mist" href="legado.html">Legado 2023–2026</a></li>
+        <li><a class="block rounded-lg px-3 py-3 font-medium hover:bg-mist" href="mapa.html">Mapa de Obras</a></li>
+        <li><a class="block rounded-lg px-3 py-3 font-medium hover:bg-mist" href="innovacion.html">Innovación</a></li>
+        <li><a class="block rounded-lg px-3 py-3 font-medium hover:bg-mist" href="trayectoria.html">Trayectoria y Prensa</a></li>
+        <li><a class="block rounded-lg px-3 py-3 font-medium hover:bg-mist" href="transparencia.html">Transparencia</a></li>
+        <li class="pt-2"><a class="block text-center rounded-full bg-oro px-5 py-3 font-semibold text-white" href="contacto.html">Conversemos</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <!-- ============ HERO ============ -->
+    <section class="relative overflow-hidden bg-mist" aria-labelledby="hero-title">
+      <div class="absolute inset-0 bg-dots opacity-60" aria-hidden="true"></div>
+      <div class="absolute -top-40 -right-40 h-[560px] w-[560px] rounded-full bg-territorio-light/20 blur-3xl" aria-hidden="true"></div>
+      <div class="absolute -bottom-48 -left-32 h-[440px] w-[440px] rounded-full bg-oro-light/20 blur-3xl" aria-hidden="true"></div>
+
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-28 lg:pt-20 lg:pb-36 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 reveal">
+          <p class="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-4 py-1.5 text-[13px] font-semibold text-bosque shadow-sm">
+            <span class="h-2 w-2 rounded-full bg-oro" aria-hidden="true"></span>
+            Lurigancho-Chosica • Gestión 2023–2026
+          </p>
+          <h1 id="hero-title" class="mt-6 font-display font-extrabold text-bosque text-4xl sm:text-5xl xl:text-[3.5rem] leading-[1.08]">
+            Una gestión que se mide en <span class="text-territorio">obras, datos</span> y vidas transformadas.
+          </h1>
+          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+            Cuatro años de trabajo en territorio, con tecnología al servicio de los vecinos. Aquí documentamos cada obra, cada cifra y cada decisión, y proyectamos el futuro de Lurigancho-Chosica con la misma transparencia.
+          </p>
+          <div class="mt-9 flex flex-wrap gap-4">
+            <a href="legado.html" class="inline-flex items-center gap-2 rounded-full bg-bosque px-7 py-3.5 font-semibold text-white shadow-soft hover:bg-territorio transition-colors">
+              Explorar Legado <svg class="h-5 w-5" data-icon="arrow-right" aria-hidden="true"></svg>
+            </a>
+            <a href="mapa.html" class="inline-flex items-center gap-2 rounded-full border-2 border-bosque px-7 py-3 font-semibold text-bosque hover:bg-bosque hover:text-white transition-colors">
+              <svg class="h-5 w-5" data-icon="map-pin" aria-hidden="true"></svg> Ver Mapa de Obras
+            </a>
+          </div>
+          <p class="mt-8 flex items-center gap-3 text-sm text-muted">
+            <span class="inline-flex -space-x-2" aria-hidden="true">
+              <span class="h-8 w-8 rounded-full bg-territorio ring-2 ring-mist"></span>
+              <span class="h-8 w-8 rounded-full bg-territorio-light ring-2 ring-mist"></span>
+              <span class="h-8 w-8 rounded-full bg-oro-light ring-2 ring-mist"></span>
+            </span>
+            Obras verificables, georreferenciadas y con rendición de cuentas pública.
+          </p>
+        </div>
+
+        <!-- Retrato + tarjeta flotante -->
+        <div class="lg:col-span-5">
+          <div class="relative mx-auto max-w-md">
+            <div class="hero-photo-halo absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-oro-light/70 via-territorio-light/45 to-territorio/30 rotate-3" aria-hidden="true"></div>
+            <figure class="hero-photo-stage relative overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-territorio to-bosque aspect-[4/5] shadow-soft">
+              <img src="assets/canva_media/imagenes/img_18_1229x922.png" alt="Oswaldo Vargas, Alcalde de Lurigancho-Chosica, junto a vecinos en obra" class="hero-photo-img h-full w-full object-cover object-center" fetchpriority="high" loading="eager" decoding="async">
+              <figcaption class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 via-black/40 to-transparent text-white">
+                <p class="text-xs font-semibold uppercase tracking-wider text-oro-light">Ing. Químico UNI · Más de 20 años de experiencia</p>
+                <p class="mt-1 font-display text-base font-extrabold text-white">Oswaldo Vargas</p>
+                <p class="text-xs text-white/80">Alcalde de Lurigancho-Chosica (2023–2026)</p>
+              </figcaption>
+            </figure>
+
+            <!-- Tarjeta flotante -->
+            <div class="float-y absolute -left-4 sm:-left-12 bottom-10 w-60 rounded-2xl bg-white p-4 shadow-soft border border-slate-100">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Barreras Dinámicas</p>
+              <p class="mt-1 font-display text-3xl font-extrabold text-bosque"><span data-count="90.9" data-decimals="1" data-suffix="%">0%</span></p>
+              <div class="mt-2 h-2 rounded-full bg-slate-100 overflow-hidden" role="progressbar" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100" aria-label="Barreras dinámicas recuperadas">
+                <div class="h-full w-[90.9%] rounded-full bg-gradient-to-r from-territorio-light to-oro-light"></div>
+              </div>
+              <p class="mt-2 text-xs text-muted">20 de 22 operativas (Premio BPGP 2026)</p>
+            </div>
+            <div class="absolute -right-2 sm:-right-8 top-8 rounded-2xl bg-bosque px-4 py-3 text-white shadow-soft">
+              <p class="font-display text-2xl font-extrabold text-oro-light"><span data-count="4" data-suffix=" años">0 años</span></p>
+              <p class="text-xs text-white/80">de gestión en territorio</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BARRA DE IMPACTO (KPIs) ============ -->
+    <section class="relative z-10 -mt-16 lg:-mt-20 px-4 sm:px-6 lg:px-8" aria-labelledby="kpi-title">
+      <h2 id="kpi-title" class="sr-only">Indicadores de impacto de la gestión</h2>
+      <div class="sf-dashboard-frame mx-auto max-w-6xl rounded-3xl bg-white shadow-soft border border-slate-100">
+        <dl class="grid grid-cols-2 lg:grid-cols-4 divide-slate-100 [&>div]:p-6 sm:[&>div]:p-8 divide-x divide-y lg:divide-y-0">
+          <div>
+            <dd class="font-display text-4xl sm:text-5xl font-extrabold text-bosque"><span data-count="91" data-suffix="%">0</span></dd>
+            <dt class="mt-2 text-sm font-medium text-muted">Barreras dinámicas operativas (20 de 22)</dt>
+          </div>
+          <div>
+            <dd class="font-display text-4xl sm:text-5xl font-extrabold text-bosque"><span data-count="53">0</span></dd>
+            <dt class="mt-2 text-sm font-medium text-muted">Intervenciones preventivas en quebradas y río</dt>
+          </div>
+          <div>
+            <dd class="font-display text-4xl sm:text-5xl font-extrabold text-bosque"><span data-count="300000" data-suffix="+">0</span></dd>
+            <dt class="mt-2 text-sm font-medium text-muted">Beneficiarios por puentes La Capitana y modulares</dt>
+          </div>
+          <div>
+            <dd class="font-display text-4xl sm:text-5xl font-extrabold text-bosque"><span data-count="0">0</span></dd>
+            <dt class="mt-2 text-sm font-medium text-muted">Damnificados en zonas intervenidas (2025–2026)</dt>
+          </div>
+        </dl>
+        <div class="h-1.5 rounded-b-3xl bg-gradient-to-r from-bosque via-territorio-light to-oro-light" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ============ TIRA DE LOGOS / RESPALDO INSTITUCIONAL (MARQUEE) ============ -->
+    <section class="mt-10 border-y border-slate-200/80 bg-mist/60 py-5" aria-label="Entidades y reconocimientos que respaldan la gestión">
+      <div class="logo-marquee-wrap mx-auto max-w-7xl">
+        <div class="logo-marquee-track">
+          <span class="logo-marquee-item"><span class="logo-marquee-dot" aria-hidden="true"></span>Ciudadanos al Día (CAD)</span>
+          <span class="logo-marquee-item"><span class="logo-marquee-dot" aria-hidden="true"></span>Premio BPGP 2026</span>
+          <span class="logo-marquee-item"><span class="logo-marquee-dot" aria-hidden="true"></span>Universidad del Pacífico</span>
+          <span class="logo-marquee-item"><span class="logo-marquee-dot" aria-hidden="true"></span>MIDIS · Sello Platinum</span>
+          <span class="logo-marquee-item"><span class="logo-marquee-dot" aria-hidden="true"></span>MEF · Incentivos Municipales</span>
+          <span class="logo-marquee-item"><span class="logo-marquee-dot" aria-hidden="true"></span>Ministerio de Vivienda</span>
+          <span class="logo-marquee-item"><span class="logo-marquee-dot" aria-hidden="true"></span>Autoridad Nacional del Agua (ANA)</span>
+          <span class="logo-marquee-item"><span class="logo-marquee-dot" aria-hidden="true"></span>D.U. N.° 008-2026</span>
+          <span class="logo-marquee-item" aria-hidden="true"><span class="logo-marquee-dot"></span>Ciudadanos al Día (CAD)</span>
+          <span class="logo-marquee-item" aria-hidden="true"><span class="logo-marquee-dot"></span>Premio BPGP 2026</span>
+          <span class="logo-marquee-item" aria-hidden="true"><span class="logo-marquee-dot"></span>Universidad del Pacífico</span>
+          <span class="logo-marquee-item" aria-hidden="true"><span class="logo-marquee-dot"></span>MIDIS · Sello Platinum</span>
+          <span class="logo-marquee-item" aria-hidden="true"><span class="logo-marquee-dot"></span>MEF · Incentivos Municipales</span>
+          <span class="logo-marquee-item" aria-hidden="true"><span class="logo-marquee-dot"></span>Ministerio de Vivienda</span>
+          <span class="logo-marquee-item" aria-hidden="true"><span class="logo-marquee-dot"></span>Autoridad Nacional del Agua (ANA)</span>
+          <span class="logo-marquee-item" aria-hidden="true"><span class="logo-marquee-dot"></span>D.U. N.° 008-2026</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VISIÓN Y MENSAJE DE CIERRE ============ -->
+    <section class="py-24 lg:py-32" aria-labelledby="vision-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="mb-12 flex items-center justify-between gap-4 border-y border-slate-200 py-3.5 text-[11px] font-bold uppercase tracking-[0.2em] text-muted">
+          <span>GESTIÓN <span class="text-bosque">2023–2026</span></span>
+          <span class="hidden sm:inline-flex items-center gap-2 text-bosque">DESLIZA PARA LEER <span class="grid h-5 w-5 place-items-center rounded-full bg-bosque text-[10px] text-white">↓</span></span>
+          <span>LURIGANCHO · CHOSICA</span>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
+        <div class="reveal">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-territorio">Visión y mensaje de cierre</p>
+          <h2 id="vision-title" class="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-bosque leading-tight">Gobernar es dejar capacidades instaladas, no solo obras.</h2>
+          <figure class="mt-8 border-l-4 border-oro pl-6">
+            <svg class="h-8 w-8 text-oro-light" data-icon="quote" aria-hidden="true"></svg>
+            <blockquote class="mt-3 font-display text-xl sm:text-2xl font-bold leading-snug tracking-tight">
+              <p data-scroll-manifesto>«Soy ingeniero químico egresado de la UNI con más de 20 años de experiencia en gestión pública y privada (Sedapal, Gobierno Regional de Lima). En 2023 asumí la alcaldía con la convicción de que gobernar es planificar con rigor técnico, prevenir riesgos ante fenómenos naturales y entregar obras duraderas con total rendición de cuentas.»</p>
+            </blockquote>
+            <figcaption class="mt-4 flex flex-wrap items-center gap-3 text-sm text-muted">
+              <span class="font-semibold text-bosque">Ing. Oswaldo Vargas</span>
+              <span>Alcalde de Lurigancho-Chosica (2023–2026)</span>
+            </figcaption>
+          </figure>
+          <p class="mt-8 text-muted leading-relaxed">Este sitio reúne la evidencia de la gestión para que cualquier vecino, periodista o institución pueda revisarla, compararla y verificarla con información técnica y abierta.</p>
+        </div>
+
+        <div class="reveal" style="transition-delay:.1s">
+          <button type="button" class="group relative block w-full overflow-hidden rounded-3xl aspect-video bg-bosque shadow-soft text-left"
+                  data-media data-title="Conversando con el Alcalde de Chosica: Oswaldo Vargas Cuellar" data-url="https://www.youtube.com/watch?v=tNKAns7iLUU" aria-label="Reproducir entrevista con el Alcalde de Chosica Oswaldo Vargas Cuellar">
+            <img src="assets/canva_media/imagenes/img_35_485x273.png" alt="Entrevista a Oswaldo Vargas Cuellar - En Punto Municipal" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <span class="absolute inset-0 bg-black/25 transition-colors group-hover:bg-black/35" aria-hidden="true"></span>
+            <span class="absolute inset-0 grid place-items-center">
+              <span class="grid place-items-center h-14 w-14 rounded-full bg-white/95 text-bosque shadow-xl transition-transform group-hover:scale-110">
+                <svg class="h-6 w-6 translate-x-0.5" data-icon="play" aria-hidden="true"></svg>
+              </span>
+            </span>
+            <span class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 to-transparent text-white">
+              <span class="block text-xs font-semibold uppercase tracking-wider text-oro-light">Entrevista oficial · YouTube</span>
+              <span class="block font-display text-lg font-bold">Conversando con el Alcalde de Chosica</span>
+            </span>
+          </button>
+          <p class="mt-3 text-sm text-muted">Entrevista en En Punto Municipal sobre la gestión, obras y prevención en Lurigancho-Chosica.</p>
+        </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ EJES DEL LEGADO ============ -->
+    <section id="ejes" class="bg-mist py-24 lg:py-28" aria-labelledby="ejes-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 reveal">
+          <div class="max-w-3xl">
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-territorio">Ejes del legado</p>
+            <h2 id="ejes-title" class="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-bosque">Seis frentes de trabajo, un mismo propósito.</h2>
+            <p class="mt-4 text-lg text-muted">Cada eje agrupa las obras y acciones que cambiaron la vida cotidiana de los vecinos. Explora el detalle, el año y la inversión de cada una.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="ejes-prev" class="grid h-10 w-10 place-items-center rounded-full bg-white text-black shadow-[0_4px_24px_rgba(0,0,0,0.12)] transition-transform hover:scale-105" aria-label="Desplazar ejes a la izquierda">
+              <svg class="h-4 w-4 rotate-180" data-icon="arrow-right" aria-hidden="true"></svg>
+            </button>
+            <button type="button" id="ejes-next" class="grid h-10 w-10 place-items-center rounded-full bg-white text-black shadow-[0_4px_24px_rgba(0,0,0,0.12)] transition-transform hover:scale-105" aria-label="Desplazar ejes a la derecha">
+              <svg class="h-4 w-4" data-icon="arrow-right" aria-hidden="true"></svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="ejes-viewport" class="shop-hitos-viewport mt-10">
+          <ul id="ejes-grid" class="shop-hitos-track"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ANTES Y AHORA ============ -->
+    <section id="antes-ahora" class="py-24 lg:py-32" aria-labelledby="cmp-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl reveal">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-territorio">Antes y ahora</p>
+          <h2 id="cmp-title" class="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-bosque">¿Qué cambió? Desliza y compara.</h2>
+          <p class="mt-4 text-lg text-muted">Obras emblemáticas con su estado previo, su resultado final y el impacto medible para los vecinos.</p>
+        </div>
+
+        <div class="mt-10 flex flex-wrap gap-3" role="tablist" aria-label="Seleccionar obra" id="cmp-tabs"></div>
+
+        <div class="mt-8 grid md:grid-cols-12 gap-6 lg:gap-8 items-stretch">
+          <div class="md:col-span-7 lg:col-span-8 flex flex-col">
+            <div class="cmp md:aspect-auto md:flex-1 md:min-h-[360px]" id="cmp">
+              <div id="cmp-after" class="absolute inset-0"></div>
+              <div id="cmp-before" class="absolute inset-0" style="clip-path: inset(0 50% 0 0)"></div>
+              <span class="absolute left-4 top-4 z-[3] rounded-full bg-black/60 px-3 py-1 text-xs font-semibold tracking-wide text-white">ANTES</span>
+              <span class="absolute right-4 top-4 z-[3] rounded-full bg-bosque/90 px-3 py-1 text-xs font-semibold tracking-wide text-white">AHORA</span>
+              <div class="cmp-handle" id="cmp-handle" style="left:50%">
+                <span class="cmp-knob"><svg class="h-5 w-5" data-icon="arrows-h" aria-hidden="true"></svg></span>
+              </div>
+              <input id="cmp-range" type="range" min="0" max="100" value="50" aria-label="Deslizar para comparar el antes y el ahora">
+            </div>
+            <p class="mt-3 text-sm text-muted" id="cmp-caption"></p>
+          </div>
+
+          <aside class="md:col-span-5 lg:col-span-4 flex flex-col justify-between rounded-3xl bg-bosque p-6 lg:p-7 text-white shadow-soft" aria-live="polite" aria-labelledby="cmp-aside-title">
+            <div>
+              <h3 id="cmp-aside-title" class="font-display text-xl font-extrabold text-oro-light">¿Qué cambió?</h3>
+              <p class="mt-1 font-display text-lg font-bold" id="cmp-name"></p>
+              <p class="mt-1 text-sm text-white/75 flex items-center gap-2"><svg class="h-4 w-4 shrink-0" data-icon="map-pin" aria-hidden="true"></svg><span id="cmp-place"></span></p>
+              <dl class="mt-5 grid grid-cols-1 sm:grid-cols-3 md:grid-cols-1 gap-3" id="cmp-stats"></dl>
+            </div>
+            <div class="mt-5 pt-4 border-t border-white/10">
+              <p class="text-xs text-white/70">Ficha técnica y especificaciones de obra verificadas.</p>
+              <a href="legado.html" class="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-oro-light hover:underline">Ver todas las obras <svg class="h-4 w-4" data-icon="arrow-right" aria-hidden="true"></svg></a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ INFOGRAFÍAS: PREMIO A LAS BUENAS PRÁCTICAS 2026 ============ -->
+    <section id="infografias" class="heavy-section-deferred bg-white py-24 lg:py-28 border-t border-slate-100" aria-labelledby="info-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl reveal">
+          <p class="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-4 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">
+            ★ Reconocimiento Oficial
+          </p>
+          <h2 id="info-title" class="mt-4 font-display text-3xl sm:text-4xl font-extrabold text-bosque">
+            DATOS: Así se preparó Chosica frente a los huaicos
+          </h2>
+          <p class="mt-2 text-base font-semibold text-territorio">
+            Premio a las Buenas Prácticas en Gestión Pública 2026 · Municipalidad de Lurigancho-Chosica
+          </p>
+          <p class="mt-4 text-lg text-muted">
+            Los resultados de la estrategia de prevención y recuperación de defensas que blindó al distrito ante el Fenómeno El Niño:
+          </p>
+        </div>
+
+        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <!-- Tarjeta 1: 90.91% -->
+          <article class="reveal flex flex-col justify-between rounded-3xl border border-slate-200 bg-gradient-to-b from-mist to-white p-7 shadow-card">
+            <div>
+              <span class="inline-block rounded-full bg-territorio/10 px-3 py-1 text-xs font-bold text-territorio">Gestión de Riesgos</span>
+              <p class="mt-4 font-display text-4xl sm:text-5xl font-extrabold text-bosque"><span data-count="90.91" data-decimals="2" data-suffix=" %">0 %</span></p>
+              <h3 class="mt-2 font-display text-lg font-bold text-ink">Barreras dinámicas recuperadas</h3>
+              <p class="mt-3 text-sm leading-relaxed text-muted">
+                <strong>20 de las 22 barreras</strong> volvieron a funcionar tras estar años guardadas en almacén de Santa Eulalia, oficializadas por el D.U. N.° 008-2026.
+              </p>
+            </div>
+            <div class="mt-6 border-t border-slate-200/60 pt-4 text-xs font-medium text-territorio">
+              Yanacoto, Quirio, La Ronda, Chacrasana y Sr. de los Milagros
+            </div>
+          </article>
+
+          <!-- Tarjeta 2: 53 Intervenciones -->
+          <article class="reveal flex flex-col justify-between rounded-3xl border border-slate-200 bg-gradient-to-b from-mist to-white p-7 shadow-card" style="transition-delay:80ms">
+            <div>
+              <span class="inline-block rounded-full bg-bosque/10 px-3 py-1 text-xs font-bold text-bosque">Acción Preventiva</span>
+              <p class="mt-4 font-display text-4xl sm:text-5xl font-extrabold text-bosque"><span data-count="53">0</span></p>
+              <h3 class="mt-2 font-display text-lg font-bold text-ink">Intervenciones preventivas</h3>
+              <p class="mt-3 text-sm leading-relaxed text-muted">
+                <strong>24 intervenciones en quebradas críticas</strong> y <strong>29 en el cauce del río Rímac</strong> con defensas ribereñas y descolmatación continua.
+              </p>
+            </div>
+            <div class="mt-6 border-t border-slate-200/60 pt-4 text-xs font-medium text-bosque">
+              Trabajo articulado con ANA y el Gobierno Central
+            </div>
+          </article>
+
+          <!-- Tarjeta 3: 0 Damnificados -->
+          <article class="reveal flex flex-col justify-between rounded-3xl border border-emerald-200 bg-gradient-to-b from-emerald-50/50 to-white p-7 shadow-card" style="transition-delay:160ms">
+            <div>
+              <span class="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">Protección Humana</span>
+              <p class="mt-4 font-display text-4xl sm:text-5xl font-extrabold text-emerald-800"><span data-count="0">0</span></p>
+              <h3 class="mt-2 font-display text-lg font-bold text-ink">Personas damnificadas</h3>
+              <p class="mt-3 text-sm leading-relaxed text-muted">
+                En las zonas intervenidas durante las temporadas de lluvias de <strong>2025 y 2026</strong>. Tampoco se registraron personas heridas ni fallecidas en esas zonas.
+              </p>
+            </div>
+            <div class="mt-6 border-t border-emerald-100 pt-4 text-xs font-medium text-emerald-800">
+              Vidas y viviendas protegidas ante huaicos
+            </div>
+          </article>
+
+          <!-- Tarjeta 4: Beneficiarios -->
+          <article class="reveal flex flex-col justify-between rounded-3xl border border-slate-200 bg-gradient-to-b from-mist to-white p-7 shadow-card" style="transition-delay:240ms">
+            <div>
+              <span class="inline-block rounded-full bg-oro/10 px-3 py-1 text-xs font-bold text-amber-900">Población Objetivo</span>
+              <div class="mt-4 flex items-center gap-2 text-bosque">
+                <svg class="h-10 w-10 text-territorio" data-icon="users" aria-hidden="true"></svg>
+                <span class="font-display text-2xl font-extrabold text-bosque">Distrito Seguro</span>
+              </div>
+              <h3 class="mt-2 font-display text-lg font-bold text-ink">¿A quiénes benefició?</h3>
+              <p class="mt-3 text-sm leading-relaxed text-muted">
+                A los miles de vecinos de las zonas intervenidas expuestas directamente a huaicos e inundaciones en quebradas de alta pendiente.
+              </p>
+            </div>
+            <div class="mt-6 border-t border-slate-200/60 pt-4 text-xs font-medium text-muted">
+              Ficha de postulación Premio BPGP 2026
+            </div>
+          </article>
+        </div>
+
+        <!-- Evidencia Visual: Infografía Las Praderas + Reconocimientos Oficiales -->
+        <div class="mt-14 grid gap-6 lg:grid-cols-12 reveal">
+          <figure class="lg:col-span-7 overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-card">
+            <div class="praderas-scene reveal">
+              <img src="assets/canva_media/imagenes/img_17_clean.png" alt="Infografía Chosica en Cifras: ¿Qué cambió en Las Praderas? Más de 4,600 vecinos beneficiados y S/ 6.78 millones de inversión" class="block w-full h-auto object-cover" loading="lazy">
+              <img src="assets/canva_media/imagenes/img_17_clean.png" alt="" aria-hidden="true" class="praderas-sky-real">
+              <img src="assets/canva_media/imagenes/img_17_clean.png" alt="" aria-hidden="true" class="praderas-tree praderas-tree-right" style="--dur:3.8s;--del:0s">
+              <img src="assets/canva_media/imagenes/img_17_clean.png" alt="" aria-hidden="true" class="praderas-tree praderas-tree-mid" style="--dur:4.4s;--del:-1.2s">
+              <img src="assets/canva_media/imagenes/img_17_clean.png" alt="" aria-hidden="true" class="praderas-tree praderas-tree-left" style="--dur:4.1s;--del:-2.0s">
+              <img src="assets/canva_media/imagenes/img_17_clean.png" alt="" aria-hidden="true" class="praderas-tree praderas-tree-back" style="--dur:4.6s;--del:-.7s">
+              <img src="assets/canva_media/imagenes/img_17_clean.png" alt="" aria-hidden="true" class="praderas-tree praderas-plant-r" style="--dur:3.6s;--del:-.5s">
+              <img src="assets/canva_media/imagenes/img_17_clean.png" alt="" aria-hidden="true" class="praderas-tree praderas-plant-l" style="--dur:3.9s;--del:-1.6s">
+              <div class="praderas-sky" aria-hidden="true">
+                <span class="praderas-bird" style="top:24%;--dur:17s;--del:-2s"><svg width="18" height="8" viewBox="0 0 24 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8Q7 1 12 6Q17 1 22 8"/></svg></span>
+                <span class="praderas-bird" style="top:38%;--dur:21s;--del:-9s"><svg width="14" height="7" viewBox="0 0 24 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8Q7 1 12 6Q17 1 22 8"/></svg></span>
+                <span class="praderas-bird" style="top:16%;--dur:25s;--del:-15s"><svg width="12" height="6" viewBox="0 0 24 10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 8Q7 1 12 6Q17 1 22 8"/></svg></span>
+              </div>
+              <img src="assets/canva_media/imagenes/img_17_1600x900.png" alt="" aria-hidden="true" class="praderas-reveal praderas-rev-pistas">
+              <img src="assets/canva_media/imagenes/img_17_1600x900.png" alt="" aria-hidden="true" class="praderas-reveal praderas-rev-veredas">
+              <img src="assets/canva_media/imagenes/img_17_1600x900.png" alt="" aria-hidden="true" class="praderas-reveal praderas-rev-areas">
+              <span class="praderas-leaf" style="left:89%;top:32%;background:#eab308;--dur:6.2s;--del:0s" aria-hidden="true"></span>
+              <span class="praderas-leaf" style="left:93%;top:27%;background:#65a30d;--dur:7.1s;--del:-2.3s" aria-hidden="true"></span>
+              <span class="praderas-leaf" style="left:84%;top:41%;background:#84cc16;--dur:5.8s;--del:-4.1s" aria-hidden="true"></span>
+              <span class="praderas-leaf" style="left:36%;top:37%;background:#4d7c0f;--dur:6.8s;--del:-1.5s" aria-hidden="true"></span>
+            </div>
+            <figcaption class="p-5 border-t border-slate-100">
+              <p class="text-xs font-bold uppercase tracking-wider text-territorio">Chosica en Cifras · Infografía oficial</p>
+              <p class="mt-1 font-display text-lg font-extrabold text-bosque">¿Qué cambió en Las Praderas? — Cerro Camote</p>
+              <p class="mt-1 text-sm text-muted">Más de 4,600 vecinos beneficiados con S/ 6,78 millones de inversión en pistas, veredas y áreas verdes (Fuente: Ministerio de Vivienda, 2026).</p>
+            </figcaption>
+          </figure>
+
+          <div class="lg:col-span-5 grid gap-6">
+            <figure class="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-card">
+              <img src="assets/canva_media/imagenes/img_15_1152x864.png" alt="Oswaldo Vargas y equipo municipal recibiendo el Premio 2026 Buenas Prácticas en Gestión Pública de Ciudadanos al Día" class="w-full aspect-[16/10] object-cover" loading="lazy">
+              <figcaption class="p-4">
+                <p class="font-display text-base font-extrabold text-bosque">Premio 2026 Buenas Prácticas en Gestión Pública</p>
+                <p class="text-xs text-muted mt-0.5">Ciudadanos al Día (CAD) y Universidad del Pacífico — Prevención en Lurigancho-Chosica.</p>
+              </figcaption>
+            </figure>
+
+            <div class="grid grid-cols-2 gap-4">
+              <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+                <img src="assets/canva_media/imagenes/img_07_1434x956.png" alt="Premio Nacional Sello Municipal Nivel Platinum - MIDIS" class="w-full aspect-[4/3] object-cover" loading="lazy">
+                <figcaption class="p-3">
+                  <p class="font-display text-xs font-extrabold text-bosque">Sello Municipal Platinum</p>
+                  <p class="text-[11px] text-muted">Reconocimiento MIDIS</p>
+                </figcaption>
+              </figure>
+              <figure class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+                <img src="assets/canva_media/imagenes/img_12_864x864.png" alt="3er año consecutivo cumpliendo Programa de Incentivos a la Mejora de la Gestión Municipal MEF" class="w-full aspect-[4/3] object-cover" loading="lazy">
+                <figcaption class="p-3">
+                  <p class="font-display text-xs font-extrabold text-bosque">Incentivos MEF (3er año)</p>
+                  <p class="text-[11px] text-muted">Metas 1, 2 y 5 cumplidas</p>
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <!-- Panel de Confianza y Reconocimientos estilo Orvante Trust -->
+        <div class="trust-panel reveal mt-14 p-7 sm:p-10 lg:p-12">
+          <div class="grid gap-8 lg:grid-cols-12 items-center">
+            <div class="relative lg:col-span-5">
+              <span class="trust-glass-tile -top-3 right-2 hidden sm:grid" aria-hidden="true">✦</span>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-oro-light">Respaldo Institucional</p>
+              <h3 class="mt-3 font-display text-3xl sm:text-4xl font-extrabold leading-tight">Reconocido por entidades nacionales y vecinos.</h3>
+              <p class="mt-4 text-sm leading-relaxed text-white/75">Resultados auditados por Ciudadanos al Día (CAD), el MIDIS, el Ministerio de Economía y Finanzas (MEF) y el Ministerio de Vivienda.</p>
+            </div>
+            <div class="grid gap-4 sm:grid-cols-2 lg:col-span-7">
+              <div class="trust-card rounded-2xl bg-white/95 p-6 text-ink">
+                <div class="flex -space-x-2">
+                  <img src="assets/canva_media/imagenes/img_02_1008x568.png" alt="" class="h-10 w-10 rounded-full object-cover ring-2 ring-white">
+                  <img src="assets/canva_media/imagenes/img_03_1008x568.png" alt="" class="h-10 w-10 rounded-full object-cover ring-2 ring-white">
+                  <img src="assets/canva_media/imagenes/img_15_1152x864.png" alt="" class="h-10 w-10 rounded-full object-cover ring-2 ring-white">
+                  <img src="assets/canva_media/imagenes/img_18_1229x922.png" alt="" class="h-10 w-10 rounded-full object-cover ring-2 ring-white">
+                </div>
+                <p class="mt-5 font-display text-4xl font-extrabold text-bosque"><span data-count="300" data-suffix="K+">0</span></p>
+                <p class="mt-1 text-sm font-semibold text-muted">Vecinos beneficiados con obras viales y prevención</p>
+              </div>
+              <div class="trust-card rounded-2xl border border-white/15 bg-white/10 p-6 text-white backdrop-blur">
+                <span class="inline-flex items-center gap-1.5 rounded-full border border-oro-light/40 bg-oro-light/15 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-oro-light">★ Premio BPGP 2026</span>
+                <p class="mt-4 font-display text-4xl font-extrabold text-white"><span data-count="3" data-suffix="×">0</span></p>
+                <p class="mt-1 text-sm font-semibold text-white/85">Años consecutivos cumpliendo metas del MEF + Sello Platinum MIDIS</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MULTIMEDIA EN TERRITORIO ============ -->
+    <section id="multimedia" class="heavy-section-deferred bg-mist py-24 lg:py-28 overflow-x-clip" aria-labelledby="media-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <!-- Encabezado centrado estilo Pinterest/Canva -->
+        <div class="mx-auto max-w-2xl text-center reveal">
+          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-territorio">Chosica Rewind · TikTok Oficial</p>
+          <h2 id="media-title" class="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-bosque">¿Reconoces este lugar? La gestión en replay.</h2>
+          <p class="mt-4 text-base sm:text-lg text-muted">Dale play y revive los momentos más compartidos de Oswaldo Vargas en TikTok. ¿En cuál de estos videos reconoces tu barrio?</p>
+          <div class="mt-6 flex flex-wrap justify-center gap-3">
+            <a href="https://www.tiktok.com/@oswaldovargasoficial" rel="noopener" target="_blank" class="inline-flex items-center gap-2 rounded-full bg-bosque px-7 py-3 text-sm font-semibold text-white shadow-soft hover:bg-territorio">
+              Ver los videos en @oswaldovargasoficial ▶️
+            </a>
+          </div>
+        </div>
+
+        <div class="mt-14 reveal">
+          <!-- Escenario 5 tarjetas idéntico a Pinterest: 2 izq + iPhone central + 2 der -->
+          <div class="phone-stage">
+            <div id="reel-flank-left" class="hidden lg:flex items-center gap-4"></div>
+
+            <!-- iPhone central con los 2 badges inclinados superpuestos -->
+            <div class="relative flex justify-center">
+              <div class="hidden sm:block phone-kpi-pill phone-kpi-left">
+                <p class="font-display text-2xl font-extrabold text-bosque leading-none"><span data-count="248" data-suffix="+">248+</span></p>
+                <p class="mt-1 text-[11px] font-semibold text-territorio">Vecinos compartiendo</p>
+              </div>
+              <div class="hidden sm:block phone-kpi-pill phone-kpi-right">
+                <p class="font-display text-2xl font-extrabold text-bosque leading-none"><span data-count="90.9" data-decimals="1" data-suffix="%">90.9%</span></p>
+                <p class="mt-1 text-[11px] font-semibold text-territorio">Barreras recuperadas</p>
+              </div>
+              <div class="phone" role="group" aria-label="Chosica Rewind - Videos verticales en iPhone">
+                <span class="phone-btn phone-btn-action" aria-hidden="true"></span>
+                <span class="phone-btn phone-btn-vol1" aria-hidden="true"></span>
+                <span class="phone-btn phone-btn-vol2" aria-hidden="true"></span>
+                <span class="phone-btn phone-btn-power" aria-hidden="true"></span>
+                <div class="phone-screen-wrap">
+                  <div class="phone-statusbar" aria-hidden="true">
+                    <span>9:41</span>
+                    <span class="phone-island"></span>
+                    <span class="flex items-center gap-1.5">
+                      <svg class="h-3 w-3.5" viewBox="0 0 16 12" fill="currentColor"><rect x="0" y="8" width="2.5" height="4" rx=".8"/><rect x="4" y="6" width="2.5" height="6" rx=".8"/><rect x="8" y="3.5" width="2.5" height="8.5" rx=".8"/><rect x="12" y="1" width="2.5" height="11" rx=".8"/></svg>
+                      <span class="inline-flex h-2.5 w-5 items-center rounded-[3px] border border-white/80 p-[1.5px]"><span class="h-full w-full rounded-[1px] bg-white"></span></span>
+                    </span>
+                  </div>
+                  <div class="phone-screen" id="reel-feed" tabindex="0" aria-label="Videos verticales: arrastra de derecha a izquierda para cambiar"></div>
+                  <div class="phone-bottom-nav" aria-hidden="true">
+                    <span>Inicio</span><span>Explorar</span><span class="rounded-md bg-white px-2.5 py-0.5 text-xs font-extrabold text-black">+</span><span>Chosica</span><span>Perfil</span>
+                  </div>
+                  <span class="phone-home-bar" aria-hidden="true"></span>
+                </div>
+              </div>
+              <!-- Botones solo flechas al costado derecho fuera del teléfono -->
+              <div class="ml-3 sm:ml-4 flex flex-col justify-center gap-3 self-center z-20">
+                <button type="button" id="reel-prev" class="grid h-11 w-11 place-items-center rounded-full border border-slate-300 bg-white/95 text-bosque shadow-md backdrop-blur hover:border-bosque hover:bg-bosque hover:text-white" aria-label="Video anterior" title="Anterior">
+                  <svg class="h-5 w-5 -rotate-90 lg:rotate-180" data-icon="arrow-right" aria-hidden="true"></svg>
+                </button>
+                <button type="button" id="reel-next" class="grid h-11 w-11 place-items-center rounded-full border border-slate-300 bg-white/95 text-bosque shadow-md backdrop-blur hover:border-bosque hover:bg-bosque hover:text-white" aria-label="Video siguiente" title="Siguiente">
+                  <svg class="h-5 w-5 rotate-90 lg:rotate-0" data-icon="arrow-right" aria-hidden="true"></svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="reel-flank-right" class="hidden lg:flex items-center gap-4"></div>
+          </div>
+
+          <div class="mt-10 flex flex-col items-center text-center">
+            <div id="reel-list" class="flex flex-wrap justify-center gap-2 max-w-4xl"></div>
+          </div>
+        </div>
+
+        <!-- En pantalla -->
+        <div class="mt-24">
+          <div class="flex flex-wrap items-end justify-between gap-4 reveal">
+            <div>
+              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-bosque">En pantalla</h3>
+              <p class="mt-2 text-muted">Entrevistas, reportajes y rendiciones de cuentas completas.</p>
+            </div>
+            <a href="trayectoria.html#prensa" class="inline-flex items-center gap-2 text-sm font-semibold text-territorio hover:underline">Ir a la sala de prensa <svg class="h-4 w-4" data-icon="arrow-right" aria-hidden="true"></svg></a>
+          </div>
+          <div id="screen-grid" class="mt-8 grid gap-6 lg:grid-cols-3 reveal"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GALERÍA AUTOMATIZADA EN TERRITORIO ============ -->
+    <section id="galeria-home" class="heavy-section-deferred bg-white py-24 lg:py-28 border-t border-slate-100" aria-labelledby="gal-home-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-wrap items-end justify-between gap-4 reveal">
+          <div class="max-w-2xl">
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-territorio">Galería fotográfica</p>
+            <h2 id="gal-home-title" class="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-bosque">Obras, inauguraciones y vecinos en acción.</h2>
+            <p class="mt-3 text-lg text-muted">Explora el registro fotográfico real en alta definición. Pasa el cursor para pausar o haz clic en cualquier foto para ampliarla.</p>
+          </div>
+          <a href="trayectoria.html#galeria" class="inline-flex items-center gap-2 rounded-full bg-bosque px-6 py-3 text-sm font-semibold text-white hover:bg-territorio transition-colors">
+            Abrir álbum completo <svg class="h-4 w-4" data-icon="arrow-right" aria-hidden="true"></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="mt-12 grid gap-4 reveal">
+        <div class="marquee-wrap">
+          <div id="gal-marquee-1" class="marquee-track"></div>
+        </div>
+        <div class="marquee-wrap">
+          <div id="gal-marquee-2" class="marquee-track reverse"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BANNER INNOVACIÓN Y GOBERNANZA ============ -->
+    <section class="px-4 sm:px-6 lg:px-8 py-24 lg:py-28" aria-labelledby="innov-title">
+      <div class="relative mx-auto max-w-7xl overflow-hidden rounded-[2rem] bg-bosque px-8 py-14 sm:px-14 sm:py-16 shadow-soft">
+        <div class="absolute inset-0 bg-grid-dark" aria-hidden="true"></div>
+        <div class="absolute -right-24 -top-24 h-80 w-80 rounded-full bg-territorio-light/40 blur-3xl" aria-hidden="true"></div>
+        <div class="relative grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-8">
+            <p class="text-sm font-semibold uppercase tracking-[0.18em] text-oro-light">Innovación y gobernanza</p>
+            <h2 id="innov-title" class="mt-3 font-display text-3xl sm:text-4xl font-extrabold text-white leading-tight">Un municipio que decide con datos y atiende con tecnología.</h2>
+            <p class="mt-4 max-w-2xl text-lg text-white/80">Georreferenciación de obras, trámites digitales y una mirada responsable sobre la inteligencia artificial aplicada a gobiernos locales.</p>
+            <ul class="mt-6 flex flex-wrap gap-2" aria-label="Temas">
+              <li class="rounded-full border border-white/25 px-4 py-1.5 text-sm font-medium text-white">Datos abiertos</li>
+              <li class="rounded-full border border-white/25 px-4 py-1.5 text-sm font-medium text-white">Georreferenciación</li>
+              <li class="rounded-full border border-white/25 px-4 py-1.5 text-sm font-medium text-white">Trámites digitales</li>
+              <li class="rounded-full border border-white/25 px-4 py-1.5 text-sm font-medium text-white">IA para gobiernos locales</li>
+            </ul>
+          </div>
+          <div class="lg:col-span-4 lg:justify-self-end">
+            <a href="innovacion.html" class="inline-flex items-center gap-2 rounded-full bg-oro-light px-8 py-4 font-semibold text-bosque hover:bg-white transition-colors">
+              Conocer la agenda <svg class="h-5 w-5" data-icon="arrow-right" aria-hidden="true"></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="bg-[#0F2A1F] text-white/80" aria-labelledby="footer-title">
+    <h2 id="footer-title" class="sr-only">Pie de página</h2>
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-10 sm:py-12 grid grid-cols-1 gap-8 sm:grid-cols-2 md:grid-cols-12 md:gap-8 lg:gap-10 items-start">
+      <div class="sm:col-span-2 md:col-span-5">
+        <a href="index.html" class="flex items-center gap-3" aria-label="Oswaldo Vargas, ir al inicio">
+          <span class="grid place-items-center h-11 w-11 rounded-xl bg-white/10 text-oro-light font-display font-extrabold text-lg" aria-hidden="true">OV</span>
+          <span class="font-display font-extrabold text-white text-lg">Oswaldo Vargas</span>
+        </a>
+        <p class="mt-4 text-sm leading-relaxed">Alcalde de Lurigancho-Chosica (2023–2026). Ingeniero Químico UNI con más de 20 años de experiencia pública y privada (Sedapal, GORE Lima). Gestión orientada a obras de impacto, prevención de riesgos y rendición de cuentas.</p>
+        <ul class="mt-5 flex flex-wrap gap-2" aria-label="Redes sociales">
+          <li><a class="inline-block rounded-full border border-white/20 px-3.5 py-1.5 text-sm hover:bg-white/10" href="#" rel="noopener" target="_blank">Facebook</a></li>
+          <li><a class="inline-block rounded-full border border-white/20 px-3.5 py-1.5 text-sm hover:bg-white/10" href="#" rel="noopener" target="_blank">Instagram</a></li>
+          <li><a class="inline-block rounded-full border border-white/20 px-3.5 py-1.5 text-sm hover:bg-white/10" href="#" rel="noopener" target="_blank">TikTok</a></li>
+          <li><a class="inline-block rounded-full border border-white/20 px-3.5 py-1.5 text-sm hover:bg-white/10" href="#" rel="noopener" target="_blank">YouTube</a></li>
+          <li><a class="inline-block rounded-full border border-white/20 px-3.5 py-1.5 text-sm hover:bg-white/10" href="#" rel="noopener" target="_blank">X</a></li>
+        </ul>
+      </div>
+
+      <nav class="sm:col-span-1 md:col-span-3" aria-label="Mapa del sitio">
+        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-oro-light">Mapa del sitio</h3>
+        <ul class="mt-4 grid grid-cols-2 gap-x-4 gap-y-2.5 sm:grid-cols-1 text-sm">
+          <li><a class="hover:text-white hover:underline" href="index.html">Inicio</a></li>
+          <li><a class="hover:text-white hover:underline" href="legado.html">Legado 2023–2026</a></li>
+          <li><a class="hover:text-white hover:underline" href="mapa.html">Mapa de Obras</a></li>
+          <li><a class="hover:text-white hover:underline" href="innovacion.html">Innovación</a></li>
+          <li><a class="hover:text-white hover:underline" href="trayectoria.html">Trayectoria y Prensa</a></li>
+          <li><a class="hover:text-white hover:underline" href="transparencia.html">Transparencia</a></li>
+          <li><a class="hover:text-white hover:underline" href="contacto.html">Conversemos</a></li>
+        </ul>
+      </nav>
+
+      <div class="sm:col-span-1 md:col-span-4">
+        <h3 class="font-display text-sm font-bold uppercase tracking-wider text-oro-light">Novedades</h3>
+        <p class="mt-4 text-sm leading-relaxed">Recibe avances de obras, informes y convocatorias a eventos vecinales.</p>
+        <form id="newsletter" class="mt-4" action="/api/newsletter" method="POST" novalidate>
+          <label for="nl-email" class="sr-only">Correo electrónico</label>
+          <div class="flex flex-wrap gap-2">
+            <input id="nl-email" name="email" type="email" required autocomplete="email" placeholder="tu@correo.com"
+                   class="min-w-[160px] flex-1 rounded-full border border-white/20 bg-white/10 px-4 py-2.5 text-sm text-white placeholder:text-white/60 focus:border-oro-light focus:outline-none">
+            <button type="submit" class="shrink-0 rounded-full bg-oro-light px-5 py-2.5 text-sm font-semibold text-bosque hover:bg-white transition-colors">Suscribirme</button>
+          </div>
+          <div class="mt-3 space-y-1.5 text-xs text-white/80">
+            <label class="flex cursor-pointer items-start gap-2">
+              <input id="nl-terms" name="acceptTerms" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/40 text-oro-light focus:ring-oro-light">
+              <span>Acepto los <a href="legal.html#terminos" class="font-semibold text-oro-light underline hover:text-white">Términos y Condiciones</a>.</span>
+            </label>
+            <label class="flex cursor-pointer items-start gap-2">
+              <input id="nl-privacy" name="acceptPrivacy" type="checkbox" required class="mt-0.5 h-4 w-4 shrink-0 rounded border-white/40 text-oro-light focus:ring-oro-light">
+              <span>Autorizo el tratamiento de mis datos según la <a href="legal.html#privacidad" class="font-semibold text-oro-light underline hover:text-white">Política de Privacidad</a>.</span>
+            </label>
+          </div>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
+          <p id="nl-msg" class="mt-2 min-h-[1.25rem] text-sm" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+
+    <div class="border-t border-white/10">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-8 text-xs leading-relaxed text-white/70">
+        <p class="rounded-xl border border-white/15 bg-white/5 p-4 text-[13px] text-white/85">
+          <strong class="text-white">Sitio web personal e independiente.</strong> Este sitio es administrado por Oswaldo Vargas a título personal y no constituye el portal institucional de la Municipalidad Distrital de Lurigancho-Chosica. Para trámites y servicios oficiales, utilice los canales institucionales del municipio.
+        </p>
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+          <p>© <span id="year">2026</span> Oswaldo Vargas. Todos los derechos reservados.</p>
+          <p><a href="legal.html#terminos" class="hover:underline">Términos y condiciones</a> · <a href="legal.html#privacidad" class="hover:underline">Política de privacidad</a> · <a href="legal.html#arco" class="hover:underline">Derechos ARCO</a> · <a href="legal.html#aviso" class="hover:underline">Aviso legal</a></p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ============ MODAL DE VIDEO ============ -->
+  <dialog id="media-modal" closedby="any" aria-labelledby="modal-title">
+    <div class="overflow-hidden rounded-2xl bg-white shadow-2xl">
+      <div class="flex items-center justify-between gap-4 border-b border-slate-200 px-5 py-3">
+        <h2 id="modal-title" class="font-display text-base font-bold text-bosque truncate">Video</h2>
+        <button type="button" id="modal-close" class="grid h-10 w-10 place-items-center rounded-full hover:bg-mist" aria-label="Cerrar video">
+          <svg class="h-5 w-5" data-icon="x" aria-hidden="true"></svg>
+        </button>
+      </div>
+      <div id="modal-body" class="aspect-video bg-slate-900"></div>
+    </div>
+  </dialog>
+
+  <dialog id="lightbox" closedby="any" aria-labelledby="lb-title">
+    <div class="overflow-hidden rounded-3xl bg-white shadow-2xl">
+      <div class="flex items-center justify-between gap-4 px-5 py-3.5 border-b border-slate-100">
+        <div>
+          <h3 id="lb-title" class="font-display font-bold text-bosque text-base">Foto</h3>
+          <p id="lb-meta" class="text-xs text-muted"></p>
+        </div>
+        <button type="button" id="lb-close" class="grid h-10 w-10 place-items-center rounded-full hover:bg-mist" aria-label="Cerrar foto">
+          <svg class="h-5 w-5" data-icon="x" aria-hidden="true"></svg>
+        </button>
+      </div>
+      <div id="lb-img" class="aspect-[16/10] bg-slate-950"></div>
+    </div>
+  </dialog>
+
+  <script type="module" src="src/features/home/index.js"></script>
+</body>
+</html>

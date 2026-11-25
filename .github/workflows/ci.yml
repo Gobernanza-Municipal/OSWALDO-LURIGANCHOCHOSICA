@@ -1,0 +1,20 @@
+name: CI — Calidad, SEO y Zero God-Files
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Auditar límite Zero God-Files (<= 200 líneas)
+        run: npm run audit:lines
+      - name: Ejecutar suite automatizada (SEO, @shared y API Legal)
+        run: npm test

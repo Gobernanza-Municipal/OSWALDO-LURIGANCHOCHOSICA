@@ -1,0 +1,7 @@
+{
+  "name": "@ov/shared",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "author": "Ricardo Alonso Rodriguez Malaver (DNI: 74909613)"
+}

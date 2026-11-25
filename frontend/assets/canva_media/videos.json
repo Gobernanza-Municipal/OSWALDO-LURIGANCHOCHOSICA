@@ -1,0 +1,92 @@
+{
+  "source_canva_design": "https://www.canva.com/design/DAHbUUKoIOU/DtkvQUWi5OrVh6n43efGGw/edit",
+  "extracted_at": "2026-11-23",
+  "tiktok_oficial": [
+    {
+      "id": "7707448466808524040",
+      "account": "@oswaldovargasoficial",
+      "url": "https://www.tiktok.com/@oswaldovargasoficial/video/7707448466808524040",
+      "embed_url": "https://www.tiktok.com/player/v1/7707448466808524040"
+    },
+    {
+      "id": "7703737784921623816",
+      "account": "@oswaldovargasoficial",
+      "url": "https://www.tiktok.com/@oswaldovargasoficial/video/7703737784921623816",
+      "embed_url": "https://www.tiktok.com/player/v1/7703737784921623816"
+    },
+    {
+      "id": "7701847924577160469",
+      "account": "@oswaldovargasoficial",
+      "url": "https://www.tiktok.com/@oswaldovargasoficial/video/7701847924577160469",
+      "embed_url": "https://www.tiktok.com/player/v1/7701847924577160469"
+    },
+    {
+      "id": "7701726124342103304",
+      "account": "@oswaldovargasoficial",
+      "url": "https://www.tiktok.com/@oswaldovargasoficial/video/7701726124342103304",
+      "embed_url": "https://www.tiktok.com/player/v1/7701726124342103304"
+    },
+    {
+      "id": "7701493808747334919",
+      "account": "@oswaldovargasoficial",
+      "url": "https://www.tiktok.com/@oswaldovargasoficial/video/7701493808747334919",
+      "embed_url": "https://www.tiktok.com/player/v1/7701493808747334919"
+    },
+    {
+      "id": "7700727671155739912",
+      "account": "@oswaldovargasoficial",
+      "url": "https://www.tiktok.com/@oswaldovargasoficial/video/7700727671155739912",
+      "embed_url": "https://www.tiktok.com/player/v1/7700727671155739912"
+    },
+    {
+      "id": "7699986125552618770",
+      "account": "@oswaldovargasoficial",
+      "url": "https://www.tiktok.com/@oswaldovargasoficial/video/7699986125552618770",
+      "embed_url": "https://www.tiktok.com/player/v1/7699986125552618770"
+    },
+    {
+      "id": "7692182534578294024",
+      "account": "@oswaldovargasoficial",
+      "url": "https://www.tiktok.com/@oswaldovargasoficial/video/7692182534578294024",
+      "embed_url": "https://www.tiktok.com/player/v1/7692182534578294024"
+    }
+  ],
+  "youtube": [
+    {
+      "id": "nzJj4FElpWU",
+      "title": "\"El cambio climático empeoró todo\": ¿Está lista Chosica para afrontar la temporada de lluvia?",
+      "channel": "Latina Noticias",
+      "url": "https://www.youtube.com/watch?v=nzJj4FElpWU",
+      "embed_url": "https://www.youtube-nocookie.com/embed/nzJj4FElpWU"
+    },
+    {
+      "id": "tNKAns7iLUU",
+      "title": "Conversando con el Alcalde de Chosica; Oswaldo Vargas Cuellar.",
+      "channel": "En Punto Municipal - Oficial",
+      "url": "https://www.youtube.com/watch?v=tNKAns7iLUU",
+      "embed_url": "https://www.youtube-nocookie.com/embed/tNKAns7iLUU"
+    }
+  ],
+  "dailymotion": [
+    {
+      "id": "x9xoumi",
+      "title": "Alcalde de Chosica pide al Gobierno declarar en emergencia su distrito por lluvias: \"Tenemos 12 puntos críticos\"",
+      "url": "https://www.dailymotion.com/video/x9xoumi",
+      "embed_url": "https://geo.dailymotion.com/player.html?video=x9xoumi"
+    },
+    {
+      "id": "xbkfbwu",
+      "title": "Alerta por riesgo de activación de quebradas y huaicos en Chosica",
+      "url": "https://www.dailymotion.com/video/xbkfbwu",
+      "embed_url": "https://geo.dailymotion.com/player.html?video=xbkfbwu"
+    }
+  ],
+  "prensa_externa": [
+    {
+      "source": "ATV Noticias",
+      "date": "2024-01-05",
+      "title": "Alcalde de Chosica por nulas medidas de seguridad de puentes por crecida del río",
+      "url": "https://www.atv.pe/noticia/alcalde-de-chosica-por-nulas-medidas-de-seguridad-de-puentes-por-crecida-del-rio-la-responsabilidad-es-compartida-con-el-mtc/"
+    }
+  ]
+}

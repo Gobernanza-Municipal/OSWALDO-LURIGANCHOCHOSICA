@@ -1,0 +1,19 @@
+{
+  "name": "oswaldovargas-sitio",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Sitio web oficial de Oswaldo Vargas - Gestión y Visión (Topología A Modular)",
+  "author": "Ricardo Alonso Rodriguez Malaver (DNI: 74909613)",
+  "homepage": "https://github.com/ROMA147258",
+  "workspaces": [
+    "packages/*",
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "node backend/server.js",
+    "test": "node --test tests/*.test.js",
+    "audit:lines": "node backend/src/core/config/auditLines.js"
+  }
+}
