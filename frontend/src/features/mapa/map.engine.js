@@ -2,8 +2,9 @@ import { esc } from '/shared/index.js';
 import { MAP_CATS, MAP_CENTRO } from './map.data.js';
 import { buildObras3DGeoJSON } from './map.3dmodels.js';
 import { createThreeObrasLayer } from './map.three.layer.js';
+import { createBaseMapStyle } from './map.tiles.js';
 
-export function createMapEngine({ onSelectObra } = {}) {
+export function createMapEngine({ onSelectObra, tileProvider = 'carto', tileKey = '' } = {}) {
   const map = new maplibregl.Map({
     container: 'map',
     center: [MAP_CENTRO[1], MAP_CENTRO[0]],
@@ -12,18 +13,7 @@ export function createMapEngine({ onSelectObra } = {}) {
     bearing: -20,
     maxPitch: 75,
     antialias: true,
-    style: {
-      version: 8,
-      sources: {
-        osm: {
-          type: 'raster',
-          tiles: ['https://tile.openstreetmap.org/{z}/{x}/{y}.png'],
-          tileSize: 256,
-          attribution: '&copy; OpenStreetMap contributors'
-        }
-      },
-      layers: [{ id: 'osm-base', type: 'raster', source: 'osm' }]
-    }
+    style: createBaseMapStyle(tileProvider, tileKey)
   });
 
   map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-right');
