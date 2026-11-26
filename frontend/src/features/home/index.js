@@ -1,9 +1,10 @@
-import { hydrateIcons, initNav, initNewsletter, observeReveals, initCounters, initMediaModal, initManifesto, initMagnets } from '../../core/index.js';
-import { initEjes } from './ejes.js';
-import { initComparador } from './comparador.js';
-import { initReelsPhone } from './multimedia.js';
-import { initEnPantalla } from './enPantalla.js';
-import { initGaleriaSlider } from './galeriaSlider.js';
+import { hydrateIcons, initNav, initNewsletter, observeReveals, initCounters, initMediaModal, initManifesto, initMagnets } from '../../core/index.js?v=20261126';
+import { initEjes } from './ejes.js?v=20261126';
+import { initComparador } from './comparador.js?v=20261126';
+import { initReelsPhone } from './multimedia.js?v=20261126';
+import { initEnPantalla } from './enPantalla.js?v=20261126';
+import { initGaleriaSlider } from './galeriaSlider.js?v=20261126';
+import { initBpgpWidget, initLassieTransitions } from './bpgpWidget.js?v=20261126';
 
 initNav();
 observeReveals();
@@ -13,6 +14,8 @@ initCounters();
 initMediaModal();
 initEjes();
 initComparador();
+initBpgpWidget();
+initLassieTransitions();
 initReelsPhone();
 initEnPantalla();
 initGaleriaSlider();

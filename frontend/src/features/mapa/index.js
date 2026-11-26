@@ -1,8 +1,9 @@
 import { esc, norm, fmtM, debounce, throttle } from '/shared/index.js';
-import { hydrateIcons, initNav, initNewsletter, reduceMotion, animateMultiNumbers } from '../../core/index.js';
-import { MAP_CATS, MAP_OBRAS } from './map.data.js';
-import { createMapEngine } from './map.engine.js';
-import { initVrModal } from './map.vrModal.js';
+import { hydrateIcons, initNav, initNewsletter, reduceMotion, animateMultiNumbers } from '../../core/index.js?v=20261126c';
+import { MAP_CATS, MAP_OBRAS } from './map.data.js?v=20261126c';
+import { createMapEngine } from './map.engine.js?v=20261126c';
+import { initVrModal } from './map.vrModal.js?v=20261126c';
+import { initCoordPicker } from './map.coords.js?v=20261126c';
 
 initNav();
 initVrModal();
@@ -18,9 +19,12 @@ const list = document.getElementById('list');
 const count = document.getElementById('count');
 const empty = document.getElementById('empty');
 
+let coordPicker = { isActive: () => false };
 const engine = createMapEngine({
-  onSelectObra: (id) => select(id, { fly: true, scrollList: true })
+  onSelectObra: (id) => select(id, { fly: true, scrollList: true }),
+  isCoordMode: () => coordPicker.isActive()
 });
+coordPicker = initCoordPicker(engine.map);
 
 const sectores = [...new Set(MAP_OBRAS.map((o) => o.sector))].sort((a, b) => a.localeCompare(b, 'es'));
 selSector.innerHTML = '<option value="todos">Todos los sectores</option>' + sectores.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
@@ -124,6 +128,21 @@ const setTab = (t) => {
   if (isMap) setTimeout(() => engine.map.resize(), 60);
 };
 
+const btn3d = document.getElementById('btn-3d');
+const btn2d = document.getElementById('btn-2d');
+const syncDimBtns = (on3d) => {
+  [[btn3d, on3d], [btn2d, !on3d]].forEach(([b, active]) => {
+    if (!b) return;
+    b.setAttribute('aria-pressed', String(active));
+    b.classList.toggle('bg-bosque', active);
+    b.classList.toggle('text-white', active);
+    b.classList.toggle('bg-white/95', !active);
+    b.classList.toggle('text-bosque', !active);
+  });
+};
+
+btn3d?.addEventListener('click', () => syncDimBtns(engine.set3D(true)));
+btn2d?.addEventListener('click', () => syncDimBtns(engine.set3D(false)));
 inputQ.addEventListener('input', debounce(() => { state.q = inputQ.value; update(); }, 180));
 selSector.addEventListener('change', () => { state.sector = selSector.value; update(); });
 selAnio.addEventListener('change', () => { state.anio = selAnio.value; update(); });
@@ -133,10 +152,6 @@ document.getElementById('reset').addEventListener('click', () => {
   inputQ.value = ''; selSector.value = 'todos'; selAnio.value = 'todos'; engine.closePopup(); update();
 });
 document.getElementById('recenter')?.addEventListener('click', () => engine.fit(filtered()));
-document.getElementById('btn-3d')?.addEventListener('click', (e) => {
-  const on = engine.toggle3D();
-  e.currentTarget.textContent = on ? '3D Activo' : 'Vista 2D';
-});
 document.getElementById('btn-orbit')?.addEventListener('click', (e) => {
   const on = engine.toggleOrbit();
   e.currentTarget.textContent = on ? 'Detener 360°' : 'Orbitar 360°';

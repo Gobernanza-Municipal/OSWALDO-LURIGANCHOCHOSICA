@@ -70,6 +70,19 @@
 .popup-vr-btn:hover { background: #3B7327; transform: translateY(-1px); }
 .popup-link { font-size: 12px; font-weight: 700; color: #3B7327 !important; }
 
+/* Modo selector de coordenadas: cursor fino (retícula 1px de alta precisión) */
+#map.is-coord-mode,
+#map.is-coord-mode .maplibregl-canvas-container,
+#map.is-coord-mode .maplibregl-canvas {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='25' height='25' viewBox='0 0 25 25'%3E%3Cline x1='12.5' y1='0' x2='12.5' y2='9.5' stroke='%230F172A' stroke-width='1'/%3E%3Cline x1='12.5' y1='15.5' x2='12.5' y2='25' stroke='%230F172A' stroke-width='1'/%3E%3Cline x1='0' y1='12.5' x2='9.5' y2='12.5' stroke='%230F172A' stroke-width='1'/%3E%3Cline x1='15.5' y1='12.5' x2='25' y2='12.5' stroke='%230F172A' stroke-width='1'/%3E%3Ccircle cx='12.5' cy='12.5' r='1.3' fill='%23DC2626'/%3E%3C/svg%3E") 12 12, crosshair !important;
+}
+.coord-pin {
+  display: grid; place-items: center; width: 22px; height: 22px; border-radius: 999px;
+  background: #DC2626; color: #fff; border: 2px solid #fff;
+  font: 700 10.5px/1 Inter, sans-serif; box-shadow: 0 4px 10px rgba(15, 23, 42, .45);
+  pointer-events: none;
+}
+
 /* Escenario 3D interactivo del Visor VR */
 .vr-stage { perspective: 1100px; overflow: hidden; }
 .vr-card-3d { transform-style: preserve-3d; transition: transform .18s ease-out; will-change: transform; }

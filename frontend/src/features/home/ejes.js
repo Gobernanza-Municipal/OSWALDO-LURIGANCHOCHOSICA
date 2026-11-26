@@ -1,5 +1,5 @@
 import { esc, EJES_CATALOGO } from '/shared/index.js';
-import { hydrateIcons, initShopDeck } from '../../core/index.js';
+import { hydrateIcons, initShopDeck } from '../../core/index.js?v=20261126';
 
 export function initEjes() {
   const grid = document.getElementById('ejes-grid');

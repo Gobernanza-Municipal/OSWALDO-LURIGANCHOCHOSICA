@@ -11,4 +11,4 @@ export { initLegalBanner, printAuthorSignature } from './legalBanner.js';
 export { initBottomNav } from './bottomNav.js';
 export { initBackToTop } from './backToTop.js';
 export { initMotionFX } from './motionFX.js';
-export { initShopDeck } from './shopDeck.js';
+export { initShopDeck } from './shopDeck.js?v=20261126';

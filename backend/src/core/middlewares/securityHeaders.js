@@ -9,8 +9,8 @@ export function applySecurityHeaders(res, ext, isImmutableAsset) {
     res.setHeader('Cache-Control', 'no-store');
   } else if (isImmutableAsset) {
     res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
-  } else if (ext === '.html') {
-    res.setHeader('Cache-Control', 'no-cache');
+  } else if (ext === '.html' || ext === '.js' || ext === '.mjs' || ext === '.css') {
+    res.setHeader('Cache-Control', 'no-cache, must-revalidate');
   } else {
     res.setHeader('Cache-Control', 'public, max-age=3600');
   }

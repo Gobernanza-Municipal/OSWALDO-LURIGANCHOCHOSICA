@@ -29,6 +29,7 @@
   <link rel="stylesheet" href="styles/components.css">
   <link rel="stylesheet" href="styles/motion.css">
   <link rel="stylesheet" href="styles/limon.css?v=202604">
+  <link rel="stylesheet" href="styles/lassie-bpgp.css">
 </head>
 
 <body class="bg-white text-ink antialiased">
@@ -86,62 +87,85 @@
       <div class="absolute -top-40 -right-40 h-[560px] w-[560px] rounded-full bg-territorio-light/20 blur-3xl" aria-hidden="true"></div>
       <div class="absolute -bottom-48 -left-32 h-[440px] w-[440px] rounded-full bg-oro-light/20 blur-3xl" aria-hidden="true"></div>
 
-      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-14 pb-28 lg:pt-20 lg:pb-36 grid lg:grid-cols-12 gap-12 items-center">
-        <div class="lg:col-span-7 reveal">
+      <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-12 pb-28 lg:pt-16 lg:pb-36 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 reveal">
           <p class="inline-flex items-center gap-2 rounded-full bg-white border border-slate-200 px-4 py-1.5 text-[13px] font-semibold text-bosque shadow-sm">
             <span class="h-2 w-2 rounded-full bg-oro" aria-hidden="true"></span>
             Lurigancho-Chosica • Gestión 2023–2026
           </p>
-          <h1 id="hero-title" class="mt-6 font-display font-extrabold text-bosque text-4xl sm:text-5xl xl:text-[3.5rem] leading-[1.08]">
-            Una gestión que se mide en <span class="text-territorio">obras, datos</span> y vidas transformadas.
+          <h1 id="hero-title" class="mt-5 font-display font-extrabold text-bosque text-4xl sm:text-5xl xl:text-[3.4rem] leading-[1.08]">
+            Chosica, <span class="text-territorio">la gestión se ve</span> en tu barrio.
           </h1>
-          <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
-            Cuatro años de trabajo en territorio, con tecnología al servicio de los vecinos. Aquí documentamos cada obra, cada cifra y cada decisión, y proyectamos el futuro de Lurigancho-Chosica con la misma transparencia.
+          <p class="mt-5 max-w-2xl text-lg leading-relaxed text-muted">
+            Una gestión que se mide en obras, datos y vidas transformadas. Cuatro años de trabajo en territorio con tecnología al servicio de los vecinos, prevención ante huaicos y rendición de cuentas pública.
           </p>
-          <div class="mt-9 flex flex-wrap gap-4">
+          <div class="mt-8 flex flex-wrap items-center gap-4">
+            <a href="mapa.html" class="inline-flex items-center gap-2.5 rounded-full bg-oro-light px-7 py-3.5 font-display font-extrabold text-bosque shadow-soft hover:bg-[#86c22f] transition-colors">
+              <svg class="h-5 w-5" data-icon="map-pin" aria-hidden="true"></svg> Explora tu zona <svg class="h-5 w-5" data-icon="arrow-right" aria-hidden="true"></svg>
+            </a>
             <a href="legado.html" class="inline-flex items-center gap-2 rounded-full bg-bosque px-7 py-3.5 font-semibold text-white shadow-soft hover:bg-territorio transition-colors">
               Explorar Legado <svg class="h-5 w-5" data-icon="arrow-right" aria-hidden="true"></svg>
             </a>
-            <a href="mapa.html" class="inline-flex items-center gap-2 rounded-full border-2 border-bosque px-7 py-3 font-semibold text-bosque hover:bg-bosque hover:text-white transition-colors">
-              <svg class="h-5 w-5" data-icon="map-pin" aria-hidden="true"></svg> Ver Mapa de Obras
-            </a>
+            <button type="button" data-hero-sketch-replay class="inline-flex items-center gap-2 rounded-full border border-bosque/25 bg-white/90 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-bosque shadow-sm hover:border-bosque hover:bg-white">
+              ✦ Ver trazos → color
+            </button>
           </div>
-          <p class="mt-8 flex items-center gap-3 text-sm text-muted">
+          <p class="mt-7 flex items-center gap-3 text-sm text-muted">
             <span class="inline-flex -space-x-2" aria-hidden="true">
               <span class="h-8 w-8 rounded-full bg-territorio ring-2 ring-mist"></span>
               <span class="h-8 w-8 rounded-full bg-territorio-light ring-2 ring-mist"></span>
               <span class="h-8 w-8 rounded-full bg-oro-light ring-2 ring-mist"></span>
             </span>
-            Obras verificables, georreferenciadas y con rendición de cuentas pública.
+            <span><strong class="text-bosque">Abre el mapa:</strong> obras verificables, georreferenciadas por sector y con evidencia real.</span>
           </p>
         </div>
 
-        <!-- Retrato + tarjeta flotante -->
-        <div class="lg:col-span-5">
-          <div class="relative mx-auto max-w-md">
-            <div class="hero-photo-halo absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-oro-light/70 via-territorio-light/45 to-territorio/30 rotate-3" aria-hidden="true"></div>
-            <figure class="hero-photo-stage relative overflow-hidden rounded-[1.75rem] bg-gradient-to-b from-territorio to-bosque aspect-[4/5] shadow-soft">
-              <img src="assets/canva_media/imagenes/img_18_1229x922.png" alt="Oswaldo Vargas, Alcalde de Lurigancho-Chosica, junto a vecinos en obra" class="hero-photo-img h-full w-full object-cover object-center" fetchpriority="high" loading="eager" decoding="async">
-              <figcaption class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-black/80 via-black/40 to-transparent text-white">
-                <p class="text-xs font-semibold uppercase tracking-wider text-oro-light">Ing. Químico UNI · Más de 20 años de experiencia</p>
-                <p class="mt-1 font-display text-base font-extrabold text-white">Oswaldo Vargas</p>
-                <p class="text-xs text-white/80">Alcalde de Lurigancho-Chosica (2023–2026)</p>
-              </figcaption>
-            </figure>
+        <!-- Escenario Hero Canva: Panel Completo "Chosica, la gestión se ve en tu barrio" (Trazos -> Full Color) -->
+        <div class="lg:col-span-6">
+          <div class="relative mx-auto max-w-2xl" data-lassie-morph>
+            <div class="hero-photo-halo absolute -inset-3 rounded-[2.25rem] bg-gradient-to-br from-oro-light/70 via-territorio-light/45 to-territorio/30 rotate-2" aria-hidden="true"></div>
 
-            <!-- Tarjeta flotante -->
-            <div class="float-y absolute -left-4 sm:-left-12 bottom-10 w-60 rounded-2xl bg-white p-4 shadow-soft border border-slate-100">
-              <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Barreras Dinámicas</p>
-              <p class="mt-1 font-display text-3xl font-extrabold text-bosque"><span data-count="90.9" data-decimals="1" data-suffix="%">0%</span></p>
-              <div class="mt-2 h-2 rounded-full bg-slate-100 overflow-hidden" role="progressbar" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100" aria-label="Barreras dinámicas recuperadas">
-                <div class="h-full w-[90.9%] rounded-full bg-gradient-to-r from-territorio-light to-oro-light"></div>
+            <div class="hero-chosica-card relative aspect-[734/328] w-full" data-hero-sketch-stage>
+              <!-- Capa 1: Panel completo en trazos arquitectónicos -->
+              <img src="assets/canva_media/imagenes/hero_portada_chosica.png"
+                   alt=""
+                   aria-hidden="true"
+                   class="hero-sketch-layer">
+              <!-- Capa 2: Apertura circular a Full Color del panel completo (Fondo Chosica + Oswaldo Vargas integrado) -->
+              <img src="assets/canva_media/imagenes/hero_portada_chosica.png"
+                   alt="Chosica, la gestión se ve en tu barrio — Ing. Oswaldo Vargas con casco blanco y pulgar arriba"
+                   class="hero-color-layer"
+                   fetchpriority="high" loading="eager" decoding="async">
+
+              <!-- Enlace interactivo sobre todo el panel / botón "Explora tu zona ->" para abrir el mapa -->
+              <a href="mapa.html"
+                 class="absolute inset-0 z-10 rounded-[2rem] focus:outline-none focus-visible:ring-4 focus-visible:ring-oro-light"
+                 aria-label="Chosica, la gestión se ve en tu barrio — Explora tu zona y abre el mapa de obras">
+                <span class="sr-only">Explora tu zona — Abrir el mapa de obras</span>
+              </a>
+            </div>
+
+            <!-- Badge flotante superior: Abre el mapa -->
+            <a href="mapa.html" class="hero-abre-mapa-pill absolute -right-2 sm:-right-5 -top-5 z-20 inline-flex items-center gap-2 rounded-2xl bg-bosque px-4 py-2.5 text-white shadow-soft border border-oro-light/40 hover:bg-territorio transition-colors">
+              <span class="grid h-7 w-7 place-items-center rounded-full bg-oro-light text-bosque font-extrabold text-xs">↗</span>
+              <span>
+                <span class="block font-display text-xs font-extrabold uppercase tracking-wider text-oro-light">Abre el mapa</span>
+                <span class="block text-[11px] text-white/85">Toca el panel o explora tu zona</span>
+              </span>
+            </a>
+
+            <!-- Tarjeta flotante inferior: 90.91% Premio BPGP 2026 -->
+            <a href="#infografias" class="float-y absolute -left-2 sm:-left-6 -bottom-8 z-20 w-64 rounded-2xl bg-white p-3.5 shadow-soft border border-slate-100 hover:border-oro-light transition-colors">
+              <div class="flex items-center justify-between">
+                <p class="text-[11px] font-semibold uppercase tracking-wider text-muted">Barreras Dinámicas</p>
+                <span class="rounded-full bg-oro-light/25 px-2 py-0.5 text-[10px] font-extrabold text-bosque">★ BPGP 2026</span>
               </div>
-              <p class="mt-2 text-xs text-muted">20 de 22 operativas (Premio BPGP 2026)</p>
-            </div>
-            <div class="absolute -right-2 sm:-right-8 top-8 rounded-2xl bg-bosque px-4 py-3 text-white shadow-soft">
-              <p class="font-display text-2xl font-extrabold text-oro-light"><span data-count="4" data-suffix=" años">0 años</span></p>
-              <p class="text-xs text-white/80">de gestión en territorio</p>
-            </div>
+              <p class="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-bosque"><span data-count="90.91" data-decimals="2" data-suffix="%">0%</span></p>
+              <div class="mt-1.5 h-2 rounded-full bg-slate-100 overflow-hidden" role="progressbar" aria-valuenow="91" aria-valuemin="0" aria-valuemax="100" aria-label="Barreras dinámicas recuperadas">
+                <div class="h-full w-[90.91%] rounded-full bg-gradient-to-r from-territorio-light to-oro-light"></div>
+              </div>
+              <p class="mt-1 text-xs text-muted">20 de 22 operativas · Ver widget ganador ↓</p>
+            </a>
           </div>
         </div>
       </div>
@@ -310,87 +334,150 @@
       </div>
     </section>
 
-    <!-- ============ INFOGRAFÍAS: PREMIO A LAS BUENAS PRÁCTICAS 2026 ============ -->
+    <!-- ============ INFOGRAFÍAS: PREMIO A LAS BUENAS PRÁCTICAS 2026 (WIDGET ORBITAL PIN 338966309472305541) ============ -->
     <section id="infografias" class="heavy-section-deferred bg-white py-24 lg:py-28 border-t border-slate-100" aria-labelledby="info-title">
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl reveal">
-          <p class="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-4 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">
-            ★ Reconocimiento Oficial
-          </p>
-          <h2 id="info-title" class="mt-4 font-display text-3xl sm:text-4xl font-extrabold text-bosque">
-            DATOS: Así se preparó Chosica frente a los huaicos
-          </h2>
-          <p class="mt-2 text-base font-semibold text-territorio">
-            Premio a las Buenas Prácticas en Gestión Pública 2026 · Municipalidad de Lurigancho-Chosica
-          </p>
-          <p class="mt-4 text-lg text-muted">
-            Los resultados de la estrategia de prevención y recuperación de defensas que blindó al distrito ante el Fenómeno El Niño:
-          </p>
-        </div>
 
-        <div class="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <!-- Tarjeta 1: 90.91% -->
-          <article class="reveal flex flex-col justify-between rounded-3xl border border-slate-200 bg-gradient-to-b from-mist to-white p-7 shadow-card">
-            <div>
-              <span class="inline-block rounded-full bg-territorio/10 px-3 py-1 text-xs font-bold text-territorio">Gestión de Riesgos</span>
-              <p class="mt-4 font-display text-4xl sm:text-5xl font-extrabold text-bosque"><span data-count="90.91" data-decimals="2" data-suffix=" %">0 %</span></p>
-              <h3 class="mt-2 font-display text-lg font-bold text-ink">Barreras dinámicas recuperadas</h3>
-              <p class="mt-3 text-sm leading-relaxed text-muted">
-                <strong>20 de las 22 barreras</strong> volvieron a funcionar tras estar años guardadas en almacén de Santa Eulalia, oficializadas por el D.U. N.° 008-2026.
-              </p>
-            </div>
-            <div class="mt-6 border-t border-slate-200/60 pt-4 text-xs font-medium text-territorio">
-              Yanacoto, Quirio, La Ronda, Chacrasana y Sr. de los Milagros
-            </div>
-          </article>
+        <!-- WIDGET ORBITAL SEMICIRCULAR: PORCENTAJE Y DATOS QUE LO HICIERON GANAR -->
+        <div id="bpgp-orbital-widget" class="bpgp-orbit-shell reveal p-6 sm:p-10 lg:p-14" data-lassie-morph>
+          <div class="relative mx-auto max-w-4xl">
 
-          <!-- Tarjeta 2: 53 Intervenciones -->
-          <article class="reveal flex flex-col justify-between rounded-3xl border border-slate-200 bg-gradient-to-b from-mist to-white p-7 shadow-card" style="transition-delay:80ms">
-            <div>
-              <span class="inline-block rounded-full bg-bosque/10 px-3 py-1 text-xs font-bold text-bosque">Acción Preventiva</span>
-              <p class="mt-4 font-display text-4xl sm:text-5xl font-extrabold text-bosque"><span data-count="53">0</span></p>
-              <h3 class="mt-2 font-display text-lg font-bold text-ink">Intervenciones preventivas</h3>
-              <p class="mt-3 text-sm leading-relaxed text-muted">
-                <strong>24 intervenciones en quebradas críticas</strong> y <strong>29 en el cauce del río Rímac</strong> con defensas ribereñas y descolmatación continua.
-              </p>
-            </div>
-            <div class="mt-6 border-t border-slate-200/60 pt-4 text-xs font-medium text-bosque">
-              Trabajo articulado con ANA y el Gobierno Central
-            </div>
-          </article>
+            <!-- Cúpula de 3 Arcos Concéntricos SVG + Nodos Orbitales Flotantes (Estilo Pin 338966309472305541) -->
+            <div class="relative mx-auto w-full max-w-3xl pt-8 sm:pt-12 pb-4">
+              <svg class="bpgp-arc-svg w-full h-auto overflow-visible" viewBox="0 0 800 330" fill="none" aria-hidden="true">
+                <path d="M 40 315 A 360 300 0 0 1 760 315" stroke="#1F5216" stroke-opacity="0.16" stroke-width="1.75" />
+                <path d="M 125 315 A 275 225 0 0 1 675 315" stroke="#2E741E" stroke-opacity="0.24" stroke-width="1.75" style="transition-delay:140ms" />
+                <path d="M 215 315 A 185 150 0 0 1 585 315" stroke="#97D13F" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="6 6" style="transition-delay:280ms" />
+              </svg>
 
-          <!-- Tarjeta 3: 0 Damnificados -->
-          <article class="reveal flex flex-col justify-between rounded-3xl border border-emerald-200 bg-gradient-to-b from-emerald-50/50 to-white p-7 shadow-card" style="transition-delay:160ms">
-            <div>
-              <span class="inline-block rounded-full bg-emerald-100 px-3 py-1 text-xs font-bold text-emerald-800">Protección Humana</span>
-              <p class="mt-4 font-display text-4xl sm:text-5xl font-extrabold text-emerald-800"><span data-count="0">0</span></p>
-              <h3 class="mt-2 font-display text-lg font-bold text-ink">Personas damnificadas</h3>
-              <p class="mt-3 text-sm leading-relaxed text-muted">
-                En las zonas intervenidas durante las temporadas de lluvias de <strong>2025 y 2026</strong>. Tampoco se registraron personas heridas ni fallecidas en esas zonas.
-              </p>
-            </div>
-            <div class="mt-6 border-t border-emerald-100 pt-4 text-xs font-medium text-emerald-800">
-              Vidas y viviendas protegidas ante huaicos
-            </div>
-          </article>
+              <!-- Nodo Orbital 1 (Cima del arco exterior): Premio BPGP 2026 -->
+              <button type="button" data-bpgp-node="beneficiarios" style="left:50%;top:9%;--node-d:80ms"
+                      class="bpgp-orbit-node inline-flex items-center gap-2 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-bosque shadow-md border border-slate-200">
+                <img src="assets/canva_media/imagenes/img_15_1152x864.png" alt="" class="h-6 w-6 rounded-full object-cover ring-2 ring-oro-light">
+                <span>★ Premio BPGP 2026</span>
+              </button>
 
-          <!-- Tarjeta 4: Beneficiarios -->
-          <article class="reveal flex flex-col justify-between rounded-3xl border border-slate-200 bg-gradient-to-b from-mist to-white p-7 shadow-card" style="transition-delay:240ms">
-            <div>
-              <span class="inline-block rounded-full bg-oro/10 px-3 py-1 text-xs font-bold text-amber-900">Población Objetivo</span>
-              <div class="mt-4 flex items-center gap-2 text-bosque">
-                <svg class="h-10 w-10 text-territorio" data-icon="users" aria-hidden="true"></svg>
-                <span class="font-display text-2xl font-extrabold text-bosque">Distrito Seguro</span>
+              <!-- Nodo Orbital 2 (Izquierda superior): Estado Ganador estilo "Voting Completed" -->
+              <button type="button" data-bpgp-node="barreras" style="left:16%;top:38%;--node-d:150ms"
+                      class="bpgp-orbit-node inline-flex items-center gap-1.5 rounded-full bg-emerald-100/95 px-3.5 py-1.5 text-xs font-extrabold text-emerald-900 shadow-sm border border-emerald-300">
+                <span class="h-2 w-2 rounded-full bg-emerald-600"></span>
+                <span>20/22 Geomallas Activas</span>
+              </button>
+
+              <!-- Nodo Orbital 3 (Izquierda arco medio): D.U. 008-2026 -->
+              <button type="button" data-bpgp-node="barreras" style="left:33%;top:23%;--node-d:220ms"
+                      class="bpgp-orbit-node hidden sm:inline-flex items-center gap-1.5 rounded-2xl bg-white px-3 py-1.5 text-[11px] font-bold text-territorio shadow-md border border-slate-200">
+                <span>🛡️ D.U. 008-2026</span>
+              </button>
+
+              <!-- Nodo Orbital 4 (Centro arco interno): Avatar Oswaldo Vargas -->
+              <button type="button" data-bpgp-node="beneficiarios" style="left:50%;top:34%;--node-d:280ms"
+                      class="bpgp-orbit-node grid place-items-center h-12 w-12 rounded-full bg-white p-0.5 shadow-lg border-2 border-oro-light"
+                      aria-label="Oswaldo Vargas — Premio Buenas Prácticas en Gestión Pública 2026">
+                <img src="assets/canva_media/imagenes/oswaldo_pulgar_arriba.png" alt="Oswaldo Vargas" class="h-full w-full rounded-full object-cover object-top">
+              </button>
+
+              <!-- Nodo Orbital 5 (Derecha arco medio): 24 Quebradas + 29 Río Rímac -->
+              <button type="button" data-bpgp-node="intervenciones" style="left:68%;top:24%;--node-d:340ms"
+                      class="bpgp-orbit-node hidden sm:inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-1.5 text-[11px] font-bold text-bosque shadow-md border border-slate-200">
+                <span class="text-amber-600">🏗️</span>
+                <span>24 Quebradas + 29 Rímac</span>
+              </button>
+
+              <!-- Nodo Orbital 6 (Derecha exterior): Foto Ceremonia CAD -->
+              <button type="button" data-bpgp-node="intervenciones" style="left:82%;top:42%;--node-d:400ms"
+                      class="bpgp-orbit-node inline-flex items-center gap-2 rounded-full bg-white pr-3 pl-1 py-1 text-xs font-bold text-bosque shadow-md border border-slate-200">
+                <img src="assets/canva_media/imagenes/img_16_1152x864.png" alt="" class="h-7 w-7 rounded-full object-cover">
+                <span class="hidden md:inline">CAD · Univ. Pacífico</span>
+              </button>
+
+              <!-- Nodo Orbital 7 (Izquierda inferior): Foto Barreras Dinámicas -->
+              <button type="button" data-bpgp-node="damnificados" style="left:21%;top:68%;--node-d:460ms"
+                      class="bpgp-orbit-node hidden sm:inline-flex items-center gap-2 rounded-full bg-white pr-3 pl-1 py-1 text-xs font-bold text-emerald-800 shadow-md border border-emerald-200">
+                <img src="assets/canva_media/imagenes/img_10_945x756.png" alt="" class="h-7 w-7 rounded-full object-cover">
+                <span>0 Heridos · 2025–2026</span>
+              </button>
+
+              <!-- Nodo Orbital 8 (Derecha inferior): Sello Protección -->
+              <button type="button" data-bpgp-node="damnificados" style="left:79%;top:68%;--node-d:520ms"
+                      class="bpgp-orbit-node hidden sm:inline-flex items-center gap-1.5 rounded-full bg-bosque px-3.5 py-1.5 text-xs font-bold text-oro-light shadow-md">
+                <span>✓ 100% Zonas Protegidas</span>
+              </button>
+
+              <!-- NÚCLEO CENTRAL BAJO EL ARCO: LAS 3 CIFRAS QUE LO HICIERON GANAR -->
+              <div class="relative z-10 -mt-16 sm:-mt-28 grid grid-cols-3 gap-2 sm:gap-6 text-center items-end">
+                <div class="bpgp-kpi-col is-focused" data-bpgp-kpi="0">
+                  <p class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-bosque tracking-tight">
+                    <span data-count="90.91" data-decimals="2" data-suffix="%">0%</span>
+                  </p>
+                  <p class="mt-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-territorio">Barreras recuperadas</p>
+                  <p class="hidden sm:block text-[11px] text-muted">20 de 22 operativas</p>
+                </div>
+
+                <div class="bpgp-kpi-col" data-bpgp-kpi="1">
+                  <p class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-bosque tracking-tight">
+                    <span data-count="53">0</span>
+                  </p>
+                  <p class="mt-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-territorio">Intervenciones</p>
+                  <p class="hidden sm:block text-[11px] text-muted">24 quebradas · 29 río Rímac</p>
+                </div>
+
+                <div class="bpgp-kpi-col" data-bpgp-kpi="2">
+                  <p class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold text-emerald-800 tracking-tight">
+                    <span data-count="0">0</span>
+                  </p>
+                  <p class="mt-1.5 text-[11px] sm:text-xs font-bold uppercase tracking-wider text-emerald-700">Damnificados</p>
+                  <p class="hidden sm:block text-[11px] text-muted">Lluvias 2025 y 2026</p>
+                </div>
               </div>
-              <h3 class="mt-2 font-display text-lg font-bold text-ink">¿A quiénes benefició?</h3>
-              <p class="mt-3 text-sm leading-relaxed text-muted">
-                A los miles de vecinos de las zonas intervenidas expuestas directamente a huaicos e inundaciones en quebradas de alta pendiente.
+            </div>
+
+            <!-- TITULAR CENTRAL (IDÉNTICO AL CANVA + PIN 338966309472305541) -->
+            <div class="mt-4 text-center max-w-2xl mx-auto">
+              <p class="inline-flex items-center gap-2 rounded-full border border-amber-300 bg-amber-50 px-4 py-1 text-xs font-bold uppercase tracking-wider text-amber-800">
+                ★ Municipalidad de Lurigancho-Chosica · Premio a las Buenas Prácticas en Gestión Pública 2026
               </p>
+              <h2 id="info-title" class="mt-3 font-display text-2xl sm:text-4xl font-extrabold text-bosque leading-tight">
+                DATOS: Así se preparó Chosica frente a los huaicos
+              </h2>
             </div>
-            <div class="mt-6 border-t border-slate-200/60 pt-4 text-xs font-medium text-muted">
-              Ficha de postulación Premio BPGP 2026
+
+            <!-- PÍLDORAS INTERACTIVAS CON INDICADOR MAGNÉTICO DESLIZANTE (LASSIE + PIN 338966309472305541) -->
+            <div class="mt-7 flex justify-center">
+              <div class="bpgp-tabs-bar" role="tablist" aria-label="Explorar indicadores del Premio Buenas Prácticas 2026" data-bpgp-tabs>
+                <span class="bpgp-tab-indicator" data-bpgp-indicator aria-hidden="true"></span>
+                <button type="button" role="tab" aria-selected="true" class="bpgp-tab-btn is-active" data-bpgp-tab="barreras">
+                  <span>🛡️</span> <span>90,91% Barreras</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="bpgp-tab-btn" data-bpgp-tab="intervenciones">
+                  <span>🏗️</span> <span>53 Intervenciones</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="bpgp-tab-btn" data-bpgp-tab="damnificados">
+                  <span>❤️</span> <span>0 Damnificados</span>
+                </button>
+                <button type="button" role="tab" aria-selected="false" class="bpgp-tab-btn" data-bpgp-tab="beneficiarios">
+                  <span>👨‍👩‍👧‍👦</span> <span>¿A quiénes benefició?</span>
+                </button>
+              </div>
             </div>
-          </article>
+
+            <!-- PANEL DINÁMICO DE SUSTENTO TÉCNICO CON TRANSICIÓN LASSIE -->
+            <div class="mt-6 mx-auto max-w-3xl rounded-3xl bg-white/95 border border-slate-200/90 p-6 sm:p-7 shadow-card text-center sm:text-left" data-bpgp-detail aria-live="polite">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-block rounded-full bg-territorio/10 px-3.5 py-1 text-xs font-extrabold text-territorio" data-bpgp-badge>
+                  90,91 % · Gestión de Riesgos (D.U. N.° 008-2026)
+                </span>
+                <span class="text-xs font-semibold text-muted">Ficha Oficial Premio BPGP 2026 · CAD</span>
+              </div>
+              <h3 class="mt-3 font-display text-xl sm:text-2xl font-extrabold text-bosque" data-bpgp-title>
+                20 de las 22 barreras dinámicas volvieron a funcionar
+              </h3>
+              <p class="mt-2 text-sm sm:text-base leading-relaxed text-muted" data-bpgp-desc>
+                Oficializadas mediante el Decreto de Urgencia N.° 008-2026 tras estar años guardadas en almacén de Santa Eulalia. Instaladas estratégicamente en Quebrada Yanacoto (1), Quirio (1), La Ronda (1), Chacrasana (2) y Señor de los Milagros (1).
+              </p>
+              <div class="mt-4 flex flex-wrap justify-center sm:justify-start gap-2" data-bpgp-chips></div>
+            </div>
+          </div>
         </div>
 
         <!-- Evidencia Visual: Infografía Las Praderas + Reconocimientos Oficiales -->
@@ -554,14 +641,17 @@
           </div>
         </div>
 
-        <!-- En pantalla -->
-        <div class="mt-24">
+        <!-- Chosica en pantalla (Adaptación Lassie / Bakken & Bæck) -->
+        <div class="mt-24" data-lassie-morph>
           <div class="flex flex-wrap items-end justify-between gap-4 reveal">
             <div>
-              <h3 class="font-display text-2xl sm:text-3xl font-extrabold text-bosque">En pantalla</h3>
-              <p class="mt-2 text-muted">Entrevistas, reportajes y rendiciones de cuentas completas.</p>
+              <p class="text-xs font-bold uppercase tracking-[0.2em] text-territorio">Cobertura televisiva y entrevistas</p>
+              <h3 class="mt-1 font-display text-2xl sm:text-3xl font-extrabold text-bosque">Chosica en pantalla</h3>
+              <p class="mt-2 text-muted">Entrevistas, reportajes y rendiciones de cuentas completas con transición fluida.</p>
             </div>
-            <a href="trayectoria.html#prensa" class="inline-flex items-center gap-2 text-sm font-semibold text-territorio hover:underline">Ir a la sala de prensa <svg class="h-4 w-4" data-icon="arrow-right" aria-hidden="true"></svg></a>
+            <a href="trayectoria.html#prensa" class="inline-flex items-center gap-2 rounded-full bg-bosque px-6 py-2.5 text-sm font-semibold text-white shadow-soft hover:bg-territorio transition-colors">
+              Explorar las series ▶️
+            </a>
           </div>
           <div id="screen-grid" class="mt-8 grid gap-6 lg:grid-cols-3 reveal"></div>
         </div>
@@ -719,6 +809,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="src/features/home/index.js"></script>
+  <script type="module" src="src/features/home/index.js?v=20261126"></script>
 </body>
 </html>
