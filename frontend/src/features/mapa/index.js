@@ -1,16 +1,16 @@
 import { esc, norm, fmtM, debounce, throttle } from '/shared/index.js';
 import { hydrateIcons, initNav, initNewsletter, reduceMotion, animateMultiNumbers, observeReveals } from '../../core/index.js?v=20261126e';
-import { MAP_CATS, MAP_OBRAS } from './map.data.js?v=20261126p';
-import { getSectoresList, fmtDevengado } from './map.sectores.js?v=20261126n';
-import { createMapEngine } from './map.engine.js?v=20261126p';
-import { initVrModal } from './map.vrModal.js?v=20261126p';
+import { MAP_CATS, MAP_OBRAS } from './map.data.js?v=20261127d';
+import { getSectoresList, fmtDevengado } from './map.sectores.js?v=20261127d';
+import { createMapEngine } from './map.engine.js?v=20261127d';
+import { initVrModal } from './map.vrModal.js?v=20261127d';
 import { initCoordPicker } from './map.coords.js?v=20261126e';
 
 initNav();
 initVrModal();
 
 const reduce = reduceMotion();
-const state = { q: '', sector: 'todos', anio: 'todos', eje: 'todos', active: null, activeZone: null };
+const state = { q: '', sector: 'todos', anio: 'todos', eje: 'todos', vista: 'todos', active: null, activeZone: null };
 
 const selSector = document.getElementById('f-sector');
 const selAnio = document.getElementById('f-anio');
@@ -39,8 +39,11 @@ const renderZoneBanner = () => {
   </div>`;
   zoneBanner.querySelector('#zone-close')?.addEventListener('click', () => {
     state.activeZone = null;
+    state.sector = 'todos';
+    selSector.value = 'todos';
     engine.setActiveSector(null);
     renderZoneBanner();
+    update({ refit: true });
   });
 };
 
@@ -48,8 +51,11 @@ const engine = createMapEngine({
   onSelectObra: (id) => select(id, { fly: true, scrollList: true }),
   onSelectSector: (secId) => {
     state.activeZone = state.activeZone === secId ? null : secId;
+    state.sector = state.activeZone || 'todos';
+    selSector.value = state.sector;
     engine.setActiveSector(state.activeZone);
     renderZoneBanner();
+    update({ refit: !state.activeZone });
     if (state.activeZone) engine.flyToSector(getSectoresList().find((s) => s.id === state.activeZone));
   },
   isCoordMode: () => coordPicker.isActive()
@@ -57,25 +63,31 @@ const engine = createMapEngine({
 coordPicker = initCoordPicker(engine.map);
 
 const sectores = [...new Set(MAP_OBRAS.map((o) => o.sector))].sort((a, b) => a.localeCompare(b, 'es'));
-selSector.innerHTML = '<option value="todos">Todos los sectores</option>' + sectores.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
+selSector.innerHTML = '<option value="todos">Todos los sectores (8)</option>' + sectores.map((s) => `<option value="${esc(s)}">${esc(s)}</option>`).join('');
 
 const chipMapCls = (on) => 'shrink-0 inline-flex items-center gap-2 rounded-full border px-3.5 py-1.5 text-xs font-semibold transition-colors ' + (on ? 'border-bosque bg-bosque text-white' : 'border-slate-300 bg-white text-bosque hover:border-bosque');
 
 const renderChips = () => {
-  fEje.innerHTML = [['todos', { titulo: 'Todos', color: '#94A3B8' }], ...Object.entries(MAP_CATS)].map(([id, c]) =>
+  const vistaChips = [
+    `<button type="button" data-vista="destacados" aria-pressed="${state.vista === 'destacados'}" class="${chipMapCls(state.vista === 'destacados')}">★ 13 Destacados</button>`,
+    `<button type="button" data-vista="todos" aria-pressed="${state.vista === 'todos'}" class="${chipMapCls(state.vista === 'todos')}">Catálogo (${MAP_OBRAS.length})</button>`
+  ].join('');
+  const ejeChips = [['todos', { titulo: 'Todos los ejes', color: '#94A3B8' }], ...Object.entries(MAP_CATS)].map(([id, c]) =>
     `<button type="button" data-eje="${id}" aria-pressed="${state.eje === id}" class="${chipMapCls(state.eje === id)}"><span class="h-2.5 w-2.5 rounded-full ring-2 ring-white/70" style="background:${c.color}"></span>${esc(c.titulo)}</button>`).join('');
+  fEje.innerHTML = vistaChips + ejeChips;
 };
 
-document.getElementById('legend').innerHTML = '<p class="mb-2 font-semibold text-bosque">Figuras 3D por eje</p>' +
+document.getElementById('legend').innerHTML = '<p class="mb-1.5 font-semibold text-bosque">201 obras · S/ 119,28 M devengado</p><p class="mb-2 text-[11px] text-muted">Obras Públicas al 17/11/2026</p>' +
   Object.values(MAP_CATS).map((c) => `<p class="flex items-center gap-2 py-0.5 text-ink"><span class="h-3 w-3 shrink-0 rounded-full" style="background:${c.color}"></span>${esc(c.titulo)}</p>`).join('');
 
 const filtered = () => {
   const q = norm(state.q.trim());
   return MAP_OBRAS.filter((o) =>
+    (state.vista === 'todos' || o.destacado) &&
     (state.eje === 'todos' || o.eje === state.eje) &&
     (state.sector === 'todos' || o.sector === state.sector) &&
     (state.anio === 'todos' || String(o.anio) === String(state.anio)) &&
-    (!q || norm(`${o.nombre} ${o.sector} ${MAP_CATS[o.eje].titulo}`).includes(q)));
+    (!q || norm(`${o.nombre} ${o.cui || ''} ${o.sector} ${o.ubicacionExacta} ${o.resumen} ${o.ejecutor || ''} ${MAP_CATS[o.eje].titulo}`).includes(q)));
 };
 
 const markList = () => {
@@ -102,12 +114,13 @@ const select = (id, { fly = true, scrollList = false } = {}) => {
 const renderList = (items) => {
   list.innerHTML = items.map((o, idx) => {
     const c = MAP_CATS[o.eje], on = state.active === o.id;
+    const ok = o.estado === 'Entregado' || o.estado === 'Finalizado';
     return `<li class="ui-item-in" style="--d:${Math.min(idx * 35, 280)}ms"><button type="button" data-id="${o.id}" aria-current="${on}" style="--c:${c.color}" class="map-list-btn flex w-full items-start gap-3 px-5 py-4 text-left ${on ? 'bg-emerald-50' : 'hover:bg-mist'}">
       <span class="mt-1 h-3.5 w-3.5 shrink-0 rounded-full ring-4 ring-white" style="background:${c.color}"></span>
       <span class="min-w-0 flex-1">
         <span class="block text-[15px] font-semibold leading-snug text-ink">${esc(o.nombre)}</span>
-        <span class="mt-0.5 flex items-center gap-1.5 text-xs text-muted"><svg class="h-3.5 w-3.5 shrink-0" data-icon="map-pin" aria-hidden="true"></svg>${esc(o.sector)} · ${o.anio}</span>
-        <span class="mt-2 flex flex-wrap items-center gap-2 text-xs"><span class="rounded-full px-2.5 py-0.5 font-semibold ${o.estado === 'Entregado' ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">${esc(o.estado)}</span><span class="font-semibold text-bosque">${fmtM(o.inversion)}</span></span>
+        <span class="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-muted"><svg class="h-3.5 w-3.5 shrink-0" data-icon="map-pin" aria-hidden="true"></svg>${esc(o.sector)} · ${o.anio}${o.cui ? ` · CUI ${esc(o.cui)}` : ''}${o.ejecutor ? ` · ${esc(o.ejecutor)}` : ''}</span>
+        <span class="mt-2 flex flex-wrap items-center gap-2 text-xs"><span class="rounded-full px-2.5 py-0.5 font-semibold ${ok ? 'bg-emerald-100 text-emerald-900' : 'bg-amber-100 text-amber-900'}">${esc(o.estado)}</span><span class="font-semibold text-bosque">${o.conceptoMonto ? esc(o.conceptoMonto) : fmtM(o.inversion)}</span></span>
       </span></button></li>`;
   }).join('');
   hydrateIcons(list);
@@ -118,15 +131,17 @@ const update = ({ refit = true } = {}) => {
   if (state.active && !items.some((o) => o.id === state.active)) { state.active = null; engine.closePopup(); }
   renderChips(); renderList(items); engine.setMarkers(items, state.active);
   empty.classList.toggle('hidden', items.length > 0);
-  const total = items.reduce((s, o) => s + o.inversion, 0);
+  const total = items.reduce((s, o) => s + (o.inversion || 0), 0);
   if (items.length) {
-    animateMultiNumbers(count, [items.length, total], ([n, inv]) => `${Math.round(n)} ${Math.round(n) === 1 ? 'obra' : 'obras'} · ${fmtM(inv)}`, 600);
+    animateMultiNumbers(count, [items.length, total], ([n, inv]) => `${Math.round(n)} ${Math.round(n) === 1 ? 'ficha' : 'fichas'} · ${fmtM(inv)} ref.`, 600);
   } else { count._prevNums = [0, 0]; count.textContent = 'Sin resultados'; }
   if (refit) engine.fit(items);
   try {
     const p = new URLSearchParams();
     if (state.eje !== 'todos') p.set('eje', state.eje);
     if (state.anio !== 'todos') p.set('anio', state.anio);
+    if (state.sector !== 'todos') p.set('sector', state.sector);
+    if (state.active) p.set('obra', String(state.active));
     history.replaceState(null, '', p.toString() ? `?${p}` : location.pathname);
   } catch {}
 };
@@ -154,17 +169,50 @@ const syncDimBtns = (on3d) => { togglePill(btn3d, on3d); togglePill(btn2d, !on3d
 
 btn3d?.addEventListener('click', () => syncDimBtns(engine.set3D(true)));
 btn2d?.addEventListener('click', () => syncDimBtns(engine.set3D(false)));
+
+document.getElementById('btn-trazado')?.addEventListener('click', (e) => {
+  const on = engine.toggleTrazado();
+  togglePill(e.currentTarget, on);
+  e.currentTarget.textContent = on ? 'Ocultar Trazado' : 'Mostrar Trazado';
+  if (!on) {
+    const bSec = document.getElementById('btn-sectores');
+    if (bSec) { togglePill(bSec, false); bSec.textContent = 'Ver Sectores (8)'; }
+  }
+});
+
 document.getElementById('btn-sectores')?.addEventListener('click', (e) => {
   const on = engine.toggleSectores();
   togglePill(e.currentTarget, on);
-  e.currentTarget.textContent = on ? 'Sectores (8)' : 'Ver Sectores';
+  e.currentTarget.textContent = on ? 'Ocultar Sectores (8)' : 'Ver Sectores (8)';
+  if (on) {
+    const bTrz = document.getElementById('btn-trazado');
+    if (bTrz) { togglePill(bTrz, true); bTrz.textContent = 'Ocultar Trazado'; }
+  }
 });
+
+document.getElementById('btn-nombres')?.addEventListener('click', (e) => {
+  const on = engine.toggleNames();
+  togglePill(e.currentTarget, on);
+  e.currentTarget.textContent = on ? 'Ocultar Nombres' : 'Mostrar Nombres';
+});
+
 inputQ.addEventListener('input', debounce(() => { state.q = inputQ.value; update(); }, 180));
-selSector.addEventListener('change', () => { state.sector = selSector.value; update(); });
+selSector.addEventListener('change', () => {
+  state.sector = selSector.value;
+  state.activeZone = state.sector === 'todos' ? null : state.sector;
+  engine.setActiveSector(state.activeZone);
+  renderZoneBanner();
+  update();
+});
 selAnio.addEventListener('change', () => { state.anio = selAnio.value; update(); });
-fEje.addEventListener('click', (e) => { const b = e.target.closest('[data-eje]'); if (b) { state.eje = b.dataset.eje; update(); } });
+fEje.addEventListener('click', (e) => {
+  const bV = e.target.closest('[data-vista]');
+  if (bV) { state.vista = bV.dataset.vista; update(); return; }
+  const bE = e.target.closest('[data-eje]');
+  if (bE) { state.eje = bE.dataset.eje; update(); }
+});
 document.getElementById('reset').addEventListener('click', () => {
-  Object.assign(state, { q: '', sector: 'todos', anio: 'todos', eje: 'todos', active: null, activeZone: null });
+  Object.assign(state, { q: '', sector: 'todos', anio: 'todos', eje: 'todos', vista: 'todos', active: null, activeZone: null });
   inputQ.value = ''; selSector.value = 'todos'; selAnio.value = 'todos';
   engine.closePopup(); engine.setActiveSector(null); renderZoneBanner(); update();
 });
@@ -178,13 +226,27 @@ list.addEventListener('click', (e) => { const b = e.target.closest('button[data-
 tabL.addEventListener('click', () => setTab('lista')); tabM.addEventListener('click', () => setTab('mapa'));
 setTab('lista');
 
+let initialObraId = null;
 try {
   const p = new URLSearchParams(location.search);
   if (MAP_CATS[p.get('eje')]) state.eje = p.get('eje');
   if (['2023', '2024', '2025', '2026'].includes(p.get('anio'))) { state.anio = p.get('anio'); selAnio.value = state.anio; }
+  if (p.get('sector') && sectores.includes(p.get('sector'))) { state.sector = p.get('sector'); selSector.value = state.sector; }
+  if (p.get('vista') === 'destacados') state.vista = 'destacados';
+  if (p.get('cui')) {
+    const byCui = MAP_OBRAS.find((x) => String(x.cui) === String(p.get('cui')));
+    if (byCui) initialObraId = byCui.id;
+  } else if (p.get('obra')) {
+    const byId = MAP_OBRAS.find((x) => x.id === +p.get('obra'));
+    if (byId) initialObraId = byId.id;
+  }
 } catch {}
 
-update({ refit: false });
+update({ refit: !initialObraId });
+if (initialObraId) {
+  setTab('mapa');
+  setTimeout(() => select(initialObraId, { fly: true, scrollList: true }), 250);
+}
 observeReveals(document);
 window.addEventListener('resize', throttle(() => engine.map.resize(), 150));
 initNewsletter();

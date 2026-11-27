@@ -1,38 +1,34 @@
-/* Carga la sectorización territorial oficial de Lurigancho-Chosica (8 sectores contiguos
-   particionados sobre el polígono administrativo real OSM/INEI de 627 vértices). */
+/* Carga el perímetro administrativo único de Lurigancho-Chosica (623 vértices exteriores
+   continuos estilo Google Maps, sin cortes internos en la punta) y los metadatos de los 8 sectores. */
 
 export const SECTORES_TOTAL = { obras: 201, devengado: 119283483 };
-export const SECTORES_URL = 'assets/data/sectores-lurigancho.geojson?v=20261126n';
+export const DISTRITO_URL = 'assets/data/distrito-lurigancho.geojson?v=20261127b';
+export const SECTORES_URL = 'assets/data/sectores-lurigancho.geojson?v=20261127b';
 
-let cachedCollection = null;
+let cachedDistrito = null;
+let cachedSectores = null;
+
+export async function loadDistritoGeoJSON() {
+  if (cachedDistrito) return cachedDistrito;
+  const res = await fetch(DISTRITO_URL);
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  cachedDistrito = await res.json();
+  return cachedDistrito;
+}
 
 export async function loadSectoresGeoJSON() {
-  if (cachedCollection) return cachedCollection;
+  if (cachedSectores) return cachedSectores;
   const res = await fetch(SECTORES_URL);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  cachedCollection = await res.json();
-  return cachedCollection;
+  cachedSectores = await res.json();
+  return cachedSectores;
 }
 
 export function getSectoresList() {
-  return (cachedCollection?.features || []).map((f) => ({
+  return (cachedSectores?.features || []).map((f) => ({
     ...f.properties,
     ring: f.geometry.coordinates[0]
   }));
-}
-
-export function withSectorHighlight(collection, activeId = null) {
-  return {
-    type: 'FeatureCollection',
-    features: (collection?.features || []).map((f) => ({
-      ...f,
-      properties: {
-        ...f.properties,
-        active: activeId === f.properties.id ? 1 : 0,
-        dimmed: activeId && activeId !== f.properties.id ? 1 : 0
-      }
-    }))
-  };
 }
 
 export function getSectorBounds(ring) {

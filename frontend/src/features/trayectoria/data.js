@@ -1,7 +1,7 @@
 export const BIO = [
-  'Soy Oswaldo Vargas, ingeniero químico egresado de la Universidad Nacional de Ingeniería (UNI), con más de 20 años de experiencia profesional en la gestión pública y privada.',
-  'A lo largo de mi trayectoria he trabajado en instituciones clave como Sedapal y en el Gobierno Regional de Lima, liderando proyectos de envergadura técnica y articulando soluciones para problemáticas complejas de abastecimiento y gestión del territorio.',
-  'En el 2023 asumí con orgullo y responsabilidad la alcaldía distrital de Lurigancho-Chosica. Desde el primer día, imprimí un modelo de gobierno técnico, de cercanía vecinal y prevención activa, logrando hitos históricos como la recuperación del 90.91% de barreras dinámicas ante huaicos y la construcción del nuevo puente definitivo La Capitana.'
+  'Soy Oswaldo Vargas Cuellar, ingeniero químico de la Universidad Nacional de Ingeniería. Cuento con más de 20 años de experiencia en gestión pública y privada.',
+  'Trabajé en Sedapal y en el Gobierno Regional de Lima.',
+  'En enero de 2023 asumí la alcaldía de Lurigancho-Chosica. En esta web comparto las obras, los programas y el trabajo que quedó documentado durante ese periodo.'
 ];
 
 export const VALORES = ['Cercanía', 'Criterio Técnico', 'Prevención', 'Resultados', 'Transparencia'];
@@ -31,15 +31,23 @@ export const EXPERIENCIA = [
 ];
 
 export const RECONOCIMIENTOS = [
-  { anio: 2026, nombre: 'Premio a las Buenas Prácticas en Gestión Pública 2026', otorga: 'Ciudadanos al Día (CAD)', texto: 'Por la estrategia preventiva ante huaicos: 90.91% de barreras dinámicas recuperadas, 53 intervenciones preventivas y 0 personas damnificadas en 2025 y 2026.' },
-  { anio: 2026, nombre: 'Convenio de Infraestructura y Conectividad Vial EMAPE', otorga: 'Municipalidad Metropolitana de Lima', texto: 'Por la gestión y ejecución del nuevo Puente La Capitana (50 m, 2 carriles) y 3 puentes modulares de doble vía en puntos estratégicos.' },
-  { anio: 2025, nombre: 'Oficialización de Geomallas en Quebradas (D.U. 008-2026)', otorga: 'Gobierno Nacional / Diario El Peruano', texto: 'Por la efectiva gestión para rescatar e instalar las barreras dinámicas de Santa Eulalia en 5 quebradas críticas con apoyo de ANA.' },
-  { anio: 2025, nombre: 'Premio Nacional Sello Municipal — Nivel Platinum', otorga: 'MIDIS · Gobierno del Perú', texto: 'Por el cumplimiento sobresaliente de metas e indicadores de inclusión social y gestión local para las personas.' },
-  { anio: 2024, nombre: 'Distinción por Fortalecimiento de la Seguridad Ciudadana', otorga: 'Comités de Juntas Vecinales', texto: 'Por la puesta en marcha del centro de monitoreo 24/7 y la integración del patrullaje con juntas vecinales.' },
-  { anio: 2023, nombre: 'Reconocimiento al Diálogo y Concertación Territorial', otorga: 'Asociaciones Vecinales de Huachipa y Chosica', texto: 'Por la priorización participativa de proyectos de alto impacto vial y social.' }
+  { anio: 2026, nombre: '2026 · PREVENCIÓN — Chosica se prepara antes de las lluvias (Premio BPGP 2026)', otorga: 'Ciudadanos al Día (CAD)', texto: 'Ganador en «Prevención y atención de desastres o emergencias»: 20 de 22 barreras dinámicas existentes recuperadas, 53 intervenciones en quebradas y río Rímac, y cero fallecidos, heridos o damnificados en zonas intervenidas (lluvias 2025 y 2026).', url: 'https://premiobpg.pe/ganadores-2026/' },
+  { anio: 2025, nombre: '2025 · AGRICULTURA Y ALIMENTACIÓN — Del productor a la olla común (Premio BPGP 2025)', otorga: 'Ciudadanos al Día (CAD)', texto: 'Práctica «Alianzas que Alimentan: Conectando Productores con Ollas Comunes a través de las Ferias Agropecuarias».', url: 'https://premiobpg.pe/ganadores-2025/' },
+  { anio: 2025, nombre: '2025 · INCLUSIÓN SOCIAL — Sello Municipal Platinum', otorga: 'MIDIS · 24/04/2025', texto: 'Octava edición del Premio Nacional Sello Municipal «Incluir para Crecer. Gestión local para las personas», nivel Platinum.', url: 'https://www.gob.pe/institucion/midis/noticias/1155487-midis-reconoce-a-592-municipalidades-por-mejorar-servicios-publicos-en-beneficio-de-mas-de-9-millones-de-ciudadanos' },
+  { anio: 2025, nombre: 'Memoria Anual 2025 — Alerta Chosica, DEMUNA y Programa de Incentivos del MEF', otorga: 'Municipalidad Distrital de Lurigancho-Chosica', texto: 'Distinciones consignadas en la Memoria Anual 2025 (p. 95), incluido el cumplimiento del Programa de Incentivos a la Mejora de la Gestión Municipal del MEF.', url: 'https://drive.google.com/file/d/1RDNPfaD-SxXA0yLJYmb_svJDvSw3KTQv/view' }
 ];
 
 export const GALERIA = [
+  { cat: 'obras', titulo: 'Valle El Triunfo: 33 calles asfaltadas y alameda central', lugar: 'Cerro Camote · S/ 10.01 millones', anio: 2026, foto: 'assets/contenido/valle-el-triunfo/triunfo-11.jpg', tono: ['#1B4332', '#40916C'], icono: 'road', ratio: '16/9' },
+  { cat: 'obras', titulo: 'Escalinata artística Pasaje Huanta en Valle El Triunfo', lugar: 'Cerro Camote · +13,000 vecinos', anio: 2026, foto: 'assets/contenido/valle-el-triunfo/triunfo-5.jpg', tono: ['#1B4332', '#D97706'], icono: 'road', ratio: '16/9' },
+  { cat: 'vecinos', titulo: 'Multitudinaria inauguración nocturna en Valle El Triunfo', lugar: 'Cerro Camote · Jicamarca', anio: 2026, foto: 'assets/contenido/valle-el-triunfo/triunfo-1.jpg', tono: ['#2D6A4F', '#E09F3E'], icono: 'users', ratio: '3/2' },
+  { cat: 'obras', titulo: 'Pistas, veredas y bulevar en Las Praderas (Zona 4)', lugar: 'Cerro Camote · S/ 6.78 millones', anio: 2026, foto: 'assets/contenido/las-praderas/praderas-1.jpg', tono: ['#1B4332', '#2D6A4F'], icono: 'road', ratio: '16/9' },
+  { cat: 'obras', titulo: 'Montaje con grúa del Puente Bailey “Cadena”', lugar: 'Quebrada Huaycoloro · Huachipa', anio: 2025, foto: 'assets/contenido/puente-bailey-cadena/cadena-4.jpg', tono: ['#0F2A1F', '#B45309'], icono: 'road', ratio: '3/2' },
+  { cat: 'obras', titulo: 'Estructura metálica Puente Bailey “Cadena” sobre canalización', lugar: 'Huachipa · Quebrada Huaycoloro', anio: 2025, foto: 'assets/contenido/puente-bailey-cadena/cadena-5.jpg', tono: ['#1B4332', '#40916C'], icono: 'road', ratio: '3/2' },
+  { cat: 'obras', titulo: 'Pistas, óvalo arborizado y veredas en San Fernando Alto', lugar: 'San Fernando Alto · Chosica', anio: 2025, foto: 'assets/contenido/san-fernando-alto/san-fernando-3.jpg', tono: ['#1B4332', '#40916C'], icono: 'road', ratio: '16/9' },
+  { cat: 'obras', titulo: 'Pavimentación y veredas en Las Flores del Ayllu', lugar: 'El Ayllu · Chosica (CUI 2542296)', anio: 2026, foto: 'assets/contenido/flores-ayllu/ayllu-1.jpg', tono: ['#1B4332', '#2D6A4F'], icono: 'road', ratio: '16/9' },
+  { cat: 'vecinos', titulo: 'Oswaldo Vargas inaugurando pistas con vecinos de Yanacoto', lugar: 'Rinconada de Yanacoto · Chosica', anio: 2026, foto: 'assets/contenido/pistas-yanacoto/yanacoto-1.jpg', tono: ['#2D6A4F', '#E09F3E'], icono: 'users', ratio: '3/2' },
+  { cat: 'obras', titulo: 'Niños disfrutando las nuevas pistas señalizadas de Yanacoto', lugar: 'Yanacoto · Chosica', anio: 2026, foto: 'assets/contenido/pistas-yanacoto/yanacoto-2.jpg', tono: ['#40916C', '#E09F3E'], icono: 'road', ratio: '16/9' },
   { cat: 'obras', titulo: 'Nuevo Puente Definitivo La Capitana (EMAPE)', lugar: 'Huachipa · Quebrada Huaycoloro', anio: 2026, foto: 'assets/canva_media/imagenes/img_08_1120x630.png', tono: ['#1B4332', '#40916C'], icono: 'road', ratio: '16/9' },
   { cat: 'eventos', titulo: 'Premio 2026 Buenas Prácticas en Gestión Pública (CAD)', lugar: 'Universidad del Pacífico', anio: 2026, foto: 'assets/canva_media/imagenes/img_15_1152x864.png', tono: ['#1B4332', '#D97706'], icono: 'award', ratio: '4/3' },
   { cat: 'obras', titulo: 'Estadio y Grass Sintético AA.HH. Nicolás de Piérola', lugar: 'Nicolás de Piérola (Vista dron)', anio: 2025, foto: 'assets/canva_media/imagenes/img_04_1008x568.png', tono: ['#40916C', '#E09F3E'], icono: 'tree', ratio: '16/9' },
@@ -47,13 +55,7 @@ export const GALERIA = [
   { cat: 'obras', titulo: '3 Nuevos Puentes Modulares de Doble Vía', lugar: 'Cantuta, Vallecito y Santa Clara', anio: 2026, foto: 'assets/canva_media/imagenes/img_09_1076x717.png', tono: ['#1B4332', '#40916C'], icono: 'road', ratio: '3/2' },
   { cat: 'obras', titulo: 'Barreras Dinámicas D.U. N.° 008-2026 en 5 Quebradas', lugar: 'Yanacoto, Quirio, La Ronda, Chacrasana y Sr. Milagros', anio: 2026, foto: 'assets/canva_media/imagenes/img_10_945x756.png', tono: ['#0F2A1F', '#B45309'], icono: 'mountain', ratio: '5/4' },
   { cat: 'eventos', titulo: 'Premio Nacional Sello Municipal — Nivel Platinum', lugar: 'MIDIS · Lima Metropolitana', anio: 2025, foto: 'assets/canva_media/imagenes/img_07_1434x956.png', tono: ['#1B4332', '#2D6A4F'], icono: 'award', ratio: '3/2' },
-  { cat: 'vecinos', titulo: 'Inauguración del Campo Deportivo con dirigentes y vecinos', lugar: 'AA.HH. Nicolás de Piérola', anio: 2025, foto: 'assets/canva_media/imagenes/img_02_1008x568.png', tono: ['#2D6A4F', '#40916C'], icono: 'users', ratio: '16/9' },
-  { cat: 'vecinos', titulo: 'Celebración vecinal en tribunas del renovado estadio', lugar: 'AA.HH. Nicolás de Piérola', anio: 2025, foto: 'assets/canva_media/imagenes/img_03_1008x568.png', tono: ['#0F766E', '#E09F3E'], icono: 'users', ratio: '16/9' },
-  { cat: 'obras', titulo: 'Chosica en Cifras: Pistas y veredas en Las Praderas', lugar: 'Cerro Camote · S/ 6.78 millones', anio: 2026, foto: 'assets/canva_media/imagenes/img_17_1600x900.png', tono: ['#1B4332', '#2D6A4F'], icono: 'road', ratio: '16/9' },
-  { cat: 'obras', titulo: 'Vista aérea de vías pavimentadas y señalizadas', lugar: 'Lurigancho-Chosica', anio: 2025, foto: 'assets/canva_media/imagenes/img_14_997x591.png', tono: ['#1B4332', '#40916C'], icono: 'road', ratio: '16/9' },
-  { cat: 'eventos', titulo: 'Ceremonia oficial Premio 2026 Buenas Prácticas', lugar: 'Ciudadanos al Día (CAD)', anio: 2026, foto: 'assets/canva_media/imagenes/img_16_1152x864.png', tono: ['#1B4332', '#E09F3E'], icono: 'award', ratio: '4/3' },
-  { cat: 'eventos', titulo: '3er Año Consecutivo Programa de Incentivos MEF', lugar: 'Ministerio de Economía y Finanzas', anio: 2025, foto: 'assets/canva_media/imagenes/img_12_864x864.png', tono: ['#2D6A4F', '#40916C'], icono: 'award', ratio: '1/1' },
-  { cat: 'vecinos', titulo: 'Corte y brindis inaugural con dirigente deportivo', lugar: 'AA.HH. Nicolás de Piérola', anio: 2025, foto: 'assets/canva_media/imagenes/img_05_1008x568.png', tono: ['#2D6A4F', '#40916C'], icono: 'users', ratio: '16/9' }
+  { cat: 'vecinos', titulo: 'Inauguración del Campo Deportivo con dirigentes y vecinos', lugar: 'AA.HH. Nicolás de Piérola', anio: 2025, foto: 'assets/canva_media/imagenes/img_02_1008x568.png', tono: ['#2D6A4F', '#40916C'], icono: 'users', ratio: '16/9' }
 ];
 export const GAL_CATS = [['todos', 'Todas'], ['obras', 'Obras'], ['vecinos', 'Con vecinos'], ['eventos', 'Eventos']];
 

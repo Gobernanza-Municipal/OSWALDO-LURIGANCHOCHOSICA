@@ -2,6 +2,10 @@ import { esc } from '/shared/index.js';
 import { bindDialogLightDismiss } from './dialog.js';
 
 function resolveEmbed(url) {
+  if (!url) return null;
+  if (url.endsWith('.mp4') || url.endsWith('.webm')) {
+    return { src: url, vertical: false, isVideoFile: true };
+  }
   try {
     const u = new URL(url);
     if (u.hostname.includes('youtu.be')) {
@@ -39,7 +43,9 @@ export function initMediaModal() {
     const info = url ? resolveEmbed(url) : null;
     body.className = info && info.vertical ? 'bg-slate-950 flex justify-center py-4' : 'aspect-video bg-slate-900';
     body.innerHTML = info
-      ? (info.vertical
+      ? (info.isVideoFile
+          ? `<video class="h-full w-full bg-black object-contain" src="${esc(info.src)}" controls autoplay playsinline></video>`
+          : info.vertical
           ? `<iframe class="w-[340px] max-w-full aspect-[9/16] max-h-[76vh] rounded-xl" src="${esc(info.src)}" title="${esc(t)}" allow="autoplay; fullscreen; picture-in-picture; web-share; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`
           : `<iframe class="h-full w-full" src="${esc(info.src)}" title="${esc(t)}" allow="autoplay; fullscreen; picture-in-picture; web-share; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy"></iframe>`)
       : `<div class="grid h-full place-items-center p-8 text-center text-white/90"><div>

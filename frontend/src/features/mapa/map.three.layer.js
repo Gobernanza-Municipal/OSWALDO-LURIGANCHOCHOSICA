@@ -1,7 +1,7 @@
 // Capa personalizada Three.js PBR anclada con precisión milimétrica a la coordenada Mercator exacta de cada obra.
-import { createPalette } from './map.three.parts.js';
-import { buildThreeObra } from './map.three.obras.js';
-import { createSkyEnvironment } from './map.three.env.js';
+import { createPalette } from './map.three.parts.js?v=20261127c';
+import { buildThreeObra } from './map.three.obras.js?v=20261127c';
+import { createSkyEnvironment } from './map.three.env.js?v=20261127c';
 
 export function createThreeObrasLayer(initialObras = []) {
   let mapRef = null;
@@ -14,6 +14,7 @@ export function createThreeObrasLayer(initialObras = []) {
   let pendingObras = initialObras;
   let lastW = 0;
   let lastH = 0;
+  let namesVisible = true;
   const startMs = performance.now();
   const rotX = new THREE.Matrix4().makeRotationAxis(new THREE.Vector3(1, 0, 0), Math.PI / 2);
 
@@ -40,7 +41,10 @@ export function createThreeObrasLayer(initialObras = []) {
       catchPlane.position.y = 0.06;
       catchPlane.receiveShadow = true;
       group.add(catchPlane);
-      group.traverse((obj) => { if (obj.isMesh) obj.frustumCulled = false; });
+      group.traverse((obj) => {
+        if (obj.isMesh) obj.frustumCulled = false;
+        if (obj.name === 'obra-nameplate') obj.visible = namesVisible;
+      });
       group.visible = false;
       scene.add(group);
 
@@ -130,7 +134,16 @@ export function createThreeObrasLayer(initialObras = []) {
       if (anims.length && mapRef.getZoom() >= 14.0) mapRef.triggerRepaint();
     },
 
-    setObras: populate
+    setObras: populate,
+    setNamesVisible(vis) {
+      namesVisible = Boolean(vis);
+      items3D.forEach((it) => {
+        it.group.traverse((obj) => {
+          if (obj.name === 'obra-nameplate') obj.visible = namesVisible;
+        });
+      });
+      mapRef?.triggerRepaint();
+    }
   };
 
   return layer;

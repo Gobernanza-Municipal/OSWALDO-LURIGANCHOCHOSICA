@@ -3,7 +3,7 @@ import { box, cyl, lamp3D, car3D, bus3D } from './map.3dgeo.js';
 
 export function buildPuente(o) {
   const { id, lat, lng } = o;
-  const isCapitana = id === 1;
+  const isCapitana = id === 1 || o.tipo3d === 'puente-arco';
   const ang = isCapitana ? -18 : 22;
   const f = [
     // Cauce con corriente central y enrocado lateral

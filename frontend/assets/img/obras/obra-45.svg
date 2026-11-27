@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDFBF7"/>
+      <stop offset="55%" stop-color="#F4F8F2"/>
+      <stop offset="100%" stop-color="#E6EFE3"/>
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FDFBF7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="earthLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <linearGradient id="earthRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="concreteWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <filter id="shadowSm" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+    <filter id="blurShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo editorial crema + cielo andino -->
+  <rect width="1200" height="750" fill="url(#bgGrad)"/>
+  <rect x="420" y="0" width="780" height="360" fill="url(#skyGrad)"/>
+
+  <!-- Cerros andinos de Lurigancho-Chosica al fondo -->
+  <polygon points="430,330 610,135 795,255 965,115 1200,265 1200,395 430,395" fill="#E7D5C0" opacity="0.72"/>
+  <polygon points="560,340 755,165 920,275 1095,145 1200,235 1200,395 560,395" fill="#D6BFA6" opacity="0.65"/>
+
+  <!-- Escena arquitectónica 3D isométrica según tipología de la obra -->
+  
+      
+    <!-- Sombra proyectada del bloque isométrico 3D -->
+    <polygon points="480,585 835,710 1170,515 815,395" fill="rgba(15,23,42,0.22)" filter="url(#blurShadow)"/>
+    <!-- Cara frontal izquierda del estrato de terreno -->
+    <polygon points="470,515 825,655 825,702 470,562" fill="url(#earthLeft)"/>
+    <!-- Cara frontal derecha del estrato de terreno -->
+    <polygon points="825,655 1155,465 1155,512 825,702" fill="url(#earthRight)"/>
+    <!-- Superficie superior base del bloque 3D -->
+    <polygon points="470,515 800,330 1155,465 825,655" fill="#E2E8F0"/>
+      <!-- Plataforma industrial hidráulica -->
+      <polygon points="510,505 805,340 1115,460 820,625" fill="#CBD5E1"/>
+      <!-- Reservorio Elevado Cilíndrico RAE 3D -->
+      <ellipse cx="675" cy="445" rx="68" ry="36" fill="#64748B"/>
+      <rect x="607" y="315" width="136" height="130" fill="url(#concreteWall)"/>
+      <ellipse cx="675" cy="445" rx="68" ry="36" fill="#94A3B8"/>
+      <ellipse cx="675" cy="315" rx="70" ry="37" fill="#1F5216"/>
+      <ellipse cx="675" cy="312" rx="60" ry="31" fill="#3B7327"/>
+      <!-- Sedimentador y Floculador con agua tratada azul -->
+      <polygon points="775,455 895,388 995,428 875,495" fill="#475569"/>
+      <polygon points="788,455 895,395 982,428 875,488" fill="url(#waterGrad)"/>
+      <!-- Caseta de Bombeo y Válvulas -->
+      <polygon points="735,535 815,490 885,518 805,563" fill="#F8FAFC"/>
+      <polygon points="735,535 805,563 805,605 735,577" fill="#E2E8F0"/>
+      <polygon points="805,563 885,518 885,560 805,605" fill="#CBD5E1"/>
+      <!-- Tuberías de impulsión y aducción -->
+      <path d="M740,425 L825,472 L815,525" stroke="#0284C7" stroke-width="10" fill="none" stroke-linejoin="round"/>
+      <path d="M885,485 L1035,545" stroke="#E09F3E" stroke-width="8" fill="none"/>
+      
+    <g filter="url(#shadowSm)">
+      <line x1="675" y1="315" x2="650" y2="215" stroke="#1F5216" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="675" cy="315" r="6.5" fill="#1F5216" stroke="#FFFFFF" stroke-width="2.5"/>
+      <rect x="511.8" y="196" width="276.4" height="36" rx="12" fill="#FFFFFF" stroke="#1F5216" stroke-width="2.5"/>
+      <text x="650" y="220" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="14" fill="#0F2A1F">Reservorio y Almacenamiento</text>
+    </g>
+      
+    <g filter="url(#shadowSm)">
+      <line x1="885" y1="440" x2="1015" y2="285" stroke="#1F5216" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="885" cy="440" r="6.5" fill="#1F5216" stroke="#FFFFFF" stroke-width="2.5"/>
+      <rect x="876.8" y="266" width="276.4" height="36" rx="12" fill="#FFFFFF" stroke="#1F5216" stroke-width="2.5"/>
+      <text x="1015" y="290" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="14" fill="#0F2A1F">Tratamiento / Sedimentación</text>
+    </g>
+      
+    <g filter="url(#shadowSm)">
+      <line x1="815" y1="548" x2="975" y2="625" stroke="#1F5216" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="815" cy="548" r="6.5" fill="#1F5216" stroke="#FFFFFF" stroke-width="2.5"/>
+      <rect x="832.2" y="606" width="285.59999999999997" height="36" rx="12" fill="#FFFFFF" stroke="#1F5216" stroke-width="2.5"/>
+      <text x="975" y="630" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="14" fill="#0F2A1F">Caseta de Bombeo e Impulsión</text>
+    </g>
+    
+
+  <!-- Columna editorial izquierda (estilo infografía Las Praderas) -->
+  <g transform="translate(52, 54)">
+    <text x="0" y="24" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="22" fill="#0F2A1F" letter-spacing="1.5">CHOSICA EN CIFRAS · SECTOR CHOSICA</text>
+    <rect x="0" y="38" width="295" height="9" rx="4.5" fill="#A3E635"/>
+
+    <text x="0" y="105" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">CHOSICA | Planta de</text>
+    <text x="0" y="157" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">Tratamiento de Agua</text>
+    <text x="0" y="209" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">Quebrada Juan Carossio</text>
+    <text x="0" y="261" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">(1ra Etapa)</text>
+
+    <!-- Bloque Beneficiarios -->
+    <g transform="translate(0, 335)">
+      <rect x="0" y="0" width="380" height="78" rx="10" fill="#A3E635"/>
+      <text x="18" y="54" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">Más de 80,000+ (alcance potencial)</text>
+      <text x="4" y="114" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="30" fill="#0F2A1F">vecinos beneficiados</text>
+    </g>
+
+    <!-- Bloque Inversión -->
+    <g transform="translate(0, 485)">
+      <rect x="0" y="0" width="380" height="78" rx="10" fill="#A3E635"/>
+      <text x="18" y="54" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="42" fill="#0F2A1F">S/ 0.76 millones</text>
+      <text x="4" y="114" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="30" fill="#0F2A1F">de inversión (2025)</text>
+    </g>
+  </g>
+
+  <!-- Pie de lámina oficial -->
+  <line x1="48" y1="686" x2="1152" y2="686" stroke="#1F5216" stroke-width="2.5"/>
+  <text x="52" y="722" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="25" fill="#0F2A1F">Sector Chosica · Desarrollo Humano y Educación · Lurigancho-Chosica</text>
+  <text x="1148" y="722" text-anchor="end" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="18" fill="#1F5216">Memoria de Gestión Municipal 2023–2026 · Vista 3D</text>
+</svg>

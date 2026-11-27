@@ -84,7 +84,7 @@ async function postJson(url, payload, { ok, error }) {
       acceptPrivacy: document.getElementById('c-privacy').checked,
       _gotcha: form.querySelector('input[name="_gotcha"]')?.value || ''
     }, {
-      ok: () => { form.reset(); show('bg-green-50 text-green-900', '¡Gracias! Recibimos tu mensaje y te responderemos pronto.'); count.textContent = '0 / 1500'; },
+      ok: () => { form.reset(); show('bg-green-50 text-green-900', 'Recibimos tu mensaje. Gracias por escribir.'); count.textContent = '0 / 1500'; },
       error: (m) => show('bg-red-50 text-red-800', m || 'No se pudo enviar. Inténtalo nuevamente en unos minutos.')
     });
     btn.disabled = false;

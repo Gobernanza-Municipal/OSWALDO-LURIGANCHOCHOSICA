@@ -4,40 +4,40 @@ import { reduceMotion } from '../../core/index.js';
 
 const OBRAS_STACK = [
   {
-    num: '01', cat: 'Infraestructura Vial · 2026', titulo: 'Nuevo Puente Definitivo La Capitana',
-    resumen: 'Puente de 50 m, 2 carriles, veredas de 1.80 m, aisladores sísmicos y 32 sumideros sobre la quebrada Huaycoloro beneficiando a más de 300,000 usuarios.',
-    fotos: ['assets/canva_media/imagenes/img_08_1120x630.png', 'assets/canva_media/imagenes/img_14_997x591.png', 'assets/canva_media/imagenes/img_18_1229x922.png'],
+    num: '01', cat: 'Obra Emblemática · Cerro Camote', titulo: 'Valle El Triunfo: 33 Calles y Pasaje Huanta',
+    resumen: 'Más de 39,000 m² de pavimento flexible, 8 km de pistas, alameda central iluminada y la escalinata artística Pasaje Huanta con S/ 10.01 millones de inversión para +13,000 vecinos.',
+    fotos: ['assets/contenido/valle-el-triunfo/triunfo-11.jpg', 'assets/contenido/valle-el-triunfo/triunfo-5.jpg', 'assets/contenido/valle-el-triunfo/triunfo-12.jpg'],
+    href: 'mapa.html?eje=infraestructura'
+  },
+  {
+    num: '02', cat: 'Pistas, Veredas y Bulevar · 2026', titulo: 'Transformación Integral en Las Praderas',
+    resumen: 'Inversión de S/ 6.78 millones cofinanciada con el Ministerio de Vivienda que transformó Cerro Camote con pistas, pérgolas y áreas verdes para más de 4,600 vecinos.',
+    fotos: ['assets/contenido/las-praderas/praderas-1.jpg', 'assets/contenido/las-praderas/praderas-3.jpg', 'assets/canva_media/imagenes/img_17_1600x900.png'],
+    href: 'mapa.html?eje=infraestructura'
+  },
+  {
+    num: '03', cat: 'Infraestructura Vial · Huachipa', titulo: 'Puente Bailey “Cadena” y Nuevo Puente La Capitana',
+    resumen: 'Instalación con grúa del Puente Bailey “Cadena” sobre la canalización de la quebrada Huaycoloro y construcción del puente definitivo de 50 m beneficiando a más de 300,000 usuarios.',
+    fotos: ['assets/contenido/puente-bailey-cadena/cadena-4.jpg', 'assets/contenido/puente-bailey-cadena/cadena-5.jpg', 'assets/canva_media/imagenes/img_08_1120x630.png'],
     href: 'mapa.html'
   },
   {
-    num: '02', cat: 'Gestión de Riesgos · Premio BPGP 2026', titulo: 'Barreras Dinámicas (D.U. N.° 008-2026)',
+    num: '04', cat: 'Pistas y Veredas en Chosica · 2025–2026', titulo: 'San Fernando Alto, Las Flores del Ayllu y Yanacoto',
+    resumen: 'Asfaltado integral, óvalo central arborizado en San Fernando Alto, veredas escalonadas en Las Flores del Ayllu y pavimento con badenes en Rinconada de Yanacoto.',
+    fotos: ['assets/contenido/san-fernando-alto/san-fernando-3.jpg', 'assets/contenido/flores-ayllu/ayllu-1.jpg', 'assets/contenido/pistas-yanacoto/yanacoto-2.jpg'],
+    href: 'mapa.html?eje=infraestructura'
+  },
+  {
+    num: '05', cat: 'Gestión de Riesgos · Premio BPGP 2026', titulo: 'Barreras Dinámicas (D.U. N.° 008-2026) y Río Rímac',
     resumen: '20 de 22 barreras recuperadas (90.91 %) y 53 intervenciones preventivas en quebradas y río Rímac con balance de 0 damnificados en 2025–2026.',
-    fotos: ['assets/canva_media/imagenes/img_10_945x756.png', 'assets/canva_media/imagenes/img_15_1152x864.png', 'assets/canva_media/imagenes/img_16_1152x864.png'],
+    fotos: ['assets/canva_media/imagenes/img_10_945x756.png', 'assets/canva_media/imagenes/img_15_1152x864.png', 'assets/canva_media/imagenes/img_09_1076x717.png'],
     href: 'mapa.html?eje=riesgos'
   },
   {
-    num: '03', cat: 'Pistas, Veredas y Áreas Verdes · 2026', titulo: 'Transformación Integral en Las Praderas',
-    resumen: 'Inversión de S/ 6.78 millones cofinanciada con el Ministerio de Vivienda que transformó Cerro Camote para más de 4,600 vecinos.',
-    fotos: ['assets/canva_media/imagenes/img_17_1600x900.png', 'assets/canva_media/imagenes/img_13_1600x989.png', 'assets/canva_media/imagenes/img_04_1008x568.png'],
-    href: 'mapa.html?eje=infraestructura'
-  },
-  {
-    num: '04', cat: 'Conectividad Interdistrital · EMAPE', titulo: '3 Nuevos Puentes Modulares de Doble Vía',
-    resumen: 'Puente Cantuta (Caracol), Vallecito (El Cuadro) y Santa Clara / Santa Rosa conectando Lurigancho-Chosica con Chaclacayo y Ate.',
-    fotos: ['assets/canva_media/imagenes/img_09_1076x717.png', 'assets/canva_media/imagenes/img_02_1008x568.png', 'assets/canva_media/imagenes/img_03_1008x568.png'],
-    href: 'mapa.html?eje=infraestructura'
-  },
-  {
-    num: '05', cat: 'Seguridad Ciudadana · 2024–2026', titulo: 'Renovación de Serenazgo y Videovigilancia',
-    resumen: '18 camionetas, 70 motocicletas, 10 cuatrimotos, 55 casetas de seguridad, patrullaje integrado 24 h con la PNP y centro de videovigilancia en Ñaña.',
-    fotos: ['assets/canva_media/imagenes/img_12_864x864.png', 'assets/canva_media/imagenes/img_16_1152x864.png', 'assets/canva_media/imagenes/img_05_1008x568.png'],
-    href: 'mapa.html?eje=seguridad'
-  },
-  {
-    num: '06', cat: 'Agua, Saneamiento y Deporte · 2023–2026', titulo: 'Agua en Chosica y Valle El Triunfo (Cerro Camote)',
-    resumen: 'Planta de tratamiento Juan Carossio (+80 mil hab.), sistemas de agua en Nicolás de Piérola–Quirio y Mariscal Castilla, y 33 calles pavimentadas en Valle El Triunfo.',
-    fotos: ['assets/canva_media/imagenes/img_04_1008x568.png', 'assets/canva_media/imagenes/img_07_1434x956.png', 'assets/canva_media/imagenes/img_14_997x591.png'],
-    href: 'mapa.html?eje=desarrollo-humano'
+    num: '06', cat: 'Agua, Deporte y Seguridad · 2023–2026', titulo: 'Agua en Chosica, Coliseo Carmela Estrella y Estadio',
+    resumen: 'Planta de tratamiento Juan Carossio (+80 mil hab.), pozos en Nicolás de Piérola–Quirio, reapertura del Coliseo Carmela Estrella y grass sintético en Nicolás de Piérola.',
+    fotos: ['assets/canva_media/imagenes/img_04_1008x568.png', 'assets/contenido/pistas-yanacoto/yanacoto-1.jpg', 'assets/contenido/valle-el-triunfo/triunfo-1.jpg'],
+    href: 'mapa.html?eje=espacios-publicos'
   }
 ];
 
@@ -93,5 +93,6 @@ export function initStackCards() {
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
   window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
   update();
 }

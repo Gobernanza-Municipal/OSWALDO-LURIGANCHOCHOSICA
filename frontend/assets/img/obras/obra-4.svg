@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDFBF7"/>
+      <stop offset="55%" stop-color="#F4F8F2"/>
+      <stop offset="100%" stop-color="#E6EFE3"/>
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FDFBF7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="earthLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <linearGradient id="earthRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="concreteWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <filter id="shadowSm" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+    <filter id="blurShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo editorial crema + cielo andino -->
+  <rect width="1200" height="750" fill="url(#bgGrad)"/>
+  <rect x="420" y="0" width="780" height="360" fill="url(#skyGrad)"/>
+
+  <!-- Cerros andinos de Lurigancho-Chosica al fondo -->
+  <polygon points="430,330 610,135 795,255 965,115 1200,265 1200,395 430,395" fill="#E7D5C0" opacity="0.72"/>
+  <polygon points="560,340 755,165 920,275 1095,145 1200,235 1200,395 560,395" fill="#D6BFA6" opacity="0.65"/>
+
+  <!-- Escena arquitectónica 3D isométrica según tipología de la obra -->
+  
+      
+    <!-- Sombra proyectada del bloque isométrico 3D -->
+    <polygon points="480,585 835,710 1170,515 815,395" fill="rgba(15,23,42,0.22)" filter="url(#blurShadow)"/>
+    <!-- Cara frontal izquierda del estrato de terreno -->
+    <polygon points="470,515 825,655 825,702 470,562" fill="url(#earthLeft)"/>
+    <!-- Cara frontal derecha del estrato de terreno -->
+    <polygon points="825,655 1155,465 1155,512 825,702" fill="url(#earthRight)"/>
+    <!-- Superficie superior base del bloque 3D -->
+    <polygon points="470,515 800,330 1155,465 825,655" fill="#E2E8F0"/>
+      <!-- Cauce del río Rímac en 3D -->
+      <polygon points="620,430 740,362 1085,500 965,568" fill="url(#waterGrad)"/>
+      <path d="M675,435 Q835,495 1005,535" stroke="#BAE6FD" stroke-width="4" stroke-dasharray="14 10" fill="none" opacity="0.8"/>
+      <!-- Enrocado ribereño -->
+      <polygon points="590,446 625,426 970,564 935,584" fill="#94A3B8"/>
+      <polygon points="735,365 770,345 1115,483 1080,503" fill="#64748B"/>
+      <!-- Tablero asfaltado 3D de doble vía que cruza el río -->
+      <polygon points="525,530 955,285 1035,318 605,563" fill="#1E293B"/>
+      <polygon points="525,530 605,563 605,578 525,545" fill="#475569"/>
+      <polygon points="605,563 1035,318 1035,333 605,578" fill="#334155"/>
+      <!-- Doble línea amarilla central -->
+      <line x1="565" y1="544" x2="995" y2="300" stroke="#FACC15" stroke-width="4" stroke-dasharray="14 9"/>
+      <!-- Arcos parabólicos 3D de acero verde y péndolas -->
+      <path d="M590,492 Q760,210 950,290" stroke="#1F5216" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <path d="M650,522 Q820,240 1010,320" stroke="#2E7D32" stroke-width="11" fill="none" stroke-linecap="round"/>
+      <line x1="680" y1="365" x2="680" y2="444" stroke="#E2E8F0" stroke-width="3"/>
+      <line x1="755" y1="318" x2="755" y2="402" stroke="#E2E8F0" stroke-width="3"/>
+      <line x1="830" y1="296" x2="830" y2="360" stroke="#E2E8F0" stroke-width="3"/>
+      <line x1="740" y1="395" x2="740" y2="474" stroke="#CBD5E1" stroke-width="3"/>
+      <line x1="815" y1="348" x2="815" y2="432" stroke="#CBD5E1" stroke-width="3"/>
+      <!-- Vehículos 3D -->
+      <g transform="translate(715,435)">
+        <polygon points="0,12 28,-4 46,4 18,20" fill="#E09F3E"/>
+        <polygon points="6,4 24,-6 36,0 18,10" fill="#38BDF8"/>
+      </g>
+      
+    <g filter="url(#shadowSm)">
+      <line x1="780" y1="315" x2="695" y2="225" stroke="#1F5216" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="780" cy="315" r="6.5" fill="#1F5216" stroke="#FFFFFF" stroke-width="2.5"/>
+      <rect x="589" y="206" width="212" height="36" rx="12" fill="#FFFFFF" stroke="#1F5216" stroke-width="2.5"/>
+      <text x="695" y="230" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="14" fill="#0F2A1F">Arco Metálico 94.5 m</text>
+    </g>
+      
+    <g filter="url(#shadowSm)">
+      <line x1="750" y1="445" x2="975" y2="255" stroke="#1F5216" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="750" cy="445" r="6.5" fill="#1F5216" stroke="#FFFFFF" stroke-width="2.5"/>
+      <rect x="873.6" y="236" width="202.79999999999998" height="36" rx="12" fill="#FFFFFF" stroke="#1F5216" stroke-width="2.5"/>
+      <text x="975" y="260" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="14" fill="#0F2A1F">Doble Vía Asfaltada</text>
+    </g>
+      
+    <g filter="url(#shadowSm)">
+      <line x1="895" y1="520" x2="995" y2="615" stroke="#1F5216" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="895" cy="520" r="6.5" fill="#1F5216" stroke="#FFFFFF" stroke-width="2.5"/>
+      <rect x="866" y="596" width="258" height="36" rx="12" fill="#FFFFFF" stroke="#1F5216" stroke-width="2.5"/>
+      <text x="995" y="620" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="14" fill="#0F2A1F">Defensa y Cauce Río Rímac</text>
+    </g>
+    
+
+  <!-- Columna editorial izquierda (estilo infografía Las Praderas) -->
+  <g transform="translate(52, 54)">
+    <text x="0" y="24" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="22" fill="#0F2A1F" letter-spacing="1.5">CHOSICA EN CIFRAS · SECTOR CARAPONGO</text>
+    <rect x="0" y="38" width="295" height="9" rx="4.5" fill="#A3E635"/>
+
+    <text x="0" y="105" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">SANTA CLARA / SANTA</text>
+    <text x="0" y="157" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">ROSA | Conexión</text>
+    <text x="0" y="209" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">adicional hacia Ate —</text>
+    <text x="0" y="261" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">Puente Modular</text>
+
+    <!-- Bloque Beneficiarios -->
+    <g transform="translate(0, 335)">
+      <rect x="0" y="0" width="380" height="78" rx="10" fill="#A3E635"/>
+      <text x="18" y="54" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">Más de 45,000</text>
+      <text x="4" y="114" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="30" fill="#0F2A1F">vecinos beneficiados</text>
+    </g>
+
+    <!-- Bloque Inversión -->
+    <g transform="translate(0, 485)">
+      <rect x="0" y="0" width="380" height="78" rx="10" fill="#A3E635"/>
+      <text x="18" y="54" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="42" fill="#0F2A1F">S/ 4.50 millones</text>
+      <text x="4" y="114" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="30" fill="#0F2A1F">de inversión (2026)</text>
+    </g>
+  </g>
+
+  <!-- Pie de lámina oficial -->
+  <line x1="48" y1="686" x2="1152" y2="686" stroke="#1F5216" stroke-width="2.5"/>
+  <text x="52" y="722" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="25" fill="#0F2A1F">Sector Carapongo · Infraestructura y Conectividad · Lurigancho-Chosica</text>
+  <text x="1148" y="722" text-anchor="end" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="18" fill="#1F5216">Memoria de Gestión Municipal 2023–2026 · Vista 3D</text>
+</svg>

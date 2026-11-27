@@ -2,20 +2,30 @@
 import { addBox, addCyl, addLamp, addPerson, addBoulder, addAO } from './map.three.parts.js';
 import { addSculptedVehicle, addPalmTree } from './map.three.details.js';
 import { buildBarrera, buildDefensa } from './map.three.risk.js';
-import { buildEstadio, buildVial } from './map.three.urban.js';
+import { buildEstadio, buildVial, buildMuro, buildEscalera, buildParque, buildPlanta, buildEducacion, buildSeguridad } from './map.three.urban.js';
 
-function getKind(o) {
+export function getKind(o) {
+  if (o.tipo3d) {
+    if (o.tipo3d.startsWith('puente')) return 'puente';
+    return o.tipo3d;
+  }
   const n = o.nombre.toLowerCase();
   if (n.includes('puente')) return 'puente';
-  if (n.includes('campo deportivo') || n.includes('estadio')) return 'estadio';
+  if (n.includes('campo deportivo') || n.includes('estadio') || n.includes('coliseo') || n.includes('complejo deportivo')) return 'estadio';
   if (n.includes('barrera')) return 'barrera';
-  if (n.includes('defensa ribereña') || n.includes('rímac')) return 'defensa';
+  if (n.includes('defensa ribereña') || n.includes('rímac') || n.includes('bocatoma') || n.includes('canal ')) return 'defensa';
+  if (n.includes('muro')) return 'muro';
+  if (n.includes('escalera')) return 'escalera';
+  if (n.includes('parque')) return 'parque';
+  if (n.includes('agua') || n.includes('pozo') || n.includes('reservorio') || n.includes('desagüe') || n.includes('planta')) return 'planta';
+  if (n.includes('i.e.') || n.includes('educativa') || n.includes('colegio')) return 'educacion';
+  if (n.includes('videovigilancia') || n.includes('serenazgo') || n.includes('seguridad')) return 'seguridad';
   return 'vial';
 }
 
 function buildPuente(o, P, anims) {
   const g = new THREE.Group();
-  const isCap = o.id === 1;
+  const isCap = o.id === 1 || o.tipo3d === 'puente-arco';
   g.rotation.y = ((isCap ? -18 : 22) * Math.PI) / 180;
 
   // Cauce canalizado + sombra de contacto + riberas enrocadas con rocas 3D
@@ -130,11 +140,58 @@ function buildPuente(o, P, anims) {
   return g;
 }
 
+function addStructureNameplate(g, o) {
+  if (typeof document === 'undefined') return;
+  const c = document.createElement('canvas');
+  c.width = 1024;
+  c.height = 220;
+  const ctx = c.getContext('2d');
+  // Placa arquitectónica 3D con borde verde bosque y acento dorado
+  ctx.fillStyle = 'rgba(15, 42, 31, 0.94)';
+  ctx.strokeStyle = '#97D13F';
+  ctx.lineWidth = 8;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(14, 14, 996, 192, 36);
+  else ctx.rect(14, 14, 996, 192);
+  ctx.fill();
+  ctx.stroke();
+
+  ctx.fillStyle = '#97D13F';
+  ctx.font = '800 30px Poppins, Arial, sans-serif';
+  ctx.textAlign = 'center';
+  ctx.fillText(`OBRA #${o.id} · SECTOR ${(o.sector || '').toUpperCase()} · S/ ${Number(o.inversion || 0).toFixed(2)}M`, 512, 72);
+
+  ctx.fillStyle = '#FFFFFF';
+  const title = String(o.nombre || '');
+  ctx.font = title.length > 48 ? '800 33px Poppins, Arial, sans-serif' : '800 38px Poppins, Arial, sans-serif';
+  const maxTxt = title.length > 56 ? title.slice(0, 54) + '…' : title;
+  ctx.fillText(maxTxt, 512, 146);
+
+  const tex = new THREE.CanvasTexture(c);
+  tex.needsUpdate = true;
+  const mat = new THREE.SpriteMaterial({ map: tex, transparent: true, depthTest: false });
+  const sp = new THREE.Sprite(mat);
+  sp.name = 'obra-nameplate';
+  sp.position.set(0, 39, 0);
+  sp.scale.set(66, 14.2, 1);
+  sp.renderOrder = 999;
+  g.add(sp);
+}
+
 export function buildThreeObra(o, P, anims) {
   const kind = getKind(o);
-  if (kind === 'puente') return buildPuente(o, P, anims);
-  if (kind === 'estadio') return buildEstadio(o, P, anims);
-  if (kind === 'barrera') return buildBarrera(o, P, anims);
-  if (kind === 'defensa') return buildDefensa(o, P, anims);
-  return buildVial(o, P, anims);
+  let g;
+  if (kind === 'puente') g = buildPuente(o, P, anims);
+  else if (kind === 'estadio') g = buildEstadio(o, P, anims);
+  else if (kind === 'barrera') g = buildBarrera(o, P, anims);
+  else if (kind === 'defensa') g = buildDefensa(o, P, anims);
+  else if (kind === 'muro') g = buildMuro(o, P, anims);
+  else if (kind === 'escalera') g = buildEscalera(o, P, anims);
+  else if (kind === 'parque') g = buildParque(o, P, anims);
+  else if (kind === 'planta') g = buildPlanta(o, P, anims);
+  else if (kind === 'educacion') g = buildEducacion(o, P, anims);
+  else if (kind === 'seguridad') g = buildSeguridad(o, P, anims);
+  else g = buildVial(o, P, anims);
+  addStructureNameplate(g, o);
+  return g;
 }

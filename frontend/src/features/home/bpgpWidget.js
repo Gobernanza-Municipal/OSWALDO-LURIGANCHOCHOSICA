@@ -3,31 +3,31 @@ import { animateNumber } from '../../core/counter.js';
 
 const BPGP_TABS = {
   barreras: {
-    badge: '90,91 % · Gestión de Riesgos (D.U. N.° 008-2026)',
-    title: '20 de las 22 barreras dinámicas volvieron a funcionar',
-    desc: 'Oficializadas mediante el Decreto de Urgencia N.° 008-2026 tras estar años guardadas en almacén de Santa Eulalia. Instaladas estratégicamente en Quebrada Yanacoto (1), Quirio (1), La Ronda (1), Chacrasana (2) y Señor de los Milagros (1).',
-    chips: ['Yanacoto (1)', 'Quirio (1)', 'La Ronda (1)', 'Chacrasana (2)', 'Sr. de los Milagros (1)'],
+    badge: '90,91 % · 20 de 22 barreras existentes operativas',
+    title: '20 de las 22 barreras dinámicas existentes volvieron a operar (90,91 %)',
+    desc: 'La práctica ganadora del Premio BPGP 2026 recuperó 20 de las 22 barreras existentes en quebradas de Chosica. Adicionalmente, mediante el D.U. N.° 008-2026 (19/08/2026) se previeron 6 nuevas unidades con intervención autorizada a la ANA en Yanacoto (1), Quirio (1), La Ronda (1), Chacrasana (2) y Señor de los Milagros (1).',
+    chips: ['20/22 barreras existentes (90,91 %)', 'Ficha separada: 6 previstas D.U. 008-2026', 'Articulación con ANA', 'Premio BPGP 2026'],
     kpiIndex: 0
   },
   intervenciones: {
-    badge: '53 Intervenciones · Acción Preventiva Integral',
-    title: '24 en quebradas críticas y 29 en el cauce del río Rímac',
-    desc: 'Descolmatación continua, limpieza de cauces, diques y defensas ribereñas ejecutadas antes de la temporada de lluvias en trabajo articulado entre la Municipalidad de Lurigancho-Chosica, la Autoridad Nacional del Agua (ANA) y el Gobierno Central.',
-    chips: ['24 en quebradas', '29 en río Rímac', 'Defensa ribereña', 'Articulación con ANA'],
+    badge: '53 Intervenciones Físicas (2025–2026) + 18 Equipos de Monitoreo',
+    title: '24 intervenciones en quebradas, 29 en el río Rímac y 6 brigadas voluntarias',
+    desc: 'Durante 2025–2026 se ejecutaron 53 intervenciones físicas (24 en quebradas y 29 en el cauce del río Rímac), se reforzaron 18 equipos de monitoreo (9 sistemas de alerta temprana SAT y 9 pluviómetros) y se organizaron 6 brigadas comunitarias voluntarias.',
+    chips: ['24 en quebradas', '29 en el río Rímac', '9 SAT + 9 pluviómetros (18 equipos)', '6 brigadas voluntarias'],
     kpiIndex: 1
   },
   damnificados: {
-    badge: '0 Damnificados · Protección de la Vida Humana',
-    title: 'Cero personas damnificadas, heridas o fallecidas (2025–2026)',
-    desc: 'En todas las zonas intervenidas durante las temporadas de lluvias intensas de 2025 y 2026 no se registraron personas damnificadas, heridas ni fallecidas, validando la eficacia técnica de la prevención municipal.',
-    chips: ['Temporada 2025: 0 daños', 'Temporada 2026: 0 daños', '0 heridos ni fallecidos', 'Viviendas protegidas'],
+    badge: '0 Fallecidos, Heridos y Damnificados · Alcance: Zonas Intervenidas',
+    title: 'Cero fallecidos, heridos y damnificados en zonas intervenidas (2025 y 2026)',
+    desc: 'Alcance del indicador: en las zonas intervenidas, durante las temporadas de lluvias de 2025 y 2026, la ficha oficial del Premio BPGP 2026 reporta cero fallecidos, cero heridos y cero damnificados.',
+    chips: ['Alcance: Zonas intervenidas', 'Lluvias 2025: 0 afectados', 'Lluvias 2026: 0 afectados', 'Fuente: Ficha Premio BPGP 2026'],
     kpiIndex: 2
   },
   beneficiarios: {
-    badge: '¿A quiénes benefició? · Premio BPGP 2026 (CAD)',
-    title: 'Familias y barrios expuestos a huaicos e inundaciones',
-    desc: 'Benefició directamente a los vecinos de las zonas intervenidas expuestas a huaicos e inundaciones en quebradas de alta pendiente y riberas del Rímac. Reconocido con el Premio a las Buenas Prácticas en Gestión Pública 2026 por Ciudadanos al Día (CAD) y la Universidad del Pacífico.',
-    chips: ['Ciudadanos al Día (CAD)', 'Universidad del Pacífico', 'Zonas de alta pendiente', 'Prevención Fenómeno El Niño'],
+    badge: 'Ganadora Premio BPGP 2026 · Movilidad y Espacios Públicos Sostenibles',
+    title: '«Chosica se prepara antes de las lluvias» — Ciudadanos al Día (CAD)',
+    desc: 'Reconocida como ganadora del Premio a las Buenas Prácticas en Gestión Pública 2026 en la categoría Movilidad y Espacios Públicos Sostenibles por recuperar barreras existentes y combinar obras de mitigación, monitoreo temprano y brigadas comunitarias.',
+    chips: ['Ganadora BPGP 2026 (CAD)', 'Movilidad y Espacios Públicos Sostenibles', '18 equipos de monitoreo', '6 brigadas comunitarias'],
     kpiIndex: -1
   }
 };

@@ -32,6 +32,45 @@ export function serveFileUseCase(req, res) {
     return res.end('403 - Acceso denegado');
   }
 
+  const ext = path.extname(target.fullPath).toLowerCase();
+  const mime = MIME_TYPES[ext] || 'application/octet-stream';
+
+  // Streaming con soporte HTTP Range (206 Partial Content) para videos MP4/WebM
+  if (ext === '.mp4' || ext === '.webm') {
+    fs.stat(target.fullPath, (sErr, stat) => {
+      if (sErr || !stat.isFile()) {
+        res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' });
+        return res.end('404 - Recurso no encontrado');
+      }
+      applySecurityHeaders(res, ext, target.isAsset);
+      const total = stat.size;
+      const range = req.headers.range;
+      if (range) {
+        const parts = range.replace(/bytes=/, '').split('-');
+        const start = parseInt(parts[0], 10) || 0;
+        const end = parts[1] ? Math.min(parseInt(parts[1], 10), total - 1) : total - 1;
+        if (start >= total || start > end) {
+          res.writeHead(416, { 'Content-Range': `bytes */${total}` });
+          return res.end();
+        }
+        res.writeHead(206, {
+          'Content-Range': `bytes ${start}-${end}/${total}`,
+          'Accept-Ranges': 'bytes',
+          'Content-Length': end - start + 1,
+          'Content-Type': mime
+        });
+        return fs.createReadStream(target.fullPath, { start, end }).pipe(res);
+      }
+      res.writeHead(200, {
+        'Content-Length': total,
+        'Accept-Ranges': 'bytes',
+        'Content-Type': mime
+      });
+      return fs.createReadStream(target.fullPath).pipe(res);
+    });
+    return;
+  }
+
   fs.readFile(target.fullPath, (err, content) => {
     if (err) {
       const code = err.code === 'ENOENT' ? 404 : 500;
@@ -39,8 +78,6 @@ export function serveFileUseCase(req, res) {
       return res.end(code === 404 ? '404 - Recurso no encontrado' : '500 - Error interno');
     }
 
-    const ext = path.extname(target.fullPath).toLowerCase();
-    const mime = MIME_TYPES[ext] || 'application/octet-stream';
     applySecurityHeaders(res, ext, target.isAsset);
 
     const acceptsGzip = (req.headers['accept-encoding'] || '').includes('gzip');

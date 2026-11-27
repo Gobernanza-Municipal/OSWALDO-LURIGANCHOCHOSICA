@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FDFBF7"/>
+      <stop offset="55%" stop-color="#F4F8F2"/>
+      <stop offset="100%" stop-color="#E6EFE3"/>
+    </linearGradient>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BAE6FD" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="#FDFBF7" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="earthLeft" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <linearGradient id="earthRight" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#B45309"/>
+      <stop offset="100%" stop-color="#78350F"/>
+    </linearGradient>
+    <linearGradient id="waterGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0284C7"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <linearGradient id="concreteWall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="100%" stop-color="#94A3B8"/>
+    </linearGradient>
+    <filter id="shadowSm" x="-15%" y="-15%" width="130%" height="130%">
+      <feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#0F172A" flood-opacity="0.18"/>
+    </filter>
+    <filter id="blurShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+
+  <!-- Fondo editorial crema + cielo andino -->
+  <rect width="1200" height="750" fill="url(#bgGrad)"/>
+  <rect x="420" y="0" width="780" height="360" fill="url(#skyGrad)"/>
+
+  <!-- Cerros andinos de Lurigancho-Chosica al fondo -->
+  <polygon points="430,330 610,135 795,255 965,115 1200,265 1200,395 430,395" fill="#E7D5C0" opacity="0.72"/>
+  <polygon points="560,340 755,165 920,275 1095,145 1200,235 1200,395 560,395" fill="#D6BFA6" opacity="0.65"/>
+
+  <!-- Escena arquitectónica 3D isométrica según tipología de la obra -->
+  
+      
+    <!-- Sombra proyectada del bloque isométrico 3D -->
+    <polygon points="480,585 835,710 1170,515 815,395" fill="rgba(15,23,42,0.22)" filter="url(#blurShadow)"/>
+    <!-- Cara frontal izquierda del estrato de terreno -->
+    <polygon points="470,515 825,655 825,702 470,562" fill="url(#earthLeft)"/>
+    <!-- Cara frontal derecha del estrato de terreno -->
+    <polygon points="825,655 1155,465 1155,512 825,702" fill="url(#earthRight)"/>
+    <!-- Superficie superior base del bloque 3D -->
+    <polygon points="470,515 800,330 1155,465 825,655" fill="#E2E8F0"/>
+      <!-- Explanada táctica -->
+      <polygon points="495,512 802,338 1130,464 823,638" fill="#1E293B"/>
+      <!-- Edificio Centro de Videovigilancia Ñaña -->
+      <polygon points="625,405 795,310 905,352 735,447" fill="#1F5216"/>
+      <polygon points="625,405 735,447 735,538 625,496" fill="#F8FAFC"/>
+      <polygon points="735,447 905,352 905,443 735,538" fill="#CBD5E1"/>
+      <polygon points="750,455 890,376 890,422 750,501" fill="#0284C7"/>
+      <!-- Torre antena radio troncalizado TETRA / GPS -->
+      <line x1="795" y1="335" x2="795" y2="205" stroke="#64748B" stroke-width="6"/>
+      <circle cx="795" cy="198" r="9" fill="#EF4444"/>
+      <circle cx="795" cy="198" r="18" fill="none" stroke="#EF4444" stroke-width="2" opacity="0.6"/>
+      <!-- Caseta de seguridad y Camionetas de Serenazgo -->
+      <polygon points="535,495 595,462 640,480 580,513" fill="#265813"/>
+      <polygon points="535,495 580,513 580,555 535,537" fill="#FFFFFF"/>
+      <g transform="translate(825,510)">
+        <polygon points="0,16 42,-8 68,2 26,26" fill="#1D4ED8"/>
+        <polygon points="10,6 36,-8 52,-2 26,12" fill="#BAE6FD"/>
+        <rect x="24" y="-8" width="12" height="5" rx="2" fill="#EF4444"/>
+      </g>
+      
+    <g filter="url(#shadowSm)">
+      <line x1="795" y1="235" x2="650" y2="215" stroke="#1F5216" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="795" cy="235" r="6.5" fill="#1F5216" stroke="#FFFFFF" stroke-width="2.5"/>
+      <rect x="525.6" y="196" width="248.79999999999998" height="36" rx="12" fill="#FFFFFF" stroke="#1F5216" stroke-width="2.5"/>
+      <text x="650" y="220" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="14" fill="#0F2A1F">Antena Radio TETRA y GPS</text>
+    </g>
+      
+    <g filter="url(#shadowSm)">
+      <line x1="815" y1="425" x2="1025" y2="275" stroke="#1F5216" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="815" cy="425" r="6.5" fill="#1F5216" stroke="#FFFFFF" stroke-width="2.5"/>
+      <rect x="873" y="256" width="304" height="36" rx="12" fill="#FFFFFF" stroke="#1F5216" stroke-width="2.5"/>
+      <text x="1025" y="280" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="14" fill="#0F2A1F">Centro de Videovigilancia 24/7</text>
+    </g>
+      
+    <g filter="url(#shadowSm)">
+      <line x1="855" y1="525" x2="975" y2="620" stroke="#1F5216" stroke-width="3.5" stroke-linecap="round"/>
+      <circle cx="855" cy="525" r="6.5" fill="#1F5216" stroke="#FFFFFF" stroke-width="2.5"/>
+      <rect x="832.2" y="601" width="285.59999999999997" height="36" rx="12" fill="#FFFFFF" stroke="#1F5216" stroke-width="2.5"/>
+      <text x="975" y="625" text-anchor="middle" font-family="Poppins, Arial, sans-serif" font-weight="700" font-size="14" fill="#0F2A1F">Flota Serenazgo y 55 Casetas</text>
+    </g>
+    
+
+  <!-- Columna editorial izquierda (estilo infografía Las Praderas) -->
+  <g transform="translate(52, 54)">
+    <text x="0" y="24" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="22" fill="#0F2A1F" letter-spacing="1.5">CHOSICA EN CIFRAS · CUI 2606038</text>
+    <rect x="0" y="38" width="295" height="9" rx="4.5" fill="#A3E635"/>
+
+    <text x="0" y="105" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">SEGURIDAD | Ampliación</text>
+    <text x="0" y="157" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">del Servicio de</text>
+    <text x="0" y="209" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">Seguridad Ciudadana</text>
+    <text x="0" y="261" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">Local (CUI 2606038)</text>
+
+    <!-- Bloque Beneficiarios -->
+    <g transform="translate(0, 335)">
+      <rect x="0" y="0" width="380" height="78" rx="10" fill="#A3E635"/>
+      <text x="18" y="54" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="44" fill="#0F2A1F">Más de 150,000+</text>
+      <text x="4" y="114" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="30" fill="#0F2A1F">vecinos beneficiados</text>
+    </g>
+
+    <!-- Bloque Inversión -->
+    <g transform="translate(0, 485)">
+      <rect x="0" y="0" width="380" height="78" rx="10" fill="#A3E635"/>
+      <text x="18" y="54" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="42" fill="#0F2A1F">S/ 3.03 millones</text>
+      <text x="4" y="114" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="30" fill="#0F2A1F">de inversión (2025)</text>
+    </g>
+  </g>
+
+  <!-- Pie de lámina oficial -->
+  <line x1="48" y1="686" x2="1152" y2="686" stroke="#1F5216" stroke-width="2.5"/>
+  <text x="52" y="722" font-family="Poppins, Arial, sans-serif" font-weight="800" font-size="25" fill="#0F2A1F">Sector Ñaña · Seguridad Ciudadana · Lurigancho-Chosica</text>
+  <text x="1148" y="722" text-anchor="end" font-family="Poppins, Arial, sans-serif" font-weight="600" font-size="18" fill="#1F5216">Memoria de Gestión Municipal 2023–2026 · Vista 3D</text>
+</svg>

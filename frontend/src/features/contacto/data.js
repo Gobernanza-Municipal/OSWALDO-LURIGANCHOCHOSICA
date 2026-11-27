@@ -1,24 +1,19 @@
 export const CANALES = [
-  { icono: 'mail', titulo: 'Correo electrónico', valor: 'contacto@oswaldovargas.com', href: 'mailto:contacto@oswaldovargas.com', nota: 'Consultas generales y prensa' },
-  { icono: 'phone', titulo: 'Teléfono', valor: '(01) 000 0000', href: 'tel:+51010000000', nota: 'Lunes a viernes, 9:00 a. m. – 5:00 p. m.' },
-  { icono: 'chat', titulo: 'WhatsApp', valor: '+51 900 000 000', href: 'https://wa.me/51900000000', nota: 'Mensajes de texto; respuesta en horario de oficina', externo: true },
-  { icono: 'pin', titulo: 'Atención presencial', valor: 'Lurigancho-Chosica, Lima', href: '', nota: 'Coordinación vecinal distrital' }
+  { icono: 'mail', titulo: 'Formulario de esta web', valor: 'Te leo, Chosica', href: '#formulario', nota: 'Consultas sobre el contenido, información de una obra o testimonios' },
+  { icono: 'pin', titulo: 'Portal municipal oficial', valor: 'munichosica.pe', href: 'https://munichosica.pe/', nota: 'Trámites, reclamos y solicitudes municipales vigentes', externo: true },
+  { icono: 'chat', titulo: 'TikTok', valor: '@oswaldovargasoficial', href: 'https://www.tiktok.com/@oswaldovargasoficial', nota: 'Videos de obras y actividades en los barrios', externo: true }
 ];
 
 export const REDES = [
-  { n: 'Facebook', u: '@oswaldovargas', href: '#' },
-  { n: 'Instagram', u: '@oswaldovargas', href: '#' },
   { n: 'TikTok', u: '@oswaldovargasoficial', href: 'https://www.tiktok.com/@oswaldovargasoficial' },
-  { n: 'YouTube', u: 'Oswaldo Vargas', href: 'https://www.youtube.com/watch?v=tNKAns7iLUU' },
-  { n: 'X', u: '@oswaldovargas', href: '#' },
-  { n: 'LinkedIn', u: 'Oswaldo Vargas', href: '#' }
+  { n: 'YouTube', u: 'Entrevista En Punto Municipal', href: 'https://www.youtube.com/watch?v=tNKAns7iLUU' },
+  { n: 'Gob.pe', u: 'Ficha oficial del funcionario', href: 'https://www.gob.pe/institucion/munilurigancho/funcionarios/81850-oswaldo-vargas-cuellar' }
 ];
 
-export const INTERESES = ['Obras y proyectos', 'Rendición de cuentas', 'Innovación y tecnología', 'Eventos vecinales'];
+export const INTERESES = ['Obras y proyectos', 'Rendición de cuentas', 'Prevención ante huaicos', 'Actividades en los barrios'];
 
 export const FAQ = [
-  ['¿Quién responde los mensajes?', 'El equipo de comunicaciones lee y deriva cada mensaje. Las consultas sobre la gestión se responden con datos y, cuando corresponde, con enlaces a las fuentes oficiales.'],
-  ['¿Puedo presentar aquí un reclamo o una solicitud formal?', 'No. Este es un sitio personal e independiente. Los reclamos, trámites y solicitudes de información pública deben presentarse en la Municipalidad por sus canales oficiales.'],
-  ['¿Cuánto demora la respuesta?', 'El plazo referencial es de 3 días hábiles. Si tu mensaje es urgente, indícalo en el asunto y deja un teléfono de contacto.'],
-  ['¿Cómo se usan mis datos?', 'Solo para responder tu mensaje o enviarte el boletín si te suscribes. No se venden ni se comparten con terceros. El detalle estará en la política de privacidad.']
+  ['¿Quién responde los mensajes?', 'El equipo que administra esta web lee cada mensaje y responde con datos y, cuando corresponde, con enlaces a las fuentes oficiales.'],
+  ['¿Puedo presentar aquí un reclamo o una solicitud formal?', 'No. Este es un sitio personal e independiente. Los trámites municipales vigentes, reclamos y solicitudes de información pública deben presentarse por los canales oficiales de la Municipalidad Distrital de Lurigancho-Chosica (munichosica.pe).'],
+  ['¿Cómo se usan mis datos?', 'Los datos enviados se usarán únicamente para responder tu mensaje. No se venden ni se comparten con terceros. El detalle está en la Política de Privacidad.']
 ];

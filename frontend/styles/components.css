@@ -148,6 +148,142 @@ dialog#media-modal[open]::backdrop, dialog#lightbox[open]::backdrop, dialog#vr-m
   details[open]::details-content { opacity: 1; block-size: auto; }
 }
 
+/* Cuadrícula simétrica 4x2 de sectores (uno al costado de otro y debajo, nunca columna única) */
+.sectores-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+@media (max-width: 900px) {
+  .sectores-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+}
+@media (max-width: 440px) {
+  .sectores-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.375rem;
+  }
+}
+
+/* Tarjeta de reconocimientos con contexto claro y visualización equilibrada */
+.rec-card-layout {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 1.5rem;
+  align-items: center;
+}
+@media (max-width: 900px) {
+  .rec-card-layout {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+}
+.rec-img-wrap {
+  width: 100%;
+  height: 220px;
+  border-radius: 1.15rem;
+  overflow: hidden;
+  position: relative;
+  background: #f1f5f9;
+  border: 1px solid rgba(226, 232, 240, 0.9);
+}
+.rec-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 1.15rem;
+  transition: transform .5s var(--ease-out);
+}
+@media (hover: hover) and (pointer: fine) {
+  .rec-img-wrap:hover img {
+    transform: scale(1.03);
+  }
+}
+.rec-context-box {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: 0.875rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+}
+@media (max-width: 640px) {
+  .rec-context-box {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+}
+
+/* Carrusel de Blog y Medios (Chosica en pantalla) al 50% y 100% */
+.screen-carousel-wrap {
+  position: relative;
+  overflow: hidden;
+  margin-top: 1.75rem;
+  padding: 0.5rem 0.25rem 1rem;
+}
+.screen-carousel-track {
+  display: flex;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  gap: 1.5rem;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding: 0.25rem;
+}
+.screen-carousel-track::-webkit-scrollbar {
+  display: none;
+}
+.screen-card-slide {
+  flex: 0 0 calc((100% - 3rem) / 3);
+  min-width: 320px;
+  max-width: 440px;
+  scroll-snap-align: start;
+}
+@media (min-width: 1536px) {
+  .screen-card-slide {
+    flex: 0 0 calc((100% - 4.5rem) / 4);
+    min-width: 330px;
+  }
+}
+@media (max-width: 1024px) {
+  .screen-card-slide {
+    flex: 0 0 calc((100% - 1.5rem) / 2);
+    min-width: 290px;
+  }
+}
+@media (max-width: 640px) {
+  .screen-card-slide {
+    flex: 0 0 88vw;
+    min-width: 260px;
+  }
+}
+
+/* Transición suave para los detalles del comparador (Antes y Ahora) */
+.cmp-aside-content,
+.cmp-aside-footer,
+#cmp-caption {
+  transition: opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1), transform 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.cmp-switching .cmp-aside-content,
+.cmp-switching .cmp-aside-footer,
+#cmp-caption.cmp-switching {
+  opacity: 0;
+  transform: translateY(6px);
+}
+#cmp-before,
+#cmp-after {
+  transition: opacity 0.26s ease;
+}
+#cmp.cmp-switching #cmp-before,
+#cmp.cmp-switching #cmp-after {
+  opacity: 0.4;
+}
+
 /* Tarjetas mejoradas de Ejes del Legado */
 .eje-card { position: relative; overflow: hidden; transition: transform .34s cubic-bezier(.22, 1, .36, 1), box-shadow .34s ease, border-color .3s ease; }
 .eje-card::before {
@@ -158,7 +294,7 @@ dialog#media-modal[open]::backdrop, dialog#lightbox[open]::backdrop, dialog#vr-m
 .eje-card:hover { transform: translate3d(0, -6px, 0); box-shadow: 0 24px 44px -18px rgba(38, 88, 19, .26); border-color: rgba(100, 149, 82, .55); }
 .eje-card:hover::before { opacity: 1; }
 
-/* Infografía viva: Las Praderas (nubes reales, pájaros, árboles con brisa y etiquetas al scrollear) */
+/* Infografía viva: Las Praderas (nubes reales, pájaros, árboles con brisa y etiquetas siempre activas/visibles) */
 .praderas-scene { position: relative; overflow: hidden; opacity: 1 !important; transform: none !important; }
 .praderas-sky { position: absolute; left: 36%; right: 0; top: 0; height: 24%; pointer-events: none; overflow: hidden; }
 .praderas-sky-real { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; pointer-events: none; will-change: transform; -webkit-mask-image: radial-gradient(ellipse 20% 13% at 89% 11%, #000 45%, transparent 72%); mask-image: radial-gradient(ellipse 20% 13% at 89% 11%, #000 45%, transparent 72%); animation: realCloudDrift 14s ease-in-out infinite; }
@@ -173,11 +309,12 @@ dialog#media-modal[open]::backdrop, dialog#lightbox[open]::backdrop, dialog#vr-m
 .praderas-plant-l { -webkit-mask-image: radial-gradient(ellipse 7% 10% at 33% 62%, #000 48%, transparent 74%); mask-image: radial-gradient(ellipse 7% 10% at 33% 62%, #000 48%, transparent 74%); transform-origin: 33% 70%; }
 .praderas-leaf { position: absolute; width: 7px; height: 4px; border-radius: 999px 0 999px 0; pointer-events: none; will-change: transform, opacity; animation: leafFloat var(--dur, 6.5s) ease-in-out infinite; animation-delay: var(--del, 0s); }
 .praderas-callouts { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 4; }
-.praderas-callout { opacity: 0; transform: translateY(14px) scale(0.92); transform-box: fill-box; transform-origin: center; transition: opacity .55s ease, transform .65s cubic-bezier(.22, 1, .36, 1); }
-.praderas-c1 { transition-delay: .15s; }
-.praderas-c2 { transition-delay: .48s; }
-.praderas-c3 { transition-delay: .82s; }
+.praderas-callout { opacity: 1; transform: translateY(0) scale(1); transform-box: fill-box; transform-origin: center; animation: calloutPulse 3s ease-in-out infinite alternate; }
+.praderas-c1 { animation-delay: 0s; }
+.praderas-c2 { animation-delay: .6s; }
+.praderas-c3 { animation-delay: 1.2s; }
 .praderas-scene.is-visible .praderas-callout { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes calloutPulse { 0% { transform: translateY(0) scale(1); } 100% { transform: translateY(-4px) scale(1.03); } }
 @keyframes realCloudDrift { 0%, 100% { transform: translate3d(-8px, 0, 0); } 50% { transform: translate3d(10px, -2px, 0); } }
 @keyframes birdFly { 0% { transform: translate3d(-40px, 12px, 0); opacity: 0; } 10% { opacity: .85; } 50% { transform: translate3d(210px, -8px, 0); } 90% { opacity: .85; } 100% { transform: translate3d(460px, 6px, 0); opacity: 0; } }
 @keyframes birdFlap { from { transform: scaleY(1); } to { transform: scaleY(.45); } }
