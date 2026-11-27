@@ -1,6 +1,6 @@
 import { esc, fmtM } from '/shared/index.js';
 import { bindDialogLightDismiss } from '../../core/index.js';
-import { MAP_OBRAS, MAP_CATS } from './map.data.js';
+import { MAP_OBRAS, MAP_CATS } from './map.data.js?v=20261126p';
 
 export function initVrModal() {
   const dlg = document.getElementById('vr-modal');

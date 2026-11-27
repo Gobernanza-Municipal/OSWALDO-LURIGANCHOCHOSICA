@@ -4,6 +4,7 @@ export const MIME_TYPES = Object.freeze({
   '.js': 'application/javascript; charset=utf-8',
   '.mjs': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
+  '.geojson': 'application/geo+json; charset=utf-8',
   '.png': 'image/png',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -19,4 +20,4 @@ export const MIME_TYPES = Object.freeze({
   '.xml': 'application/xml; charset=utf-8'
 });
 
-export const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.mjs', '.json', '.svg', '.xml', '.txt']);
+export const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.mjs', '.json', '.geojson', '.svg', '.xml', '.txt']);

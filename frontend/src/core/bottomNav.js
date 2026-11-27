@@ -2,10 +2,10 @@ import { hydrateIcons } from './icons.js';
 
 const ITEMS = [
   { href: 'index.html', label: 'Inicio', icon: 'home' },
-  { href: 'legado.html', label: 'Legado', icon: 'award' },
+  { href: 'index.html#infografias', label: 'Datos', icon: 'award' },
   { href: 'mapa.html', label: 'Mapa', icon: 'map-pin' },
-  { href: 'transparencia.html', label: 'Datos', icon: 'shield' },
-  { href: 'contacto.html', label: 'Contacto', icon: 'chat' }
+  { href: 'index.html#galeria-home', label: 'Galería', icon: 'play' },
+  { href: 'contacto.html', label: 'Hablemos', icon: 'chat' }
 ];
 
 let mounted = false;

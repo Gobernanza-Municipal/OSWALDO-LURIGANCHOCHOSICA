@@ -83,6 +83,22 @@
   pointer-events: none;
 }
 
+/* Etiquetas de sectorización territorial completa (8 sectores) */
+.sector-pin {
+  display: inline-flex; align-items: center; gap: 5px; padding: 4px 9px; border-radius: 999px;
+  background: rgba(255, 255, 255, .93); border: 1.5px solid var(--sc, #1F5216); color: #0F172A;
+  font: 600 11px/1 "Plus Jakarta Sans", Inter, sans-serif; white-space: nowrap; cursor: pointer;
+  box-shadow: 0 6px 14px -4px rgba(15, 23, 42, .28); backdrop-filter: blur(4px);
+  transition: transform .2s ease, opacity .2s ease, background-color .2s ease, color .2s ease;
+}
+.sector-pin:hover { transform: scale(1.06); z-index: 15; }
+.sector-pin.is-active { background: var(--sc, #1F5216); color: #fff; transform: scale(1.08); z-index: 16; }
+.sector-pin.is-dim { opacity: .45; }
+.sector-pin-dot { width: 8px; height: 8px; border-radius: 999px; background: var(--sc, #1F5216); flex: none; }
+.sector-pin-sub { font-weight: 500; opacity: .78; }
+.sector-pin.is-active .sector-pin-dot { background: #fff; }
+#map.is-coord-mode .sector-pin { pointer-events: none; }
+
 /* Escenario 3D interactivo del Visor VR */
 .vr-stage { perspective: 1100px; overflow: hidden; }
 .vr-card-3d { transform-style: preserve-3d; transition: transform .18s ease-out; will-change: transform; }

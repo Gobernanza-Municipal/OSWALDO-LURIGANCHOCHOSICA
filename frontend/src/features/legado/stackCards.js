@@ -26,6 +26,18 @@ const OBRAS_STACK = [
     resumen: 'Puente Cantuta (Caracol), Vallecito (El Cuadro) y Santa Clara / Santa Rosa conectando Lurigancho-Chosica con Chaclacayo y Ate.',
     fotos: ['assets/canva_media/imagenes/img_09_1076x717.png', 'assets/canva_media/imagenes/img_02_1008x568.png', 'assets/canva_media/imagenes/img_03_1008x568.png'],
     href: 'mapa.html?eje=infraestructura'
+  },
+  {
+    num: '05', cat: 'Seguridad Ciudadana · 2024–2026', titulo: 'Renovación de Serenazgo y Videovigilancia',
+    resumen: '18 camionetas, 70 motocicletas, 10 cuatrimotos, 55 casetas de seguridad, patrullaje integrado 24 h con la PNP y centro de videovigilancia en Ñaña.',
+    fotos: ['assets/canva_media/imagenes/img_12_864x864.png', 'assets/canva_media/imagenes/img_16_1152x864.png', 'assets/canva_media/imagenes/img_05_1008x568.png'],
+    href: 'mapa.html?eje=seguridad'
+  },
+  {
+    num: '06', cat: 'Agua, Saneamiento y Deporte · 2023–2026', titulo: 'Agua en Chosica y Valle El Triunfo (Cerro Camote)',
+    resumen: 'Planta de tratamiento Juan Carossio (+80 mil hab.), sistemas de agua en Nicolás de Piérola–Quirio y Mariscal Castilla, y 33 calles pavimentadas en Valle El Triunfo.',
+    fotos: ['assets/canva_media/imagenes/img_04_1008x568.png', 'assets/canva_media/imagenes/img_07_1434x956.png', 'assets/canva_media/imagenes/img_14_997x591.png'],
+    href: 'mapa.html?eje=desarrollo-humano'
   }
 ];
 

@@ -12,7 +12,7 @@ export const MAP_CATS = {
 export const MAP_OBRAS = [
   {
     id: 1, nombre: 'Construcción del Nuevo Puente La Capitana', eje: 'infraestructura', anio: 2026, sector: 'Huachipa',
-    lat: -11.9867, lng: -76.9245, inversion: 34.5, benef: '300,000+', estado: 'En ejecución',
+    lat: -12.0085, lng: -76.9155, inversion: 34.5, benef: '300,000+', estado: 'En ejecución',
     ubicacionExacta: 'Cruce Quebrada Huaycoloro, Av. La Capitana — conexión directa a Autopista Ramiro Prialé, Huachipa',
     fechaInauguracion: 'Inicio de obra y desvío: 31 de agosto de 2026 (entrega definitiva 2026)',
     razonObra: 'Reemplazar una estructura vulnerable y eliminar el cuello de botella vehicular hacia Ramiro Prialé mediante un puente definitivo de 50 m, aisladores sísmicos, 32 sumideros y pilotes de 18 m (EMAPE / MML).',
@@ -30,7 +30,7 @@ export const MAP_OBRAS = [
   },
   {
     id: 3, nombre: 'Puente Modular Vallecito (Doble Vía)', eje: 'infraestructura', anio: 2026, sector: 'El Cuadro',
-    lat: -11.9750, lng: -76.7620, inversion: 4.2, benef: '30,000', estado: 'En ejecución',
+    lat: -11.9705, lng: -76.7620, inversion: 4.2, benef: '30,000', estado: 'En ejecución',
     ubicacionExacta: 'Sector El Cuadro, cerca del puente Morón / Girasoles — eje interdistrital Chosica–Chaclacayo',
     fechaInauguracion: 'Instalación programada: segundo semestre 2026 (convenio EMAPE)',
     razonObra: 'Crear una ruta alterna de doble vía que conecte Lurigancho-Chosica con Chaclacayo y reduzca los tiempos de traslado por la Carretera Central.',
@@ -39,7 +39,7 @@ export const MAP_OBRAS = [
   },
   {
     id: 4, nombre: 'Puente Modular Santa Clara / Santa Rosa (Doble Vía)', eje: 'infraestructura', anio: 2026, sector: 'Santa Clara',
-    lat: -12.0120, lng: -76.8850, inversion: 4.5, benef: '45,000', estado: 'En ejecución',
+    lat: -12.0078, lng: -76.8850, inversion: 4.5, benef: '45,000', estado: 'En ejecución',
     ubicacionExacta: 'Contiguo al puente Santa Clara / Santa Rosa — límite interdistrital Lurigancho-Chosica y Ate',
     fechaInauguracion: 'Instalación programada: segundo semestre 2026 (convenio EMAPE)',
     razonObra: 'Descongestionar uno de los puntos de mayor tránsito hacia Lima Este y brindar un cruce seguro de doble vía para transporte público y vecinos.',
@@ -102,7 +102,7 @@ export const MAP_OBRAS = [
   },
   {
     id: 11, nombre: 'Pistas, Veredas y Áreas Verdes — Las Praderas', eje: 'infraestructura', anio: 2026, sector: 'Jicamarca Anexo 22',
-    lat: -11.9262, lng: -76.8815, inversion: 6.78, benef: '4,600+', estado: 'Entregado',
+    lat: -11.9729, lng: -76.9393, inversion: 6.78, benef: '4,600+', estado: 'Entregado',
     ubicacionExacta: 'Asociación Las Praderas — Cerro Camote, Lurigancho-Chosica',
     fechaInauguracion: 'Entregada en 2026 (cofinanciada con Ministerio de Vivienda)',
     razonObra: 'Eliminar el polvo y el lodo en calles históricas de Cerro Camote, elevando la calidad de vida, salud respiratoria y valorización de viviendas de más de 4,600 vecinos.',

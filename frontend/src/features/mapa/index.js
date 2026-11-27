@@ -1,15 +1,16 @@
 import { esc, norm, fmtM, debounce, throttle } from '/shared/index.js';
-import { hydrateIcons, initNav, initNewsletter, reduceMotion, animateMultiNumbers } from '../../core/index.js?v=20261126c';
-import { MAP_CATS, MAP_OBRAS } from './map.data.js?v=20261126c';
-import { createMapEngine } from './map.engine.js?v=20261126c';
-import { initVrModal } from './map.vrModal.js?v=20261126c';
-import { initCoordPicker } from './map.coords.js?v=20261126c';
+import { hydrateIcons, initNav, initNewsletter, reduceMotion, animateMultiNumbers } from '../../core/index.js?v=20261126e';
+import { MAP_CATS, MAP_OBRAS } from './map.data.js?v=20261126p';
+import { getSectoresList, fmtDevengado } from './map.sectores.js?v=20261126n';
+import { createMapEngine } from './map.engine.js?v=20261126p';
+import { initVrModal } from './map.vrModal.js?v=20261126p';
+import { initCoordPicker } from './map.coords.js?v=20261126e';
 
 initNav();
 initVrModal();
 
 const reduce = reduceMotion();
-const state = { q: '', sector: 'todos', anio: 'todos', eje: 'todos', active: null };
+const state = { q: '', sector: 'todos', anio: 'todos', eje: 'todos', active: null, activeZone: null };
 
 const selSector = document.getElementById('f-sector');
 const selAnio = document.getElementById('f-anio');
@@ -18,10 +19,37 @@ const fEje = document.getElementById('f-eje');
 const list = document.getElementById('list');
 const count = document.getElementById('count');
 const empty = document.getElementById('empty');
+const zoneBanner = document.getElementById('zone-banner');
 
 let coordPicker = { isActive: () => false };
+
+const renderZoneBanner = () => {
+  if (!zoneBanner) return;
+  const s = getSectoresList().find((x) => x.id === state.activeZone);
+  if (!s) { zoneBanner.classList.add('hidden'); zoneBanner.innerHTML = ''; return; }
+  zoneBanner.classList.remove('hidden');
+  zoneBanner.innerHTML = `<div class="flex items-start justify-between gap-2">
+    <div>
+      <p class="flex items-center gap-1.5 font-display text-sm font-extrabold text-bosque"><span class="h-2.5 w-2.5 rounded-full" style="background:${s.color}"></span>Sector ${esc(s.nombre)} · ${s.obrasCulminadas} obras (${fmtDevengado(s.devengado)})</p>
+      <p class="mt-1 text-xs leading-relaxed text-slate-600">${esc(s.localidades)}.</p>
+    </div>
+    <button type="button" id="zone-close" class="grid h-6 w-6 shrink-0 place-items-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-bosque" aria-label="Cerrar ficha de sector">×</button>
+  </div>`;
+  zoneBanner.querySelector('#zone-close')?.addEventListener('click', () => {
+    state.activeZone = null;
+    engine.setActiveSector(null);
+    renderZoneBanner();
+  });
+};
+
 const engine = createMapEngine({
   onSelectObra: (id) => select(id, { fly: true, scrollList: true }),
+  onSelectSector: (secId) => {
+    state.activeZone = state.activeZone === secId ? null : secId;
+    engine.setActiveSector(state.activeZone);
+    renderZoneBanner();
+    if (state.activeZone) engine.flyToSector(getSectoresList().find((s) => s.id === state.activeZone));
+  },
   isCoordMode: () => coordPicker.isActive()
 });
 coordPicker = initCoordPicker(engine.map);
@@ -61,8 +89,7 @@ const select = (id, { fly = true, scrollList = false } = {}) => {
   const o = MAP_OBRAS.find((x) => x.id === id);
   if (!o) return;
   engine.markers.forEach((m, mid) => m.getElement().classList.toggle('is-active', mid === id));
-  if (fly) engine.flyToObra(o, reduce);
-  else engine.openPopup(o);
+  if (fly) engine.flyToObra(o, reduce); else engine.openPopup(o);
   markList();
   if (scrollList) {
     const b = list.querySelector(`button[data-id="${id}"]`);
@@ -72,8 +99,7 @@ const select = (id, { fly = true, scrollList = false } = {}) => {
 
 const renderList = (items) => {
   list.innerHTML = items.map((o, idx) => {
-    const c = MAP_CATS[o.eje];
-    const on = state.active === o.id;
+    const c = MAP_CATS[o.eje], on = state.active === o.id;
     return `<li class="ui-item-in" style="--d:${Math.min(idx * 35, 280)}ms"><button type="button" data-id="${o.id}" aria-current="${on}" style="--c:${c.color}" class="map-list-btn flex w-full items-start gap-3 px-5 py-4 text-left ${on ? 'bg-emerald-50' : 'hover:bg-mist'}">
       <span class="mt-1 h-3.5 w-3.5 shrink-0 rounded-full ring-4 ring-white" style="background:${c.color}"></span>
       <span class="min-w-0 flex-1">
@@ -88,20 +114,12 @@ const renderList = (items) => {
 const update = ({ refit = true } = {}) => {
   const items = filtered();
   if (state.active && !items.some((o) => o.id === state.active)) { state.active = null; engine.closePopup(); }
-  renderChips();
-  renderList(items);
-  engine.setMarkers(items, state.active);
+  renderChips(); renderList(items); engine.setMarkers(items, state.active);
   empty.classList.toggle('hidden', items.length > 0);
   const total = items.reduce((s, o) => s + o.inversion, 0);
   if (items.length) {
-    animateMultiNumbers(count, [items.length, total], ([n, inv]) => {
-      const r = Math.round(n);
-      return `${r} ${r === 1 ? 'obra' : 'obras'} · ${fmtM(inv)}`;
-    }, 600);
-  } else {
-    count._prevNums = [0, 0];
-    count.textContent = 'Sin resultados';
-  }
+    animateMultiNumbers(count, [items.length, total], ([n, inv]) => `${Math.round(n)} ${Math.round(n) === 1 ? 'obra' : 'obras'} · ${fmtM(inv)}`, 600);
+  } else { count._prevNums = [0, 0]; count.textContent = 'Sin resultados'; }
   if (refit) engine.fit(items);
   try {
     const p = new URLSearchParams();
@@ -115,12 +133,7 @@ const panel = document.getElementById('panel'), wrap = document.getElementById('
 const tabL = document.getElementById('tab-lista'), tabM = document.getElementById('tab-mapa');
 const setTab = (t) => {
   const isMap = t === 'mapa';
-  panel.classList.toggle('m-hide', isMap);
-  wrap.classList.toggle('m-hide', !isMap);
-  const shown = isMap ? wrap : panel;
-  shown.classList.remove('ui-item-in');
-  void shown.offsetWidth;
-  shown.classList.add('ui-item-in');
+  panel.classList.toggle('m-hide', isMap); wrap.classList.toggle('m-hide', !isMap);
   [[tabL, !isMap], [tabM, isMap]].forEach(([b, on]) => {
     b.setAttribute('aria-selected', on);
     b.className = 'inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition-colors ' + (on ? 'bg-bosque text-white' : 'bg-mist text-bosque');
@@ -128,28 +141,30 @@ const setTab = (t) => {
   if (isMap) setTimeout(() => engine.map.resize(), 60);
 };
 
-const btn3d = document.getElementById('btn-3d');
-const btn2d = document.getElementById('btn-2d');
-const syncDimBtns = (on3d) => {
-  [[btn3d, on3d], [btn2d, !on3d]].forEach(([b, active]) => {
-    if (!b) return;
-    b.setAttribute('aria-pressed', String(active));
-    b.classList.toggle('bg-bosque', active);
-    b.classList.toggle('text-white', active);
-    b.classList.toggle('bg-white/95', !active);
-    b.classList.toggle('text-bosque', !active);
-  });
+const btn3d = document.getElementById('btn-3d'), btn2d = document.getElementById('btn-2d');
+const togglePill = (b, on) => {
+  if (!b) return;
+  b.setAttribute('aria-pressed', String(on));
+  b.classList.toggle('bg-bosque', on); b.classList.toggle('text-white', on);
+  b.classList.toggle('bg-white/95', !on); b.classList.toggle('text-bosque', !on);
 };
+const syncDimBtns = (on3d) => { togglePill(btn3d, on3d); togglePill(btn2d, !on3d); };
 
 btn3d?.addEventListener('click', () => syncDimBtns(engine.set3D(true)));
 btn2d?.addEventListener('click', () => syncDimBtns(engine.set3D(false)));
+document.getElementById('btn-sectores')?.addEventListener('click', (e) => {
+  const on = engine.toggleSectores();
+  togglePill(e.currentTarget, on);
+  e.currentTarget.textContent = on ? 'Sectores (8)' : 'Ver Sectores';
+});
 inputQ.addEventListener('input', debounce(() => { state.q = inputQ.value; update(); }, 180));
 selSector.addEventListener('change', () => { state.sector = selSector.value; update(); });
 selAnio.addEventListener('change', () => { state.anio = selAnio.value; update(); });
 fEje.addEventListener('click', (e) => { const b = e.target.closest('[data-eje]'); if (b) { state.eje = b.dataset.eje; update(); } });
 document.getElementById('reset').addEventListener('click', () => {
-  Object.assign(state, { q: '', sector: 'todos', anio: 'todos', eje: 'todos', active: null });
-  inputQ.value = ''; selSector.value = 'todos'; selAnio.value = 'todos'; engine.closePopup(); update();
+  Object.assign(state, { q: '', sector: 'todos', anio: 'todos', eje: 'todos', active: null, activeZone: null });
+  inputQ.value = ''; selSector.value = 'todos'; selAnio.value = 'todos';
+  engine.closePopup(); engine.setActiveSector(null); renderZoneBanner(); update();
 });
 document.getElementById('recenter')?.addEventListener('click', () => engine.fit(filtered()));
 document.getElementById('btn-orbit')?.addEventListener('click', (e) => {
@@ -158,8 +173,7 @@ document.getElementById('btn-orbit')?.addEventListener('click', (e) => {
   e.currentTarget.classList.toggle('btn-orbit-active', on);
 });
 list.addEventListener('click', (e) => { const b = e.target.closest('button[data-id]'); if (b) { setTab('mapa'); select(+b.dataset.id, { fly: true }); } });
-tabL.addEventListener('click', () => setTab('lista'));
-tabM.addEventListener('click', () => setTab('mapa'));
+tabL.addEventListener('click', () => setTab('lista')); tabM.addEventListener('click', () => setTab('mapa'));
 setTab('lista');
 
 try {
