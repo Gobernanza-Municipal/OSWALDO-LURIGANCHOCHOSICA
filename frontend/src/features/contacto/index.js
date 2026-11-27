@@ -55,7 +55,15 @@ async function postJson(url, payload, { ok, error }) {
     const el = document.getElementById(id), p = form.querySelector(`[data-err="${id}"]`);
     p.textContent = on ? MSGS[id] : ''; p.classList.toggle('hidden', !on);
     el.setAttribute('aria-invalid', on ? 'true' : 'false');
-    if (on) { el.setAttribute('aria-describedby', `${id}-err`); p.id = `${id}-err`; } else el.removeAttribute('aria-describedby');
+    if (on) {
+      el.setAttribute('aria-describedby', `${id}-err`); p.id = `${id}-err`;
+      el.classList.remove('fx-input-error');
+      void el.offsetWidth;
+      el.classList.add('fx-input-error');
+    } else {
+      el.removeAttribute('aria-describedby');
+      el.classList.remove('fx-input-error');
+    }
     el.classList.toggle('border-red-600', on && el.type !== 'checkbox');
   };
   const show = (cls, text) => { status.className = `mt-5 rounded-2xl p-4 text-sm font-medium ${cls}`; status.textContent = text; };

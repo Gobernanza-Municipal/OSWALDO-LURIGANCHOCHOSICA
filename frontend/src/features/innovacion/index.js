@@ -1,9 +1,11 @@
 import { esc } from '/shared/index.js';
-import { hydrateIcons, initNav, initNewsletter, observeReveals } from '../../core/index.js';
+import { hydrateIcons, initNav, initNewsletter, observeReveals, initCounters, initMagnets } from '../../core/index.js';
 import { PILARES, CAPAS, IA_USOS, NIVEL_CLS, RUTA } from './data.js';
 import { initServiciosChart } from './serviciosChart.js';
 
 initNav();
+initCounters();
+initMagnets();
 
 function initPilares() {
   const g = document.getElementById('pilares-grid');
@@ -60,6 +62,9 @@ function initIAyRuta() {
   const render = () => {
     const r = RUTA.find((x) => x.id === cur);
     tabs.innerHTML = RUTA.map((x) => `<button type="button" role="tab" data-id="${x.id}" aria-selected="${x.id === cur}" tabindex="${x.id === cur ? 0 : -1}" class="${cls(x.id === cur)}">${esc(x.tab)} <span class="font-normal opacity-80">· ${esc(x.plazo)}</span></button>`).join('');
+    panel.classList.remove('fx-seam-swap');
+    void panel.offsetWidth;
+    panel.classList.add('fx-seam-swap');
     panel.innerHTML = r.items.map((it, i) => `<article class="ui-item-in rounded-3xl border border-slate-100 bg-white p-6 shadow-card" style="--d:${i * 70}ms"><span class="grid h-9 w-9 place-items-center rounded-full bg-bosque font-display font-extrabold text-oro-light">${i + 1}</span><h3 class="mt-4 font-display text-lg font-extrabold text-bosque">${esc(it[0])}</h3><p class="mt-2 text-[15px] leading-relaxed text-muted">${esc(it[1])}</p></article>`).join('');
   };
   tabs.addEventListener('click', (e) => { const b = e.target.closest('[role=tab]'); if (b) { cur = b.dataset.id; render(); } });

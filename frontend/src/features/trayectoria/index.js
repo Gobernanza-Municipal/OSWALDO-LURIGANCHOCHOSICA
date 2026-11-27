@@ -1,14 +1,14 @@
 import { esc, norm, fmtFecha, chipCls, debounce } from '/shared/index.js';
-import { hydrateIcons, initNav, initNewsletter, observeReveals, animateNumber, initMediaModal, bindDialogLightDismiss } from '../../core/index.js';
+import { hydrateIcons, initNav, initNewsletter, observeReveals, animateNumber, initMediaModal, bindDialogLightDismiss, initMagnets } from '../../core/index.js';
 import { BIO, VALORES, FICHA, FORMACION, EXPERIENCIA, RECONOCIMIENTOS, GALERIA, GAL_CATS, PRENSA, TIPO_CLS } from './data.js';
 
 initNav();
 
 document.getElementById('bio-text').innerHTML = BIO.map((p) => `<p>${esc(p)}</p>`).join('');
-document.getElementById('valores').innerHTML = VALORES.map((v) => `<li class="inline-flex items-center gap-2 rounded-full bg-bosque px-4 py-2 text-sm font-semibold text-white"><span class="h-2 w-2 rounded-full bg-oro-light"></span>${esc(v)}</li>`).join('');
-document.getElementById('ficha').innerHTML = FICHA.map((f) => `<div class="flex flex-wrap justify-between gap-x-6 gap-y-1 py-3"><dt class="font-semibold text-bosque">${esc(f[0])}</dt><dd class="text-right text-ink">${esc(f[1])}</dd></div>`).join('');
+document.getElementById('valores').innerHTML = VALORES.map((v, i) => `<li class="ui-item-in inline-flex items-center gap-2 rounded-full bg-bosque px-4 py-2 text-sm font-semibold text-white" style="--d:${i * 55}ms"><span class="h-2 w-2 rounded-full bg-oro-light"></span>${esc(v)}</li>`).join('');
+document.getElementById('ficha').innerHTML = FICHA.map((f, i) => `<div class="ui-item-in flex flex-wrap justify-between gap-x-6 gap-y-1 py-3" style="--d:${i * 45}ms"><dt class="font-semibold text-bosque">${esc(f[0])}</dt><dd class="text-right text-ink">${esc(f[1])}</dd></div>`).join('');
 
-const renderTimelineItem = (x) => `<li class="flex gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-card">
+const renderTimelineItem = (x, i) => `<li class="fx-timeline-card ui-item-in flex gap-4 rounded-2xl border border-slate-100 bg-white p-5 shadow-card" style="--d:${i * 55}ms">
   <span class="mt-1 h-3 w-3 shrink-0 rounded-full bg-oro ring-4 ring-amber-100" aria-hidden="true"></span>
   <div><p class="text-xs font-bold uppercase tracking-wider text-territorio">${esc(x.anio)}</p><p class="mt-1 font-display text-lg font-extrabold leading-snug text-bosque">${esc(x.titulo)}</p><p class="text-[15px] text-muted">${esc(x.lugar)}</p></div></li>`;
 document.getElementById('formacion-list').innerHTML = FORMACION.map(renderTimelineItem).join('');
@@ -59,6 +59,9 @@ function initGaleria() {
   const show = (i) => {
     idx = (i + view.length) % view.length;
     const it = view[idx];
+    img.classList.remove('fx-seam-swap');
+    void img.offsetWidth;
+    img.classList.add('fx-seam-swap');
     img.innerHTML = scene(it);
     document.getElementById('lb-title').textContent = it.titulo;
     document.getElementById('lb-meta').textContent = `${it.lugar} · ${it.anio}`;
@@ -103,6 +106,7 @@ initReconocimientos();
 initGaleria();
 initPrensa();
 initMediaModal();
+initMagnets();
 observeReveals(document);
 initNewsletter();
 hydrateIcons();

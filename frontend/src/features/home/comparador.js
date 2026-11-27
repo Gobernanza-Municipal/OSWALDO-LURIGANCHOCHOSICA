@@ -31,8 +31,14 @@ export function initComparador() {
   const select = (i) => {
     current = i;
     const o = HOME_OBRAS[i];
-    before.innerHTML = `<img src="${esc(o.fotoAntes)}" alt="Antes: ${esc(o.nombre)}" class="h-full w-full object-cover ui-item-in">`;
-    after.innerHTML = `<img src="${esc(o.fotoAhora)}" alt="Ahora: ${esc(o.nombre)}" class="h-full w-full object-cover ui-item-in">`;
+    const cmpWrap = document.getElementById('cmp');
+    if (cmpWrap) {
+      cmpWrap.classList.remove('fx-seam-swap');
+      void cmpWrap.offsetWidth;
+      cmpWrap.classList.add('fx-seam-swap');
+    }
+    before.innerHTML = `<img src="${esc(o.fotoAntes)}" alt="Antes: ${esc(o.nombre)}" class="h-full w-full object-cover">`;
+    after.innerHTML = `<img src="${esc(o.fotoAhora)}" alt="Ahora: ${esc(o.nombre)}" class="h-full w-full object-cover">`;
     const nameEl = document.getElementById('cmp-name');
     nameEl.textContent = o.nombre;
     nameEl.classList.remove('ui-item-in'); void nameEl.offsetWidth; nameEl.classList.add('ui-item-in');

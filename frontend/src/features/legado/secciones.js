@@ -125,14 +125,17 @@ export function initBarras() {
     <li>
       <div class="flex items-baseline justify-between gap-3 text-sm"><span class="font-semibold text-ink">${esc(e.titulo)}</span><span class="shrink-0 font-semibold text-bosque">${e.inversion}% · ${fmtM(INVERSION_TOTAL_M * e.inversion / 100)}</span></div>
       <div class="mt-2 h-2.5 overflow-hidden rounded-full bg-slate-100" role="img" aria-label="${esc(e.titulo)}: ${e.inversion}% de la inversión">
-        <div class="bar h-full rounded-full bg-gradient-to-r from-territorio to-oro-light" data-w="${e.inversion * 2.5}%" style="width:${reduce ? `${e.inversion * 2.5}%` : '0'}"></div>
+        <div class="bar h-full rounded-full bg-gradient-to-r from-territorio to-oro-light" style="width:${e.inversion * 2.5}%;transform-origin:left center;transform:scaleX(${reduce ? 1 : 0});transition:transform .95s cubic-bezier(.16,1,.3,1)"></div>
       </div>
     </li>`).join('');
 
   if (!reduce) {
     const io = new IntersectionObserver((es) => es.forEach((en) => {
       if (en.isIntersecting) {
-        ul.querySelectorAll('.bar').forEach((b) => { b.style.width = b.dataset.w; });
+        ul.querySelectorAll('.bar').forEach((b, i) => {
+          b.style.transitionDelay = `${i * 55}ms`;
+          b.style.transform = 'scaleX(1)';
+        });
         io.disconnect();
       }
     }), { threshold: 0.3 });

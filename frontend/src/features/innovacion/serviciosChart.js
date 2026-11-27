@@ -34,7 +34,7 @@ export function initServiciosChart() {
           ${s.vals.map((v, i) => `
             <div class="relative flex h-full w-full max-w-[84px] items-end justify-center">
               ${(i === 0 || i === last) ? `<span class="absolute left-1/2 -translate-x-1/2 whitespace-nowrap text-xs font-bold text-ink" style="bottom:calc(${(v / s.max) * 100}% + 6px)">${esc(s.fmt(v))}</span>` : ''}
-              <button type="button" class="bar w-full max-w-[56px] rounded-t-[4px] ${i === last ? 'bg-bosque' : 'bg-territorio-light'}" data-i="${i}" style="height:${reduce ? (v / s.max) * 100 : 0}%;transition:height .7s cubic-bezier(.2,.8,.2,1)" aria-label="${YEARS[i]}: ${esc(s.fmt(v))}"></button>
+              <button type="button" class="bar w-full max-w-[56px] rounded-t-[4px] ${i === last ? 'bg-bosque' : 'bg-territorio-light'}" data-i="${i}" style="height:${(v / s.max) * 100}%;transform-origin:bottom center;transform:scaleY(${reduce ? 1 : 0});transition:transform .68s cubic-bezier(.23,1,.32,1) ${i * 60}ms" aria-label="${YEARS[i]}: ${esc(s.fmt(v))}"></button>
             </div>`).join('')}
         </div>
       </div>
@@ -42,7 +42,7 @@ export function initServiciosChart() {
         ${YEARS.map((y) => `<span class="w-full max-w-[84px] text-center text-xs font-semibold text-muted">${y}</span>`).join('')}
       </div>
       <div id="serv-tip" class="pointer-events-none absolute z-10 hidden whitespace-nowrap rounded-lg bg-ink px-3 py-1.5 text-xs font-semibold text-white shadow-lg"></div>`;
-    if (!reduce) requestAnimationFrame(() => requestAnimationFrame(() => chart.querySelectorAll('.bar').forEach((b, i) => { b.style.height = `${(s.vals[i] / s.max) * 100}%`; })));
+    if (!reduce) requestAnimationFrame(() => requestAnimationFrame(() => chart.querySelectorAll('.bar').forEach((b) => { b.style.transform = 'scaleY(1)'; })));
   };
 
   const tip = () => document.getElementById('serv-tip');

@@ -1,5 +1,5 @@
 import { esc, norm, fmtM, debounce, throttle } from '/shared/index.js';
-import { hydrateIcons, initNav, initNewsletter, reduceMotion, animateMultiNumbers } from '../../core/index.js?v=20261126e';
+import { hydrateIcons, initNav, initNewsletter, reduceMotion, animateMultiNumbers, observeReveals } from '../../core/index.js?v=20261126e';
 import { MAP_CATS, MAP_OBRAS } from './map.data.js?v=20261126p';
 import { getSectoresList, fmtDevengado } from './map.sectores.js?v=20261126n';
 import { createMapEngine } from './map.engine.js?v=20261126p';
@@ -27,7 +27,9 @@ const renderZoneBanner = () => {
   if (!zoneBanner) return;
   const s = getSectoresList().find((x) => x.id === state.activeZone);
   if (!s) { zoneBanner.classList.add('hidden'); zoneBanner.innerHTML = ''; return; }
-  zoneBanner.classList.remove('hidden');
+  zoneBanner.classList.remove('hidden', 'ui-item-in');
+  void zoneBanner.offsetWidth;
+  zoneBanner.classList.add('ui-item-in');
   zoneBanner.innerHTML = `<div class="flex items-start justify-between gap-2">
     <div>
       <p class="flex items-center gap-1.5 font-display text-sm font-extrabold text-bosque"><span class="h-2.5 w-2.5 rounded-full" style="background:${s.color}"></span>Sector ${esc(s.nombre)} · ${s.obrasCulminadas} obras (${fmtDevengado(s.devengado)})</p>
@@ -183,6 +185,7 @@ try {
 } catch {}
 
 update({ refit: false });
+observeReveals(document);
 window.addEventListener('resize', throttle(() => engine.map.resize(), 150));
 initNewsletter();
 hydrateIcons();
