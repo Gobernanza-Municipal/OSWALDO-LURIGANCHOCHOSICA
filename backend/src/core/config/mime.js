@@ -18,8 +18,11 @@ export const MIME_TYPES = Object.freeze({
   '.pdf': 'application/pdf',
   '.mp4': 'video/mp4',
   '.webm': 'video/webm',
+  '.glb': 'model/gltf-binary',
+  '.gltf': 'model/gltf+json',
+  '.dxf': 'application/dxf',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8'
 });
 
-export const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.mjs', '.json', '.geojson', '.svg', '.xml', '.txt']);
+export const COMPRESSIBLE_EXTS = new Set(['.html', '.css', '.js', '.mjs', '.json', '.geojson', '.svg', '.xml', '.txt', '.glb', '.gltf']);

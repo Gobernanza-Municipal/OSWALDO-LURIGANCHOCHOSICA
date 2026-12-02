@@ -1,8 +1,7 @@
 import { esc, fmtM } from '/shared/index.js';
 import { bindDialogLightDismiss } from '../../core/index.js';
-import { MAP_OBRAS, MAP_CATS } from './map.data.js?v=20261127d';
-import { createPalette } from './map.three.parts.js';
-import { buildThreeObra } from './map.three.obras.js';
+import { MAP_OBRAS, MAP_CATS } from './map.data.js?v=20261202a';
+import { loadThree } from './map.three.loader.js?v=20261202a';
 
 export function initVrModal() {
   const dlg = document.getElementById('vr-modal');
@@ -50,21 +49,26 @@ export function initVrModal() {
     if (v) { v.pause(); v.removeAttribute('src'); v.load(); }
   };
 
-  const start360 = (o) => {
-    if (!window.THREE || !canvasWrap) return;
+  const start360 = async (o) => {
+    if (!canvasWrap) return;
+    try { await loadThree(); } catch { return; }
+    const [{ createPalette }, { buildThreeObra }] = await Promise.all([
+      import('./map.three.parts.js?v=20261202a'),
+      import('./map.three.obras.js?v=20261202a')
+    ]);
+    if (viewMode !== '360' || currentObra?.id !== o.id) return;
     const canvas = document.getElementById('vr-canvas-3d');
     const rect = card.getBoundingClientRect();
     const w = Math.max(480, Math.round(rect.width || 600));
     const h = Math.round(w * (10 / 16));
     if (!renderer) {
       renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-      renderer.shadowMap.enabled = true;
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
       renderer.outputEncoding = THREE.sRGBEncoding;
       scene = new THREE.Scene();
       scene.background = new THREE.Color(0x0f172a);
-      scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1f5216, 1.4));
-      const sun = new THREE.DirectionalLight(0xfff5db, 2.8);
+      scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1f5216, 1.45));
+      const sun = new THREE.DirectionalLight(0xfff5db, 2.4);
       sun.position.set(90, 140, 80);
       scene.add(sun);
       camera = new THREE.PerspectiveCamera(42, 16 / 10, 1, 600);
@@ -95,15 +99,9 @@ export function initVrModal() {
       return `<button type="button" data-vr-mode="${mode}" class="rounded-full px-3 py-1 text-[11px] font-bold shadow-lg border transition-colors ${on ? 'bg-oro-light text-bosque border-white' : 'bg-bosque/90 text-white border-white/25 hover:bg-territorio'}">${label}</button>`;
     };
     const btns = [pill('foto', '📸 Foto')];
-    if (currentObra.lamina3d && currentObra.lamina3d !== currentObra.foto) {
-      btns.push(pill('lamina', '📐 Lámina 3D'));
-    }
-    if (currentObra.video) {
-      btns.push(pill('video', '🎬 Video'));
-    }
-    if (window.THREE) {
-      btns.push(pill('360', '🧊 Maqueta 360°'));
-    }
+    if (currentObra.lamina3d && currentObra.lamina3d !== currentObra.foto) btns.push(pill('lamina', '📐 Lámina 3D'));
+    if (currentObra.video) btns.push(pill('video', '🎬 Video'));
+    btns.push(pill('360', '🧊 Maqueta 360°'));
     controlsBar.innerHTML = btns.join('');
   };
 
@@ -142,9 +140,8 @@ export function initVrModal() {
   thumbsBar?.addEventListener('click', (e) => {
     const b = e.target.closest('[data-vr-thumb]');
     if (!b) return;
-    const src = b.dataset.vrThumb;
     thumbsBar.querySelectorAll('[data-vr-thumb]').forEach((el) => el.classList.toggle('ring-2', el === b));
-    setViewMode('foto', src);
+    setViewMode('foto', b.dataset.vrThumb);
   });
 
   const close = () => { stopMedia(); dlg.close(); };
@@ -171,13 +168,9 @@ export function initVrModal() {
 
     if (thumbsBar) {
       const gal = o.galeria || [];
-      if (gal.length > 1) {
-        thumbsBar.innerHTML = gal.map((src, idx) =>
-          `<button type="button" data-vr-thumb="${esc(src)}" class="h-12 w-16 overflow-hidden rounded-lg border border-white/25 transition-transform hover:scale-105 ${idx === 0 ? 'ring-2 ring-oro-light' : ''}"><img src="${esc(src)}" alt="" class="h-full w-full object-cover" loading="lazy"></button>`
-        ).join('');
-      } else {
-        thumbsBar.innerHTML = '';
-      }
+      thumbsBar.innerHTML = gal.length > 1
+        ? gal.map((src, idx) => `<button type="button" data-vr-thumb="${esc(src)}" class="h-12 w-16 overflow-hidden rounded-lg border border-white/25 transition-transform hover:scale-105 ${idx === 0 ? 'ring-2 ring-oro-light' : ''}"><img src="${esc(src)}" alt="" class="h-full w-full object-cover" loading="lazy" decoding="async"></button>`).join('')
+        : '';
     }
 
     setViewMode('foto');
@@ -191,14 +184,9 @@ export function initVrModal() {
     const y = (e.clientY - r.top) / r.height - 0.5;
     card.style.transform = `rotateY(${(x * 16).toFixed(2)}deg) rotateX(${(-y * 12).toFixed(2)}deg) scale(1.03)`;
   });
-  stage?.addEventListener('mouseleave', () => {
-    card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)';
-  });
+  stage?.addEventListener('mouseleave', () => { card.style.transform = 'rotateX(0deg) rotateY(0deg) scale(1)'; });
 
-  document.addEventListener('click', (e) => {
-    const btn = e.target.closest('[data-vr-id]');
-    if (btn) open(+btn.dataset.vrId);
-  });
+  document.addEventListener('click', (e) => { const btn = e.target.closest('[data-vr-id]'); if (btn) open(+btn.dataset.vrId); });
   document.getElementById('vr-close')?.addEventListener('click', close);
   dlg.addEventListener('close', stopMedia);
   bindDialogLightDismiss(dlg);

@@ -1,0 +1,77 @@
+{
+  "baseZ": 0,
+  "tiles": [
+    {
+      "id": "28DFA6",
+      "nombre": "Huachipa Oeste · Confluencia Huaycoloro–Rímac",
+      "sector": "Huachipa",
+      "url": "assets/models/topoexport/optimized/huachipa-oeste-28DFA6.glb",
+      "sw": [
+        -76.9518,
+        -12.0216
+      ],
+      "ne": [
+        -76.937453,
+        -12.015745
+      ],
+      "center": [
+        -76.944626,
+        -12.018673
+      ],
+      "widthM": 1562.11,
+      "heightM": 647.7,
+      "drawCalls": 8,
+      "triangles": 28609,
+      "trees": 1622,
+      "bytes": 1882900
+    },
+    {
+      "id": "5A5592",
+      "nombre": "Huachipa Centro · Av. Las Torres / Club Huachipa",
+      "sector": "Huachipa",
+      "url": "assets/models/topoexport/optimized/huachipa-centro-5A5592.glb",
+      "sw": [
+        -76.9374,
+        -12.0206
+      ],
+      "ne": [
+        -76.923053,
+        -12.014746
+      ],
+      "center": [
+        -76.930227,
+        -12.017673
+      ],
+      "widthM": 1562.07,
+      "heightM": 647.61,
+      "drawCalls": 8,
+      "triangles": 23726,
+      "trees": 872,
+      "bytes": 1389396
+    },
+    {
+      "id": "CFFC6B",
+      "nombre": "Huachipa Este · Acceso Carapongo / La Capitana",
+      "sector": "Huachipa",
+      "url": "assets/models/topoexport/optimized/huachipa-este-CFFC6B.glb",
+      "sw": [
+        -76.9226,
+        -12.0212
+      ],
+      "ne": [
+        -76.912942,
+        -12.012545
+      ],
+      "center": [
+        -76.917771,
+        -12.016872
+      ],
+      "widthM": 1051.6,
+      "heightM": 957.41,
+      "drawCalls": 7,
+      "triangles": 26255,
+      "trees": 530,
+      "bytes": 1839896
+    }
+  ]
+}

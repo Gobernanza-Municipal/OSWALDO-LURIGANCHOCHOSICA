@@ -21,6 +21,8 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+  <link rel="preconnect" href="https://tiles.openfreemap.org" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="assets/tailwind.css">
@@ -30,7 +32,7 @@
   <link rel="stylesheet" href="styles/motion.css">
   <link rel="stylesheet" href="styles/limon.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="styles/mapa.css?v=20261127c">
+  <link rel="stylesheet" href="styles/mapa.css?v=20261202a">
 </head>
 
 <body class="bg-white text-ink antialiased">
@@ -159,10 +161,11 @@
       <div id="map-wrap" class="relative h-[calc(100dvh-76px-60px)] min-h-[460px] lg:h-auto">
         <div id="map" role="application" aria-label="Mapa interactivo de obras de Lurigancho-Chosica"></div>
 
-        <!-- Controles 2D / 3D, Trazado/Sectores, Nombres y Coordenadas flotantes -->
+        <!-- Controles 2D / 3D, Relieve Topo 3D, Trazado/Sectores, Nombres y Coordenadas flotantes -->
         <div class="absolute left-3 top-3 z-20 flex flex-wrap gap-2">
           <button type="button" id="btn-2d" aria-pressed="true" class="rounded-full bg-bosque px-3.5 py-2 text-xs font-bold text-white shadow-lg hover:bg-territorio transition-colors">Vista 2D</button>
           <button type="button" id="btn-3d" aria-pressed="false" class="rounded-full bg-white/95 px-3.5 py-2 text-xs font-bold text-bosque shadow-lg hover:bg-mist transition-colors">Vista 3D</button>
+          <button type="button" id="btn-topo" aria-pressed="false" class="rounded-full bg-white/95 px-3.5 py-2 text-xs font-bold text-bosque shadow-lg hover:bg-mist transition-colors">🏔️ Relieve 3D (3)</button>
           <button type="button" id="btn-trazado" aria-pressed="true" class="rounded-full bg-bosque px-3.5 py-2 text-xs font-bold text-white shadow-lg hover:bg-territorio transition-colors">Ocultar Trazado</button>
           <button type="button" id="btn-sectores" aria-pressed="true" class="rounded-full bg-bosque px-3.5 py-2 text-xs font-bold text-white shadow-lg hover:bg-mist transition-colors">Ocultar Sectores (8)</button>
           <button type="button" id="btn-nombres" aria-pressed="true" class="rounded-full bg-bosque px-3.5 py-2 text-xs font-bold text-white shadow-lg hover:bg-territorio transition-colors">Ocultar Nombres</button>
@@ -171,6 +174,16 @@
           <button type="button" id="recenter" class="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-3.5 py-2 text-xs font-bold text-bosque shadow-lg hover:bg-mist transition-colors" aria-label="Ver todas las obras">
             <svg class="h-4 w-4" data-icon="target" aria-hidden="true"></svg> Ver todas
           </button>
+        </div>
+
+        <!-- Selector rápido de los 3 modelos Topoexport 3D (Huachipa) -->
+        <div id="topo-bar" class="hidden absolute left-3 top-14 z-20 flex flex-wrap items-center gap-1.5 rounded-2xl border border-emerald-200 bg-white/95 p-2 shadow-xl" role="group" aria-label="Sectores Topoexport 3D">
+          <span class="px-2 text-[11px] font-extrabold uppercase tracking-wider text-bosque">Maqueta 3D:</span>
+          <button type="button" data-topo-id="all" class="rounded-full bg-bosque px-2.5 py-1 text-[11px] font-bold text-white hover:bg-territorio transition-colors">Ver los 3</button>
+          <button type="button" data-topo-id="28DFA6" class="rounded-full bg-mist px-2.5 py-1 text-[11px] font-semibold text-bosque hover:bg-emerald-100 transition-colors">Huachipa Oeste</button>
+          <button type="button" data-topo-id="5A5592" class="rounded-full bg-mist px-2.5 py-1 text-[11px] font-semibold text-bosque hover:bg-emerald-100 transition-colors">Huachipa Centro</button>
+          <button type="button" data-topo-id="CFFC6B" class="rounded-full bg-mist px-2.5 py-1 text-[11px] font-semibold text-bosque hover:bg-emerald-100 transition-colors">Huachipa Este</button>
+          <button type="button" id="btn-ambient" aria-pressed="true" class="rounded-full bg-bosque px-2.5 py-1 text-[11px] font-bold text-white hover:bg-territorio transition-colors">🚗 Tráfico y Aves: Sí</button>
         </div>
 
         <!-- Ficha flotante del sector seleccionado -->
@@ -344,8 +357,7 @@
     </div>
   </dialog>
 
-  <script src="https://cdn.jsdelivr.net/npm/three@0.149.0/build/three.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script type="module" src="src/features/mapa/index.js?v=20261127d"></script>
+  <script type="module" src="src/features/mapa/index.js?v=20261202c"></script>
 </body>
 </html>

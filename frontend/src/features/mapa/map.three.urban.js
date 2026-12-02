@@ -1,5 +1,5 @@
 // Maquetas 3D PBR de alta precisión: Estadio/Coliseo, Urbanismo Vial, Muros, Escaleras, Parques, Plantas de Agua, Colegios y Seguridad.
-import { addBox, addCyl, addTree, addLamp, addPerson, addAO } from './map.three.parts.js';
+import { addBox, addCyl, addTree, addLamp, addPerson, addAO, getSharedGeos } from './map.three.parts.js';
 import { addSculptedVehicle, addDetailedHouse, addPalmTree } from './map.three.details.js';
 
 export function buildEstadio(o, P, anims) {
@@ -13,7 +13,6 @@ export function buildEstadio(o, P, anims) {
     addBox(g, 0.4, 6.2, 74, P.geomalla, fx, 6.2, 0);
     for (let z = -34; z <= 34; z += 17) addCyl(g, 0.22, 0.26, 6.4, P.steel, fx, 6.3, z, 6);
   });
-  const netMat = new THREE.MeshStandardMaterial({ color: 0xffffff, transparent: true, opacity: 0.38, side: THREE.DoubleSide });
   [-46.5, 46.5].forEach((gx) => {
     const dir = gx > 0 ? 1 : -1;
     addCyl(g, 0.24, 0.24, 4.6, P.white, gx, 5.95, -5.8, 8);
@@ -21,7 +20,7 @@ export function buildEstadio(o, P, anims) {
     addCyl(g, 0.24, 0.24, 12.0, P.white, gx, 8.25, 0, 8, Math.PI / 2);
     addCyl(g, 0.16, 0.16, 5.2, P.steel, gx + dir * 2.0, 5.9, -5.8, 6, 0, dir * 0.35);
     addCyl(g, 0.16, 0.16, 5.2, P.steel, gx + dir * 2.0, 5.9, 5.8, 6, 0, dir * 0.35);
-    addBox(g, 2.3, 4.4, 11.6, netMat, gx + dir * 1.15, 5.95, 0);
+    addBox(g, 2.3, 4.4, 11.6, P.net, gx + dir * 1.15, 5.95, 0);
   });
   [[-47, -30], [47, -30], [-47, 30], [47, 30]].forEach(([fx, fz]) => {
     addCyl(g, 0.12, 0.12, 2.6, P.white, fx, 5.0, fz, 6);
@@ -32,7 +31,8 @@ export function buildEstadio(o, P, anims) {
     addBox(g, 9.4, 0.6, 1.2, P.gold, bx, 4.2, -33.4);
     addBox(g, 10.6, 0.38, 3.3, P.steelLight, bx, 6.25, -33.2);
   });
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.68, 12, 12), P.white);
+  const ball = new THREE.Mesh(getSharedGeos().sphere, P.white);
+  ball.scale.setScalar(0.68);
   ball.position.set(0, 4.35, 0); g.add(ball);
   const p1 = addPerson(g, P, -14, 3.68, 4, 0x16a34a);
   const p2 = addPerson(g, P, 14, 3.68, -4, 0xeab308);
@@ -130,8 +130,11 @@ export function buildMuro(o, P, anims) {
   g.rotation.y = (((o.id * 17) % 180) * Math.PI) / 180;
   addAO(g, P, 0, 0, 0, 132, 92);
   // Ladera rocosa escalonada + muro de contención de concreto armado con contrafuertes y baranda superior
-  addBox(g, 116, 1.8, 22, P.asphalt, 0, 0.9, 20);
-  addBox(g, 116, 2.6, 5.5, P.concrete, 0, 1.3, 6.5);
+  // Avenida frontal con vereda, sardinel, señalización vial y tránsito ordenado en dos carriles
+  addBox(g, 116, 1.8, 20, P.asphalt, 0, 0.9, 19);
+  addBox(g, 116, 2.6, 5.2, P.concrete, 0, 1.3, 6.4);
+  addBox(g, 116, 0.35, 0.45, P.white, 0, 2.7, 8.9);
+  for (let x = -44; x <= 44; x += 14) addBox(g, 6.6, 0.14, 0.6, P.yellow, x, 1.86, 19);
   addBox(g, 116, 16.5, 36, P.rock, 0, 8.25, -18);
   addBox(g, 116, 17.5, 4.8, P.concrete, 0, 8.75, 1.6);
   addBox(g, 116, 1.4, 1.2, P.steelGreen, 0, 18.2, 3.2);
@@ -148,8 +151,12 @@ export function buildMuro(o, P, anims) {
   });
   addPerson(g, P, -14, 2.6, 7.5, 0x1f5216, true);
   addPerson(g, P, 18, 17.5, 1.2, 0xe09f3e);
-  const c1 = addSculptedVehicle(g, P, -20, 1.8, 16, false, 0x2563eb, 1);
-  anims.push((t) => { c1.position.x = ((t * 7 + 15) % 94) - 47; });
+  const c1 = addSculptedVehicle(g, P, -20, 1.8, 14.5, false, 0x2563eb, 1);
+  const c2 = addSculptedVehicle(g, P, 22, 1.8, 23.5, false, 0xe09f3e, -1);
+  anims.push((t) => {
+    c1.position.x = ((t * 7.5 + 15) % 94) - 47;
+    c2.position.x = 47 - ((t * 8.5 + 50) % 94);
+  });
   return g;
 }
 
@@ -159,7 +166,11 @@ export function buildEscalera(o, P, anims) {
   addAO(g, P, 0, 0, 0, 118, 108);
   // Ladera andina con escalinata central de concreto, descansos, barandas metálicas verde/oro y luminarias solares
   addBox(g, 98, 22, 76, P.rock, 0, 11, -12);
-  addBox(g, 98, 1.8, 18, P.asphalt, 0, 0.9, 35);
+  addBox(g, 98, 2.4, 3.8, P.concrete, 0, 1.2, 26.2);
+  addBox(g, 98, 1.8, 16, P.asphalt, 0, 0.9, 36.0);
+  addBox(g, 98, 2.4, 3.2, P.concrete, 0, 1.2, 45.6);
+  for (let x = -36; x <= 36; x += 14) addBox(g, 6.2, 0.14, 0.55, P.white, x, 1.86, 36.0);
+  for (let z = 30.5; z <= 41.5; z += 2.75) addBox(g, 5.2, 0.15, 1.2, P.white, 0, 1.88, z);
   for (let s = 0; s < 14; s += 1) {
     const y = 1.8 + s * 1.55;
     const z = 23 - s * 3.8;
@@ -177,6 +188,14 @@ export function buildEscalera(o, P, anims) {
   });
   addPerson(g, P, -2.5, 8.2, 7.5, 0xef4444);
   addPerson(g, P, 2.2, 16.0, -11.5, 0x16a34a);
+  const ec1 = addSculptedVehicle(g, P, -24, 1.8, 32.2, false, 0xdc2626, 1);
+  const ec2 = addSculptedVehicle(g, P, 20, 1.8, 39.8, false, 0xf59e0b, -1);
+  if (anims) {
+    anims.push((t) => {
+      ec1.position.x = ((t * 7.2 + 12) % 82) - 41;
+      ec2.position.x = 41 - ((t * 8.4 + 48) % 82);
+    });
+  }
   return g;
 }
 
@@ -184,12 +203,11 @@ export function buildParque(o, P, anims) {
   const g = new THREE.Group();
   g.rotation.y = (((o.id * 19) % 180) * Math.PI) / 180;
   addAO(g, P, 0, 0, 0, 136, 106);
-  addBox(g, 118, 2.0, 88, P.concrete, 0, 1.0, 0);
-  addBox(g, 104, 0.6, 74, P.grass, 0, 2.3, 0);
-  // Caminerías en cruz + glorieta / pérgola central + juegos infantiles inclusivos + cerco perimétrico
-  addBox(g, 106, 0.68, 10, P.concreteDark, 0, 2.34, 0);
-  addBox(g, 10, 0.68, 76, P.concreteDark, 0, 2.34, 0);
-  addCyl(g, 12, 12, 0.8, P.concrete, 0, 2.4, 0, 16);
+  addBox(g, 104, 0.8, 74, P.grass, 0, 0.4, 0);
+  // Caminerías en cruz + glorieta / pérgola central + juegos infantiles inclusivos (sin losa blanca externa)
+  addBox(g, 106, 0.9, 10, P.concreteDark, 0, 0.45, 0);
+  addBox(g, 10, 0.9, 76, P.concreteDark, 0, 0.45, 0);
+  addCyl(g, 12, 12, 1.0, P.concreteDark, 0, 0.5, 0, 16);
   for (let a = 0; a < 6; a += 1) {
     const rad = (a / 6) * Math.PI * 2;
     addCyl(g, 0.45, 0.5, 7.5, P.wood, Math.cos(rad) * 8.5, 6.2, Math.sin(rad) * 8.5, 8);
@@ -208,6 +226,18 @@ export function buildParque(o, P, anims) {
   addPerson(g, P, -8, 2.7, 3, 0x16a34a);
   addPerson(g, P, 12, 2.7, -4, 0xe09f3e);
   addPerson(g, P, -24, 2.8, 16, 0x38bdf8);
+  // Calle frontal asfaltada con cruce peatonal hacia el parque
+  addBox(g, 118, 1.8, 14, P.asphalt, 0, 0.9, 51.0);
+  addBox(g, 118, 2.2, 3.2, P.concrete, 0, 1.1, 59.6);
+  for (let x = -44; x <= 44; x += 14) addBox(g, 6.2, 0.14, 0.55, P.white, x, 1.86, 51.0);
+  const pc1 = addSculptedVehicle(g, P, -26, 1.8, 47.8, false, 0x38bdf8, 1);
+  const pc2 = addSculptedVehicle(g, P, 28, 1.8, 54.2, false, 0x16a34a, -1);
+  if (anims) {
+    anims.push((t) => {
+      pc1.position.x = ((t * 7.8 + 18) % 98) - 49;
+      pc2.position.x = 49 - ((t * 6.8 + 52) % 98);
+    });
+  }
   return g;
 }
 
@@ -215,10 +245,9 @@ export function buildPlanta(o, P, anims) {
   const g = new THREE.Group();
   g.rotation.y = (((o.id * 31) % 180) * Math.PI) / 180;
   addAO(g, P, 0, 0, 0, 134, 98);
-  addBox(g, 116, 2.4, 82, P.concrete, 0, 1.2, 0);
-  // Reservorio elevado cilíndrico RAE + decantadores/sedimentadores con agua tratada + caseta de bombeo y tuberías
-  addCyl(g, 11.5, 12.2, 22, P.concreteDark, -28, 13.4, -10, 18);
-  addCyl(g, 12.6, 12.6, 2.2, P.steelGreen, -28, 25.2, -10, 18);
+  // Reservorio elevado cilíndrico RAE + decantadores/sedimentadores + caseta de bombeo directos sobre el mapa
+  addCyl(g, 11.5, 12.2, 22, P.concreteDark, -28, 11.0, -10, 18);
+  addCyl(g, 12.6, 12.6, 2.2, P.steelGreen, -28, 22.8, -10, 18);
   [12, 34].forEach((bx) => {
     addBox(g, 18, 5.4, 28, P.concreteDark, bx, 5.1, -10);
     addBox(g, 15.6, 0.5, 25.6, P.water, bx, 7.6, -10);
@@ -238,21 +267,32 @@ export function buildEducacion(o, P, anims) {
   const g = new THREE.Group();
   g.rotation.y = (12 * Math.PI) / 180;
   addAO(g, P, 0, 0, 0, 138, 102);
-  addBox(g, 120, 2.0, 86, P.concrete, 0, 1.0, 0);
-  // Pabellones escolares de 2 niveles + patio deportivo con grass/losa y cobertura solar malla raschel arqueada
+  // Pabellones escolares de 2 niveles + patio deportivo con grass/losa y cobertura solar directos sobre el mapa
   [-36, 36].forEach((px) => {
-    addBox(g, 18, 13.5, 62, P.white, px, 8.75, 0);
-    addBox(g, 19, 1.4, 64, P.steelGreen, px, 16.0, 0);
-    addBox(g, 18.6, 3.2, 56, P.windshield, px, 11.2, 0);
-    addBox(g, 18.6, 3.2, 56, P.windshield, px, 5.5, 0);
+    addBox(g, 18, 13.5, 62, P.white, px, 6.75, 0);
+    addBox(g, 19, 1.4, 64, P.steelGreen, px, 14.0, 0);
+    addBox(g, 18.6, 3.2, 56, P.windshield, px, 9.2, 0);
+    addBox(g, 18.6, 3.2, 56, P.windshield, px, 3.5, 0);
   });
-  addBox(g, 42, 0.45, 56, P.pitch, 0, 2.25, 0);
+  addBox(g, 42, 0.45, 56, P.pitch, 0, 0.25, 0);
   for (let i = -2; i <= 2; i += 1) {
     addBox(g, 46, 0.65, 11.5, P.steelLight, 0, 18.5 - Math.abs(i) * 1.1, i * 11.2);
   }
   [-21, 21].forEach((cx) => [-24, 0, 24].forEach((cz) => addCyl(g, 0.45, 0.5, 16.5, P.steel, cx, 10.2, cz, 8)));
   addPerson(g, P, -6, 2.5, 4, 0x2563eb);
   addPerson(g, P, 7, 2.5, -5, 0xf59e0b);
+  // Vía escolar frontal con crucero cebra amarillo y vereda de acceso seguro
+  addBox(g, 120, 1.8, 14, P.asphalt, 0, 0.9, 50.0);
+  addBox(g, 120, 2.2, 3.2, P.concrete, 0, 1.1, 58.6);
+  for (let z = 45.2; z <= 54.8; z += 2.4) addBox(g, 5.4, 0.15, 1.1, P.yellow, 0, 1.88, z);
+  const sc1 = addSculptedVehicle(g, P, -28, 1.8, 46.8, true, 0xf59e0b, 1);
+  const sc2 = addSculptedVehicle(g, P, 24, 1.8, 53.2, false, 0x2563eb, -1);
+  if (anims) {
+    anims.push((t) => {
+      sc1.position.x = ((t * 6.5 + 10) % 98) - 49;
+      sc2.position.x = 49 - ((t * 8.2 + 40) % 98);
+    });
+  }
   return g;
 }
 
@@ -266,16 +306,21 @@ export function buildSeguridad(o, P, anims) {
   addBox(g, 42, 11, 27, P.glass, 0, 11.5, -14);
   addBox(g, 46, 1.8, 28, P.steelGreen, 0, 20.5, -14);
   addCyl(g, 0.6, 1.1, 22, P.steel, 14, 31.5, -14, 8);
-  const beacon = new THREE.Mesh(new THREE.SphereGeometry(1.2, 10, 10), P.redLight);
+  const beacon = new THREE.Mesh(getSharedGeos().sphere, P.redLight);
+  beacon.scale.setScalar(1.2);
   beacon.position.set(14, 43.0, -14); g.add(beacon);
-  // Caseta de seguridad descentralizada + patrulleros de Serenazgo circulando
-  addBox(g, 12, 7.5, 12, P.white, -38, 5.5, 16);
-  addBox(g, 13.5, 1.2, 13.5, P.steelGreen, -38, 9.6, 16);
-  const p1 = addSculptedVehicle(g, P, -14, 1.8, 18, false, 0x1d4ed8, 1);
-  const p2 = addSculptedVehicle(g, P, 18, 1.8, 26, false, 0x1f5216, -1);
+  // Caseta de seguridad en explanada + vereda separadora + avenida frontal de patrullaje sin colisiones
+  addBox(g, 12, 7.5, 12, P.white, -38, 5.5, 12);
+  addBox(g, 13.5, 1.2, 13.5, P.steelGreen, -38, 9.6, 12);
+  addBox(g, 118, 2.4, 4.2, P.concrete, 0, 1.2, 22.0);
+  addBox(g, 118, 1.8, 16.0, P.asphalt, 0, 0.9, 32.0);
+  addBox(g, 118, 2.4, 3.4, P.concrete, 0, 1.2, 41.6);
+  for (let x = -46; x <= 46; x += 14) addBox(g, 6.4, 0.14, 0.55, P.yellow, x, 1.86, 32.0);
+  const p1 = addSculptedVehicle(g, P, -14, 1.8, 28.4, false, 0x1d4ed8, 1);
+  const p2 = addSculptedVehicle(g, P, 18, 1.8, 35.6, false, 0x1f5216, -1);
   anims.push((t) => {
-    p1.position.x = ((t * 9 + 10) % 84) - 42;
-    p2.position.x = 42 - ((t * 8 + 40) % 84);
+    p1.position.x = ((t * 9 + 10) % 96) - 48;
+    p2.position.x = 48 - ((t * 8 + 40) % 96);
   });
   return g;
 }

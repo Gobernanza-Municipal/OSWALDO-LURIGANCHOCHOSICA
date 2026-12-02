@@ -1,9 +1,9 @@
 import { esc, norm, fmtM, debounce, throttle } from '/shared/index.js';
 import { hydrateIcons, initNav, initNewsletter, reduceMotion, animateMultiNumbers, observeReveals } from '../../core/index.js?v=20261126e';
-import { MAP_CATS, MAP_OBRAS } from './map.data.js?v=20261127d';
+import { MAP_CATS, MAP_OBRAS } from './map.data.js?v=20261202a';
 import { getSectoresList, fmtDevengado } from './map.sectores.js?v=20261127d';
-import { createMapEngine } from './map.engine.js?v=20261127d';
-import { initVrModal } from './map.vrModal.js?v=20261127d';
+import { createMapEngine } from './map.engine.js?v=20261202c';
+import { initVrModal } from './map.vrModal.js?v=20261202a';
 import { initCoordPicker } from './map.coords.js?v=20261126e';
 
 initNav();
@@ -20,6 +20,7 @@ const list = document.getElementById('list');
 const count = document.getElementById('count');
 const empty = document.getElementById('empty');
 const zoneBanner = document.getElementById('zone-banner');
+const topoBar = document.getElementById('topo-bar');
 
 let coordPicker = { isActive: () => false };
 
@@ -38,14 +39,19 @@ const renderZoneBanner = () => {
     <button type="button" id="zone-close" class="grid h-6 w-6 shrink-0 place-items-center rounded-full text-slate-400 hover:bg-slate-100 hover:text-bosque" aria-label="Cerrar ficha de sector">×</button>
   </div>`;
   zoneBanner.querySelector('#zone-close')?.addEventListener('click', () => {
-    state.activeZone = null;
-    state.sector = 'todos';
-    selSector.value = 'todos';
-    engine.setActiveSector(null);
-    renderZoneBanner();
-    update({ refit: true });
+    state.activeZone = null; state.sector = 'todos'; selSector.value = 'todos';
+    engine.setActiveSector(null); renderZoneBanner(); update({ refit: true });
   });
 };
+
+const btn3d = document.getElementById('btn-3d'), btn2d = document.getElementById('btn-2d'), btnTopo = document.getElementById('btn-topo');
+const togglePill = (b, on) => {
+  if (!b) return;
+  b.setAttribute('aria-pressed', String(on));
+  b.classList.toggle('bg-bosque', on); b.classList.toggle('text-white', on);
+  b.classList.toggle('bg-white/95', !on); b.classList.toggle('text-bosque', !on);
+};
+const syncDimBtns = (on3d) => { togglePill(btn3d, on3d); togglePill(btn2d, !on3d); };
 
 const engine = createMapEngine({
   onSelectObra: (id) => select(id, { fly: true, scrollList: true }),
@@ -57,6 +63,12 @@ const engine = createMapEngine({
     renderZoneBanner();
     update({ refit: !state.activeZone });
     if (state.activeZone) engine.flyToSector(getSectoresList().find((s) => s.id === state.activeZone));
+  },
+  onSelectTopo: async (tileId) => {
+    await engine.flyToTopo(tileId);
+    syncDimBtns(true);
+    togglePill(btnTopo, true);
+    topoBar?.classList.remove('hidden');
   },
   isCoordMode: () => coordPicker.isActive()
 });
@@ -105,17 +117,14 @@ const select = (id, { fly = true, scrollList = false } = {}) => {
   engine.markers.forEach((m, mid) => m.getElement().classList.toggle('is-active', mid === id));
   if (fly) engine.flyToObra(o, reduce); else engine.openPopup(o);
   markList();
-  if (scrollList) {
-    const b = list.querySelector(`button[data-id="${id}"]`);
-    if (b) b.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
-  }
+  if (scrollList) list.querySelector(`button[data-id="${id}"]`)?.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
 };
 
 const renderList = (items) => {
-  list.innerHTML = items.map((o, idx) => {
+  list.innerHTML = items.map((o) => {
     const c = MAP_CATS[o.eje], on = state.active === o.id;
     const ok = o.estado === 'Entregado' || o.estado === 'Finalizado';
-    return `<li class="ui-item-in" style="--d:${Math.min(idx * 35, 280)}ms"><button type="button" data-id="${o.id}" aria-current="${on}" style="--c:${c.color}" class="map-list-btn flex w-full items-start gap-3 px-5 py-4 text-left ${on ? 'bg-emerald-50' : 'hover:bg-mist'}">
+    return `<li class="map-list-item"><button type="button" data-id="${o.id}" aria-current="${on}" style="--c:${c.color}" class="map-list-btn flex w-full items-start gap-3 px-5 py-4 text-left ${on ? 'bg-emerald-50' : 'hover:bg-mist'}">
       <span class="mt-1 h-3.5 w-3.5 shrink-0 rounded-full ring-4 ring-white" style="background:${c.color}"></span>
       <span class="min-w-0 flex-1">
         <span class="block text-[15px] font-semibold leading-snug text-ink">${esc(o.nombre)}</span>
@@ -132,9 +141,8 @@ const update = ({ refit = true } = {}) => {
   renderChips(); renderList(items); engine.setMarkers(items, state.active);
   empty.classList.toggle('hidden', items.length > 0);
   const total = items.reduce((s, o) => s + (o.inversion || 0), 0);
-  if (items.length) {
-    animateMultiNumbers(count, [items.length, total], ([n, inv]) => `${Math.round(n)} ${Math.round(n) === 1 ? 'ficha' : 'fichas'} · ${fmtM(inv)} ref.`, 600);
-  } else { count._prevNums = [0, 0]; count.textContent = 'Sin resultados'; }
+  if (items.length) animateMultiNumbers(count, [items.length, total], ([n, inv]) => `${Math.round(n)} ${Math.round(n) === 1 ? 'ficha' : 'fichas'} · ${fmtM(inv)} ref.`, 450);
+  else { count._prevNums = [0, 0]; count.textContent = 'Sin resultados'; }
   if (refit) engine.fit(items);
   try {
     const p = new URLSearchParams();
@@ -158,58 +166,76 @@ const setTab = (t) => {
   if (isMap) setTimeout(() => engine.map.resize(), 60);
 };
 
-const btn3d = document.getElementById('btn-3d'), btn2d = document.getElementById('btn-2d');
-const togglePill = (b, on) => {
-  if (!b) return;
-  b.setAttribute('aria-pressed', String(on));
-  b.classList.toggle('bg-bosque', on); b.classList.toggle('text-white', on);
-  b.classList.toggle('bg-white/95', !on); b.classList.toggle('text-bosque', !on);
-};
-const syncDimBtns = (on3d) => { togglePill(btn3d, on3d); togglePill(btn2d, !on3d); };
+btn3d?.addEventListener('click', async () => {
+  btn3d.disabled = true;
+  const orig = btn3d.textContent;
+  btn3d.textContent = 'Cargando 3D…';
+  try {
+    const on = await engine.set3D(true);
+    syncDimBtns(on);
+    if (on) topoBar?.classList.remove('hidden');
+  }
+  finally { btn3d.textContent = orig; btn3d.disabled = false; }
+});
+btn2d?.addEventListener('click', async () => {
+  syncDimBtns(await engine.set3D(false));
+  topoBar?.classList.add('hidden');
+});
 
-btn3d?.addEventListener('click', () => syncDimBtns(engine.set3D(true)));
-btn2d?.addEventListener('click', () => syncDimBtns(engine.set3D(false)));
+btnTopo?.addEventListener('click', async () => {
+  btnTopo.disabled = true;
+  try {
+    const wasHidden = topoBar?.classList.contains('hidden');
+    if (wasHidden) {
+      await engine.flyToTopo();
+      syncDimBtns(true);
+      togglePill(btnTopo, true);
+      topoBar?.classList.remove('hidden');
+    } else {
+      const on = await engine.toggleTopo();
+      togglePill(btnTopo, on);
+      topoBar?.classList.toggle('hidden', !on);
+    }
+  } finally { btnTopo.disabled = false; }
+});
+
+topoBar?.addEventListener('click', async (e) => {
+  const b = e.target.closest('[data-topo-id]');
+  if (!b) return;
+  const tid = b.dataset.topoId === 'all' ? null : b.dataset.topoId;
+  await engine.flyToTopo(tid);
+  syncDimBtns(true);
+});
 
 document.getElementById('btn-trazado')?.addEventListener('click', (e) => {
   const on = engine.toggleTrazado();
   togglePill(e.currentTarget, on);
   e.currentTarget.textContent = on ? 'Ocultar Trazado' : 'Mostrar Trazado';
-  if (!on) {
-    const bSec = document.getElementById('btn-sectores');
-    if (bSec) { togglePill(bSec, false); bSec.textContent = 'Ver Sectores (8)'; }
-  }
+  if (!on) { const bSec = document.getElementById('btn-sectores'); if (bSec) { togglePill(bSec, false); bSec.textContent = 'Ver Sectores (8)'; } }
 });
-
 document.getElementById('btn-sectores')?.addEventListener('click', (e) => {
   const on = engine.toggleSectores();
   togglePill(e.currentTarget, on);
   e.currentTarget.textContent = on ? 'Ocultar Sectores (8)' : 'Ver Sectores (8)';
-  if (on) {
-    const bTrz = document.getElementById('btn-trazado');
-    if (bTrz) { togglePill(bTrz, true); bTrz.textContent = 'Ocultar Trazado'; }
-  }
+  if (on) { const bTrz = document.getElementById('btn-trazado'); if (bTrz) { togglePill(bTrz, true); bTrz.textContent = 'Ocultar Trazado'; } }
 });
-
 document.getElementById('btn-nombres')?.addEventListener('click', (e) => {
   const on = engine.toggleNames();
   togglePill(e.currentTarget, on);
   e.currentTarget.textContent = on ? 'Ocultar Nombres' : 'Mostrar Nombres';
 });
-
-inputQ.addEventListener('input', debounce(() => { state.q = inputQ.value; update(); }, 180));
-selSector.addEventListener('change', () => {
-  state.sector = selSector.value;
-  state.activeZone = state.sector === 'todos' ? null : state.sector;
-  engine.setActiveSector(state.activeZone);
-  renderZoneBanner();
-  update();
+document.getElementById('btn-ambient')?.addEventListener('click', (e) => {
+  const on = engine.toggleAmbient();
+  togglePill(e.currentTarget, on);
+  e.currentTarget.textContent = on ? '🚗 Tráfico y Aves: Sí' : '🚗 Tráfico y Aves: No';
 });
+
+inputQ.addEventListener('input', debounce(() => { state.q = inputQ.value; update(); }, 200));
+selSector.addEventListener('change', () => { state.sector = selSector.value; state.activeZone = state.sector === 'todos' ? null : state.sector; engine.setActiveSector(state.activeZone); renderZoneBanner(); update(); });
 selAnio.addEventListener('change', () => { state.anio = selAnio.value; update(); });
 fEje.addEventListener('click', (e) => {
-  const bV = e.target.closest('[data-vista]');
-  if (bV) { state.vista = bV.dataset.vista; update(); return; }
-  const bE = e.target.closest('[data-eje]');
-  if (bE) { state.eje = bE.dataset.eje; update(); }
+  const bV = e.target.closest('[data-vista]'); if (bV) { state.vista = bV.dataset.vista; update(); return; }
+  const bE = e.target.closest('[data-eje]'); if (bE) { state.eje = bE.dataset.eje; update(); }
 });
 document.getElementById('reset').addEventListener('click', () => {
   Object.assign(state, { q: '', sector: 'todos', anio: 'todos', eje: 'todos', vista: 'todos', active: null, activeZone: null });
@@ -233,20 +259,12 @@ try {
   if (['2023', '2024', '2025', '2026'].includes(p.get('anio'))) { state.anio = p.get('anio'); selAnio.value = state.anio; }
   if (p.get('sector') && sectores.includes(p.get('sector'))) { state.sector = p.get('sector'); selSector.value = state.sector; }
   if (p.get('vista') === 'destacados') state.vista = 'destacados';
-  if (p.get('cui')) {
-    const byCui = MAP_OBRAS.find((x) => String(x.cui) === String(p.get('cui')));
-    if (byCui) initialObraId = byCui.id;
-  } else if (p.get('obra')) {
-    const byId = MAP_OBRAS.find((x) => x.id === +p.get('obra'));
-    if (byId) initialObraId = byId.id;
-  }
+  if (p.get('cui')) { const byCui = MAP_OBRAS.find((x) => String(x.cui) === String(p.get('cui'))); if (byCui) initialObraId = byCui.id; }
+  else if (p.get('obra')) { const byId = MAP_OBRAS.find((x) => x.id === +p.get('obra')); if (byId) initialObraId = byId.id; }
 } catch {}
 
 update({ refit: !initialObraId });
-if (initialObraId) {
-  setTab('mapa');
-  setTimeout(() => select(initialObraId, { fly: true, scrollList: true }), 250);
-}
+if (initialObraId) { setTab('mapa'); setTimeout(() => select(initialObraId, { fly: true, scrollList: true }), 250); }
 observeReveals(document);
 window.addEventListener('resize', throttle(() => engine.map.resize(), 150));
 initNewsletter();

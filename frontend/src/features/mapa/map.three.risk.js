@@ -1,5 +1,5 @@
 // Maquetas Three.js PBR de Gestión de Riesgos: Barreras Dinámicas Geobrugg/ANA y Defensa Ribereña.
-import { addBox, addCyl, addTree, addLamp, addBoulder, addPerson, addAO } from './map.three.parts.js';
+import { addBox, addCyl, addTree, addLamp, addBoulder, addPerson, addAO, getSharedGeos } from './map.three.parts.js';
 import { addSculptedVehicle, addSculptedExcavator, addPalmTree } from './map.three.details.js';
 
 export function buildBarrera(o, P, anims) {
@@ -45,13 +45,12 @@ export function buildBarrera(o, P, anims) {
   addPerson(g, P, 14, 1.5, -13, 0x1f5216, true);
   // Estación solar telemétrica ANA/COEN con panel fotovoltaico, antena radar y baliza LED parpadeante
   addCyl(g, 0.38, 0.50, 12, P.steel, -36, 21.0, -8, 8);
-  addBox(g, 4.2, 0.28, 2.8, new THREE.MeshStandardMaterial({ color: 0x1d4ed8, metalness: 0.78, roughness: 0.16 }), -36, 26.8, -8, 0.35);
+  addBox(g, 4.2, 0.28, 2.8, P.solar, -36, 26.8, -8, 0.35);
   addBox(g, 1.8, 0.9, 1.2, P.white, -36, 24.2, -7.2);
-  const beaconMat = new THREE.MeshStandardMaterial({ color: 0xfacc15, emissive: 0xf59e0b, emissiveIntensity: 1.2, roughness: 0.2 });
-  const beacon = new THREE.Mesh(new THREE.SphereGeometry(0.9, 10, 10), beaconMat);
+  const beacon = new THREE.Mesh(getSharedGeos().sphere, P.beacon);
+  beacon.scale.setScalar(0.9);
   beacon.position.set(-36, 28.0, -8);
   g.add(beacon);
-  anims.push((t) => { beaconMat.emissiveIntensity = 0.4 + 1.1 * (0.5 + 0.5 * Math.sin(t * 4.5)); });
   return g;
 }
 
@@ -92,6 +91,18 @@ export function buildDefensa(o, P, anims) {
   addPerson(g, P, -22, 2.8, 31.8, 0x1f5216, true);
   addPerson(g, P, 8, 2.8, 31.2, 0xe09f3e, true);
   addSculptedExcavator(g, P, -10, 1.3, -10.5, anims);
-  addSculptedVehicle(g, P, 24, 0, -32.5, true, 0xf59e0b, 1);
+  // Avenida ribereña asfaltada + vereda con sardinel + señalización y tránsito en ambos sentidos
+  addBox(g, 128, 2.4, 3.6, P.concrete, 0, 1.2, -28.6);
+  addBox(g, 128, 1.8, 14.4, P.asphalt, 0, 0.9, -37.6);
+  addBox(g, 128, 2.4, 3.4, P.concrete, 0, 1.2, -46.4);
+  for (let x = -48; x <= 48; x += 14) addBox(g, 6.4, 0.14, 0.55, P.yellow, x, 1.86, -37.6);
+  const bus = addSculptedVehicle(g, P, 24, 1.8, -34.2, true, 0xf59e0b, 1);
+  const car = addSculptedVehicle(g, P, -18, 1.8, -41.0, false, 0x2563eb, -1);
+  if (anims) {
+    anims.push((t) => {
+      bus.position.x = ((t * 7.5 + 32) % 108) - 54;
+      car.position.x = 54 - ((t * 9.5 + 15) % 108);
+    });
+  }
   return g;
 }
