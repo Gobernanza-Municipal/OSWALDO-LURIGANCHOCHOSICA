@@ -3,6 +3,7 @@ import { initComparador } from './comparador.js?v=20261126r';
 import { initReelsPhone } from './multimedia.js?v=20261126r';
 import { initEnPantalla } from './enPantalla.js?v=20261126r';
 import { initGaleriaSlider } from './galeriaSlider.js?v=20261126r';
+import { initDigistudio } from "../../core/digistudio.js?v=20261205c";
 import { initBpgpWidget, initLassieTransitions } from './bpgpWidget.js?v=20261126r';
 
 function initReconocimientosStack() {
@@ -44,6 +45,7 @@ function initReconocimientosStack() {
   update();
 }
 
+initDigistudio();
 initNav();
 observeReveals();
 initManifesto();

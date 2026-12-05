@@ -1,0 +1,214 @@
+/* =====================================================================
+   Estilo "Digistudio" · paleta oscura + acentos lima vibrantes +
+   glassmorphism + revelados con desenfoque (bidireccionales al scrollear).
+   Duración base: 0.7s. Se activa con src/core/digistudio.js
+   ===================================================================== */
+
+:root {
+  --digi-dur: .7s;
+  --digi-ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --digi-lime: #97D13F;
+  --digi-lime-2: #C8F26B;
+  --digi-deep: #07160F;
+}
+
+/* ---------- 1. HERO: lienzo ---------- */
+.digi-hero { isolation: isolate; }
+.digi-hero-grid { min-height: 300px; }
+@media (min-width: 640px) { .digi-hero-grid { min-height: 440px; } }
+@media (min-width: 1024px) { .digi-hero-grid { min-height: 580px; } }
+
+.digi-hero-bg {
+  filter: grayscale(.35) brightness(.7) saturate(1.1);
+  transform: scale(1.08);
+  animation: digiBgIn 2.4s var(--digi-ease) both;
+}
+@keyframes digiBgIn {
+  from { opacity: 0; transform: scale(1.18); filter: grayscale(1) brightness(.4) blur(6px); }
+  to { opacity: 1; transform: scale(1.08); filter: grayscale(.35) brightness(.7) saturate(1.1) blur(0); }
+}
+.digi-veil {
+  position: absolute; inset: 0;
+  background:
+    linear-gradient(90deg, rgba(7, 22, 15, .96) 0%, rgba(7, 22, 15, .86) 42%, rgba(7, 22, 15, .35) 62%, rgba(7, 22, 15, .15) 100%),
+    linear-gradient(0deg, rgba(7, 22, 15, .9) 0%, transparent 30%);
+}
+
+/* Auroras de color que flotan (blobs desenfocados) */
+.digi-aurora {
+  position: absolute; border-radius: 9999px; filter: blur(70px); opacity: .55;
+  mix-blend-mode: screen; pointer-events: none; will-change: transform;
+  transition: translate .9s var(--digi-ease);
+}
+.digi-aurora--a { width: 42vw; height: 42vw; max-width: 560px; max-height: 560px; left: -10%; top: -20%;
+  background: radial-gradient(circle, rgba(151, 209, 63, .85), transparent 65%);
+  animation: digiFloatA 16s ease-in-out infinite alternate; }
+.digi-aurora--b { width: 36vw; height: 36vw; max-width: 480px; max-height: 480px; right: 8%; bottom: -25%;
+  background: radial-gradient(circle, rgba(38, 166, 120, .8), transparent 65%);
+  animation: digiFloatB 19s ease-in-out infinite alternate; }
+.digi-aurora--c { width: 24vw; height: 24vw; max-width: 320px; max-height: 320px; left: 38%; top: 10%;
+  background: radial-gradient(circle, rgba(200, 242, 107, .55), transparent 65%);
+  animation: digiFloatA 13s ease-in-out infinite alternate-reverse; opacity: .35; }
+@keyframes digiFloatA { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(8%, 12%, 0) scale(1.15); } }
+@keyframes digiFloatB { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-12%, -8%, 0) scale(.9); } }
+
+/* Retícula fina con desvanecido radial */
+.digi-grid {
+  position: absolute; inset: 0; pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, .05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, .05) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse 70% 70% at 30% 45%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse 70% 70% at 30% 45%, #000 20%, transparent 75%);
+  animation: digiGridDrift 30s linear infinite;
+}
+@keyframes digiGridDrift { to { background-position: 64px 64px, 64px 64px; } }
+.digi-noise { position: absolute; inset: 0; pointer-events: none; background-image: var(--g-noise-soft); opacity: .9; mix-blend-mode: overlay; }
+
+/* ---------- 2. Título partido letra por letra ---------- */
+.digi-title {
+  font-size: clamp(2.2rem, 7.4vw, 6.2rem);
+  line-height: .98;
+  letter-spacing: -0.035em;
+}
+/* Anula el degradado global de h1 (tokens.css) que no funciona con letras partidas */
+.digi-hero .digi-title { background: none !important; animation: none !important; color: #fff !important; }
+.digi-title .digi-char { color: #fff; }
+.digi-title .digi-word { display: inline-block; white-space: nowrap; }
+.digi-title .digi-char-mask { display: inline-block; overflow: hidden; padding-bottom: .08em; margin-bottom: -.08em; vertical-align: top; }
+.digi-title .digi-char {
+  display: inline-block;
+  transform: translate3d(0, 105%, 0) rotate(6deg);
+  opacity: 0; filter: blur(10px);
+  transition:
+    transform var(--digi-dur) var(--digi-ease),
+    opacity var(--digi-dur) var(--digi-ease),
+    filter var(--digi-dur) var(--digi-ease);
+  transition-delay: calc(var(--i, 0) * 38ms + 80ms);
+  will-change: transform, opacity, filter;
+}
+/* Apellido con degradado lima animado */
+.digi-title .digi-word--accent .digi-char {
+  background: linear-gradient(100deg, #fff 0%, var(--digi-lime-2) 35%, var(--digi-lime) 60%, #fff 100%);
+  background-size: 260% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  animation: digiShine 6s linear infinite;
+}
+@keyframes digiShine { to { background-position: -260% 0; } }
+
+/* Párrafo palabra por palabra */
+.digi-lead .digi-w {
+  display: inline-block; opacity: 0; filter: blur(8px); transform: translate3d(0, .5em, 0);
+  transition: opacity var(--digi-dur) var(--digi-ease), filter var(--digi-dur) var(--digi-ease), transform var(--digi-dur) var(--digi-ease);
+  transition-delay: calc(var(--i, 0) * 22ms + 520ms);
+}
+
+/* CTA de cristal */
+.digi-cta { opacity: 0; transform: translate3d(0, 18px, 0); filter: blur(6px);
+  transition: opacity var(--digi-dur) var(--digi-ease) 900ms, transform var(--digi-dur) var(--digi-ease) 900ms, filter var(--digi-dur) var(--digi-ease) 900ms; }
+.digi-glass-btn {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: rgba(255, 255, 255, .08);
+  border: 1px solid rgba(255, 255, 255, .22);
+  -webkit-backdrop-filter: blur(14px) saturate(1.4); backdrop-filter: blur(14px) saturate(1.4);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 10px 30px -10px rgba(151, 209, 63, .45);
+  transition: background-color .3s ease, border-color .3s ease, color .3s ease, box-shadow .3s ease;
+}
+.digi-glass-btn::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit;
+  background: linear-gradient(120deg, var(--digi-lime), var(--digi-lime-2));
+  transform: translate3d(0, 101%, 0); transition: transform .5s var(--digi-ease);
+}
+.digi-glass-btn svg { transition: transform .3s var(--digi-ease); }
+@media (hover: hover) and (pointer: fine) {
+  .digi-glass-btn:hover { color: var(--digi-deep); border-color: transparent; box-shadow: 0 14px 36px -10px rgba(151, 209, 63, .7); }
+  .digi-glass-btn:hover::before { transform: translate3d(0, 0, 0); }
+  .digi-glass-btn:hover svg { transform: translate3d(4px, 0, 0); }
+}
+
+/* ---------- 3. Retrato + halo ---------- */
+.digi-halo {
+  position: absolute; left: 50%; bottom: 6%; width: 78%; aspect-ratio: 1; border-radius: 9999px;
+  translate: -50% 0;
+  background:
+    radial-gradient(circle at 50% 50%, rgba(151, 209, 63, .38), transparent 62%);
+  border: 1px solid rgba(200, 242, 107, .25);
+  box-shadow: inset 0 0 60px rgba(151, 209, 63, .18), 0 0 80px rgba(151, 209, 63, .12);
+  opacity: 0; transform: scale(.6);
+  transition: opacity 1s var(--digi-ease) .2s, transform 1.2s var(--digi-ease) .2s;
+}
+.digi-halo::after {
+  content: ""; position: absolute; inset: -10%; border-radius: inherit;
+  border: 1px dashed rgba(200, 242, 107, .22);
+  animation: digiSpin 40s linear infinite;
+}
+@keyframes digiSpin { to { transform: rotate(360deg); } }
+.digi-portrait {
+  translate: -50% 0;
+  filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .65)) contrast(1.04);
+  opacity: 0; transform: translate3d(0, 12%, 0) scale(.96);
+  clip-path: inset(100% 0 0 0);
+  transition: opacity 1s var(--digi-ease) .35s, transform 1.2s var(--digi-ease) .35s, clip-path 1.2s var(--digi-ease) .35s;
+}
+
+/* Estado visible (se activa/desactiva al entrar/salir del viewport) */
+.digi-hero.is-in .digi-char { transform: translate3d(0, 0, 0) rotate(0); opacity: 1; filter: blur(0); }
+.digi-hero.is-in .digi-w { opacity: 1; filter: blur(0); transform: translate3d(0, 0, 0); }
+.digi-hero.is-in .digi-cta { opacity: 1; transform: translate3d(0, 0, 0); filter: blur(0); }
+.digi-hero.is-in .digi-halo { opacity: 1; transform: scale(1); }
+.digi-hero.is-in .digi-portrait { opacity: 1; transform: translate3d(0, 0, 0) scale(1); clip-path: inset(-20% -20% 0 -20%); }
+
+/* Parallax con el puntero (variables escritas por JS) */
+[data-digi-depth] { translate: calc(var(--px, 0) * var(--d, 0) * 1px) calc(var(--py, 0) * var(--d, 0) * 1px); }
+.digi-halo[data-digi-depth], .digi-portrait[data-digi-depth] {
+  translate: calc(-50% + var(--px, 0) * var(--d, 0) * 1px) calc(var(--py, 0) * var(--d, 0) * 1px);
+}
+
+/* ---------- 4. Marquee de cristal ---------- */
+.digi-marquee {
+  overflow: hidden;
+  border-top: 1px solid rgba(255, 255, 255, .12);
+  background: rgba(255, 255, 255, .05);
+  -webkit-backdrop-filter: blur(16px) saturate(1.3); backdrop-filter: blur(16px) saturate(1.3);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+.digi-marquee-track {
+  display: flex; align-items: center; gap: 1.75rem; width: max-content;
+  padding: .85rem 0;
+  font-family: Poppins, system-ui, sans-serif; font-weight: 700; text-transform: uppercase;
+  letter-spacing: .14em; font-size: clamp(.68rem, 1.2vw, .9rem); color: rgba(255, 255, 255, .78);
+  animation: digiMarquee 32s linear infinite;
+}
+.digi-marquee-track i { font-style: normal; color: var(--digi-lime); }
+@keyframes digiMarquee { to { transform: translate3d(-50%, 0, 0); } }
+@media (hover: hover) { .digi-marquee:hover .digi-marquee-track { animation-play-state: paused; } }
+
+/* ---------- 5. Revelado global por scroll estilo Digistudio (blur + subida) ----------
+   Se suma al .reveal bidireccional existente (sube y baja). */
+.reveal {
+  filter: blur(10px);
+  transition:
+    opacity var(--digi-dur) var(--digi-ease),
+    transform var(--digi-dur) var(--digi-ease),
+    filter var(--digi-dur) var(--digi-ease);
+}
+.reveal.is-visible { filter: blur(0); }
+
+/* Títulos de sección: barrido de máscara al entrar (se repite al subir/bajar) */
+.digi-heading {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1s var(--digi-ease);
+}
+.digi-heading.is-in { clip-path: inset(0 0 -0.2em 0); }
+
+/* ---------- Accesibilidad: sin movimiento ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .digi-hero-bg, .digi-aurora, .digi-grid, .digi-halo::after, .digi-marquee-track,
+  .digi-title .digi-word--accent .digi-char { animation: none !important; }
+  .digi-title .digi-char, .digi-lead .digi-w, .digi-cta, .digi-halo, .digi-portrait, .digi-heading, .reveal {
+    opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important; transition: none !important;
+  }
+  .digi-portrait { filter: drop-shadow(0 20px 40px rgba(0, 0, 0, .65)) !important; }
+}

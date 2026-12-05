@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="styles/motion.css?v=20261127">
   <link rel="stylesheet" href="styles/limon.css?v=202604">
   <link rel="stylesheet" href="styles/lassie-bpgp.css">
+  <link rel="stylesheet" href="styles/digistudio.css?v=20261205c">
 </head>
 
 <body class="bg-white text-ink antialiased">
@@ -78,84 +79,54 @@
 
   <main id="contenido">
 
-    <!-- ============ 01 · CONÓCEME | PORTADA CON TEXTO HTML INDEPENDIENTE Y RETRATO OSWALDO.PNG ============ -->
-    <section class="relative w-full overflow-hidden bg-[#0F2A1F] text-white" aria-labelledby="hero-title">
-      <!-- Fondo auténtico del distrito: mitad izquierda con filtro para legibilidad y mitad derecha clara -->
-      <div class="absolute inset-0 z-0 overflow-hidden">
-        <img src="assets/contenido/valle-el-triunfo/triunfo-11.jpg"
-             alt="Vista panorámica real de Lurigancho-Chosica con pistas nuevas y cerros del valle"
-             class="hero-sketch-to-color h-full w-full object-cover object-center"
+    <!-- ============ 01 · PORTADA · Estilo Digistudio (oscuro + glassmorphism + acentos lima) ============ -->
+    <section id="hero-digi" class="digi-hero relative w-full overflow-hidden bg-[#07160F] text-white" aria-labelledby="hero-title">
+      <!-- Fondo: foto del distrito + velo oscuro + auroras + retícula -->
+      <div class="absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+        <img src="assets/contenido/valle-el-triunfo/triunfo-11.jpg" alt=""
+             class="digi-hero-bg h-full w-full object-cover object-center"
              fetchpriority="high" loading="eager" decoding="async">
-        <div class="absolute inset-0"
-             style="background: linear-gradient(90deg, rgba(11, 34, 24, 0.94) 0%, rgba(15, 42, 31, 0.88) 44%, rgba(15, 42, 31, 0.25) 56%, rgba(15, 42, 31, 0) 68%);"
-             aria-hidden="true"></div>
+        <div class="digi-veil"></div>
+        <div class="digi-aurora digi-aurora--a" data-digi-depth="18"></div>
+        <div class="digi-aurora digi-aurora--b" data-digi-depth="-24"></div>
+        <div class="digi-aurora digi-aurora--c" data-digi-depth="12"></div>
+        <div class="digi-grid"></div>
+        <div class="digi-noise"></div>
       </div>
 
       <div class="relative z-10 mx-auto max-w-7xl w-full px-4 sm:px-6 lg:px-8">
-        <div class="grid grid-cols-12 items-stretch gap-3 sm:gap-6 lg:gap-8">
-          <!-- Columna izquierda: Información, título y viñetas definen el alto compacto de la primera parte -->
-          <div class="col-span-7 py-6 sm:py-8 lg:py-12 flex flex-col justify-center">
-            <div>
-              <p class="hero-stagger-item inline-flex items-center gap-2 rounded-full border border-oro-light/40 bg-white/10 px-3 sm:px-4 py-1 sm:py-1.5 text-[11px] sm:text-sm font-bold tracking-wide text-oro-light backdrop-blur" style="--hero-d:60ms">
-                <span class="h-2 w-2 rounded-full bg-oro-light"></span>
-                01 · CONÓCEME | De Chosica, al servicio de Chosica
-              </p>
-            </div>
+        <div class="digi-hero-grid grid grid-cols-12 items-stretch gap-3 sm:gap-6 lg:gap-8">
+          <div class="col-span-7 py-8 sm:py-12 lg:py-16 flex flex-col justify-center">
+            <h1 id="hero-title" class="digi-title font-display font-extrabold tracking-tight text-white" data-digi-split>Oswaldo Vargas</h1>
 
-            <h1 id="hero-title" class="hero-stagger-item mt-3 sm:mt-4 font-display text-2xl sm:text-3xl lg:text-5xl font-extrabold leading-[1.12] tracking-tight text-white drop-shadow" style="--hero-d:120ms">
-              <span class="block">Oswaldo Vargas</span>
-              <span class="block text-oro-light mt-1.5 text-base sm:text-xl lg:text-3xl font-bold leading-snug">El legado de Lurigancho-Chosica, barrio por barrio</span>
-            </h1>
-
-            <p class="hero-stagger-item mt-2.5 sm:mt-3 max-w-2xl text-xs sm:text-sm lg:text-lg leading-relaxed text-white/90" style="--hero-d:180ms">
+            <p class="digi-lead mt-3 sm:mt-5 max-w-2xl text-xs sm:text-sm lg:text-lg leading-relaxed text-white/85" data-digi-words>
               Obras que conectan, quebradas mejor preparadas y servicios que llegan a más vecinos. Recorre los resultados de la gestión municipal 2023–2026 y consulta la fuente de cada dato.
             </p>
 
-            <!-- Viñetas ordenadas simétricas en cuadrícula limpia 2x2 -->
-            <div class="hero-stagger-item mt-3.5 sm:mt-5" style="--hero-d:230ms">
-              <div class="grid grid-cols-2 gap-1.5 sm:gap-2.5 max-w-xl text-[11px] sm:text-sm font-semibold text-white/95" aria-label="Etapas de trayectoria">
-                <div class="flex items-center gap-1.5 sm:gap-2 rounded-xl bg-white/10 border border-white/20 px-2.5 sm:px-3 py-1.5 sm:py-2 backdrop-blur">
-                  <span class="text-oro-light text-sm sm:text-base shrink-0">🎓</span>
-                  <span>Formación en la UNI</span>
-                </div>
-                <div class="flex items-center gap-1.5 sm:gap-2 rounded-xl bg-white/10 border border-white/20 px-2.5 sm:px-3 py-1.5 sm:py-2 backdrop-blur">
-                  <span class="text-oro-light text-sm sm:text-base shrink-0">💧</span>
-                  <span>Gestión pública</span>
-                </div>
-                <div class="flex items-center gap-1.5 sm:gap-2 rounded-xl bg-white/10 border border-white/20 px-2.5 sm:px-3 py-1.5 sm:py-2 backdrop-blur">
-                  <span class="text-oro-light text-sm sm:text-base shrink-0">🏛️</span>
-                  <span>Alcaldía desde 2023</span>
-                </div>
-                <div class="flex items-center gap-1.5 sm:gap-2 rounded-xl bg-oro-light/20 border border-oro-light/50 px-2.5 sm:px-3 py-1.5 sm:py-2 text-oro-light backdrop-blur">
-                  <span class="text-sm sm:text-base shrink-0">📍</span>
-                  <span>Resultados por sector</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Botones oficiales del ítem 01 simétricos y ordenados -->
-            <div class="hero-stagger-item mt-4 sm:mt-6 flex flex-wrap items-center gap-2 sm:gap-3" style="--hero-d:290ms">
-              <a href="mapa.html" data-magnet="0.2" class="fx-sheen inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full bg-oro-light px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-extrabold text-bosque shadow-lg hover:bg-white transition-colors">
-                Explora tu barrio
+            <div class="digi-cta mt-5 sm:mt-8 flex flex-wrap items-center gap-2 sm:gap-3">
+              <a href="#conoceme" data-magnet="0.16" class="digi-glass-btn inline-flex items-center justify-center gap-2 rounded-full px-4 sm:px-6 py-2 sm:py-3 text-xs sm:text-sm font-bold text-white">
+                Ver mi historia
                 <svg class="h-4 w-4" data-icon="arrow-right" aria-hidden="true"></svg>
               </a>
-              <a href="#conoceme" data-magnet="0.16" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-white/70 bg-white/10 px-3.5 sm:px-5 py-2 sm:py-3 text-xs sm:text-sm font-bold text-white backdrop-blur hover:bg-white hover:text-bosque transition-colors">
-                Ver mi historia
-              </a>
-              <a href="#impacto-comunidad" data-magnet="0.16" class="inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-full border border-oro-light/60 bg-bosque/80 px-3.5 sm:px-5 py-2 sm:py-3 text-xs sm:text-sm font-bold text-oro-light hover:bg-oro-light hover:text-bosque transition-colors">
-                Ver resultados ↓
-              </a>
             </div>
           </div>
 
-          <!-- Columna derecha: Siempre al costado (50% y 100%) y llenando de arriba a abajo todo el margen de la primera parte -->
           <div class="col-span-5 relative flex items-end justify-center pointer-events-none select-none">
+            <div class="digi-halo" data-digi-depth="-10" aria-hidden="true"></div>
             <img src="assets/contenido/oswaldo.png"
                  alt="Oswaldo Vargas Cuellar, Ingeniero Químico UNI y Alcalde de Lurigancho-Chosica 2023–2026"
-                 class="absolute bottom-0 left-1/2 -translate-x-1/2 z-10 block h-full w-auto max-w-none drop-shadow-[0_20px_40px_rgba(0,0,0,0.65)]"
-                 style="opacity: 1 !important; filter: drop-shadow(0 18px 32px rgba(0,0,0,0.6)) contrast(1.04) brightness(1.02);"
+                 class="digi-portrait absolute bottom-0 left-1/2 z-10 block h-full w-auto max-w-none"
+                 data-digi-depth="8"
                  fetchpriority="high" loading="eager" decoding="async">
           </div>
+        </div>
+      </div>
+
+      <!-- Cinta marquee de cristal -->
+      <div class="digi-marquee relative z-20" aria-hidden="true">
+        <div class="digi-marquee-track">
+          <span>Obras que conectan</span><i>✦</i><span>Quebradas preparadas</span><i>✦</i><span>Servicios para cada barrio</span><i>✦</i><span>Transparencia 2023–2026</span><i>✦</i><span>Lurigancho-Chosica</span><i>✦</i>
+          <span>Obras que conectan</span><i>✦</i><span>Quebradas preparadas</span><i>✦</i><span>Servicios para cada barrio</span><i>✦</i><span>Transparencia 2023–2026</span><i>✦</i><span>Lurigancho-Chosica</span><i>✦</i>
         </div>
       </div>
     </section>
@@ -1084,6 +1055,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="src/features/home/index.js?v=20261127"></script>
+  <script type="module" src="src/features/home/index.js?v=20261205c"></script>
 </body>
 </html>

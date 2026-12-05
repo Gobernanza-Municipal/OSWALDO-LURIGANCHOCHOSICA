@@ -12,3 +12,4 @@ export { initBottomNav } from './bottomNav.js';
 export { initBackToTop } from './backToTop.js';
 export { initMotionFX } from './motionFX.js';
 export { initShopDeck } from './shopDeck.js?v=20261126';
+export { initDigistudio } from './digistudio.js?v=20261205';
