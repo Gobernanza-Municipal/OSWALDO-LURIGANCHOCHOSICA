@@ -110,6 +110,8 @@
 
 /* 2. Manifiesto palabra por palabra al scrollear (Orvante) */
 .mf-word { display: inline; color: #546A50; opacity: .22; transition: color .28s ease; will-change: opacity; }
+.conoceme-dark .mf-word { color: #CFC8AE; }
+.conoceme-dark .mf-word.is-lit { color: #F5EFD8; }
 .mf-word.is-lit { color: #1F5216; }
 
 /* 3. Tarjetas apilables sticky con escala al scrollear (Mina Projects / Stack Cards) */
@@ -370,6 +372,7 @@ textarea:focus {
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-old(root), ::view-transition-new(root), section.bg-bosque, footer.bg-bosque, details[open] > :not(summary), .hero-photo-halo, .hero-photo-stage, .hero-full-stage, .hero-sketch-to-color, .hero-photo-img, .shop-hitos-track, .hero-stagger-item, .fx-hero-atmosphere::before, .fx-seam-swap, .fx-input-error { animation: none !important; filter: none !important; }
   .mf-word { opacity: 1 !important; color: #1F5216; }
+  .conoceme-dark .mf-word { color: #F5EFD8; }
   .fx-card, .fx-sheen::before, .fx-bar, .fx-pill-indicator { transform: none !important; transition: none !important; }
   .tl-item::before, .tl-dot, .tl-bullet, .tl-meta { transform: none !important; opacity: 1 !important; transition: none !important; }
   .tl-typing::after { display: none; }

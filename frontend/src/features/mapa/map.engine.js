@@ -251,9 +251,37 @@ export function createMapEngine({ onSelectObra, onSelectSector, onSelectTopo, is
     toggleAmbient() { showAmbient = !showAmbient; threeLayer?.setAmbientVisible(showAmbient); map.triggerRepaint(); return showAmbient; },
     isAmbientOn: () => showAmbient,
     toggleOrbit() { if (orbitRaf) { stopOrbit(); return false; } const step = () => { map.rotateTo((map.getBearing() + 0.32) % 360, { duration: 0 }); orbitRaf = requestAnimationFrame(step); }; orbitRaf = requestAnimationFrame(step); return true; },
-    openPopup(o) { if (activePopup) activePopup.remove(); activePopup = new maplibregl.Popup({ offset: 68, maxWidth: '310px', closeOnClick: false }).setLngLat([o.lng, o.lat]).setHTML(popupHtml(o)).addTo(map); },
+    openPopup(o) {
+      if (activePopup) activePopup.remove();
+      const popup = new maplibregl.Popup({ offset: 68, maxWidth: '310px', closeOnClick: false }).setLngLat([o.lng, o.lat]).setHTML(popupHtml(o)).addTo(map);
+      activePopup = popup;
+      // La ficha nunca debe quedar cortada: limita su alto al del mapa (con scroll interno)
+      // y desplaza el mapa lo justo para que entre completa en pantalla.
+      const content = popup.getElement()?.querySelector('.maplibregl-popup-content');
+      if (content) content.style.maxHeight = `${Math.max(220, map.getContainer().clientHeight - 110)}px`;
+      const fit = () => {
+        if (activePopup !== popup || !popup.getElement()) return;
+        const c = map.getContainer().getBoundingClientRect();
+        const r = popup.getElement().getBoundingClientRect();
+        const m = 12;
+        let dy = 0, dx = 0;
+        if (r.top < c.top + m) dy = r.top - (c.top + m);
+        else if (r.bottom > c.bottom - m) dy = r.bottom - (c.bottom - m);
+        if (r.left < c.left + m) dx = r.left - (c.left + m);
+        else if (r.right > c.right - m) dx = r.right - (c.right - m);
+        if (Math.abs(dx) > 1 || Math.abs(dy) > 1) map.panBy([dx, dy], { duration: 350 });
+      };
+      if (map.isMoving()) map.once('moveend', () => requestAnimationFrame(fit));
+      else requestAnimationFrame(fit);
+    },
     closePopup() { if (activePopup) { activePopup.remove(); activePopup = null; } },
-    flyToObra(o, instant = false) { stopOrbit(); map.flyTo({ center: [o.lng, o.lat], zoom: 16.6, pitch: is3D ? 62 : 0, bearing: is3D ? -20 : 0, duration: instant ? 0 : 950, essential: true }); this.openPopup(o); },
+    flyToObra(o, instant = false) {
+      stopOrbit();
+      // Ubica la obra en la parte baja del mapa para dejar espacio a la ficha que se abre encima.
+      const h = map.getContainer().clientHeight;
+      map.flyTo({ center: [o.lng, o.lat], offset: [0, Math.round(h * 0.28)], zoom: 16.6, pitch: is3D ? 62 : 0, bearing: is3D ? -20 : 0, duration: instant ? 0 : 950, essential: true });
+      this.openPopup(o);
+    },
     flyToSector(s) { if (!s?.ring) return; stopOrbit(); map.fitBounds(getSectorBounds(s.ring), { padding: 70, maxZoom: 14.2, pitch: is3D ? 48 : 0, duration: 800 }); },
     fit(items) { stopOrbit(); if (!items.length) return; if (items.length === 1) { this.flyToObra(items[0]); return; } const b = new maplibregl.LngLatBounds(); items.forEach((o) => b.extend([o.lng, o.lat])); map.fitBounds(b, { padding: 70, maxZoom: 14.2, pitch: is3D ? 50 : 0, duration: 800 }); },
     getTopoManifest: () => topoManifest || loadTopoManifest()

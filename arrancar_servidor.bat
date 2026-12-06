@@ -1,8 +1,8 @@
 @echo off
+setlocal
 title Servidor Web Oswaldo Vargas - Topologia A Modular
-echo ======================================================================
-echo    ARRANCANDO PORTAL OSWALDO VARGAS (Topologia A: backend + frontend)
-echo ======================================================================
+chcp 65001 >nul
+color 0A
 cd /d "%~dp0"
 
 where node >nul 2>nul
@@ -13,5 +13,5 @@ if %errorlevel% neq 0 (
     exit /b 1
 )
 
-node backend/server.js
+node bin\start.js
 pause

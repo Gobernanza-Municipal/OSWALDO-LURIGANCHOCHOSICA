@@ -5,6 +5,14 @@ export function applySecurityHeaders(res, ext, isImmutableAsset) {
   res.setHeader('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
   res.setHeader('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
 
+  // Archivos estáticos públicos: permitir carga cross-origin.
+  // Los <script type="module"> (y fetch de JSON/GeoJSON) siempre exigen CORS; sin esta
+  // cabecera, al abrir el sitio desde otro origen (p. ej. el proxy de Motion Studio en
+  // localhost:5173) el navegador bloquea el JS y los elementos .reveal quedan con opacity:0.
+  if (ext !== 'api') {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  }
+
   if (ext === 'api') {
     res.setHeader('Cache-Control', 'no-store');
   } else if (isImmutableAsset) {

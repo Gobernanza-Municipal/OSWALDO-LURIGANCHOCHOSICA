@@ -21,13 +21,14 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="assets/tailwind.css">
+  <link rel="stylesheet" href="assets/tailwind.css?v=20261205d">
   <link rel="stylesheet" href="styles/tokens.css">
   <link rel="stylesheet" href="styles/components.css?v=20261127">
   <link rel="stylesheet" href="styles/motion.css?v=20261127">
   <link rel="stylesheet" href="styles/limon.css?v=202604">
   <link rel="stylesheet" href="styles/lassie-bpgp.css">
   <link rel="stylesheet" href="styles/digistudio.css?v=20261205c">
+  <link rel="stylesheet" href="styles/destacados.css?v=20261205b">
 </head>
 
 <body class="bg-white text-ink antialiased">
@@ -99,8 +100,14 @@
           <div class="col-span-7 py-8 sm:py-12 lg:py-16 flex flex-col justify-center">
             <h1 id="hero-title" class="digi-title font-display font-extrabold tracking-tight text-white" data-digi-split>Oswaldo Vargas</h1>
 
-            <p class="digi-lead mt-3 sm:mt-5 max-w-2xl text-xs sm:text-sm lg:text-lg leading-relaxed text-white/85" data-digi-words>
-              Obras que conectan, quebradas mejor preparadas y servicios que llegan a más vecinos. Recorre los resultados de la gestión municipal 2023–2026 y consulta la fuente de cada dato.
+            <p class="digi-lead mt-3 sm:mt-5 max-w-2xl font-display text-sm sm:text-base lg:text-2xl font-extrabold leading-snug text-oro-light" data-digi-words>
+              Mi compromiso empieza escuchándote.
+            </p>
+            <p class="digi-lead mt-2 sm:mt-3 max-w-2xl text-[11px] sm:text-sm lg:text-base leading-relaxed text-white/85" data-digi-words>
+              Soy ingeniero de profesión y político por vocación de servicio. A lo largo de mi trayectoria en distintas instituciones públicas, he adquirido experiencia en infraestructura, desarrollo social y gestión gubernamental.
+            </p>
+            <p class="digi-lead mt-2 sm:mt-3 max-w-2xl text-[11px] sm:text-sm lg:text-base leading-relaxed text-white/85" data-digi-words>
+              Mi labor como alcalde de Lurigancho-Chosica y presidente de la Mancomunidad Municipal Lima Este forma parte de un camino dedicado al servicio público y al desarrollo de nuestras comunidades.
             </p>
 
             <div class="digi-cta mt-5 sm:mt-8 flex flex-wrap items-center gap-2 sm:gap-3">
@@ -132,56 +139,37 @@
     </section>
 
     <!-- ============ 01B · BIOGRAFÍA, VIÑETAS Y ENTREVISTA ============ -->
-    <section id="conoceme" class="py-16 lg:py-24 bg-white border-b border-slate-100" aria-labelledby="conoceme-title">
-      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+    <section id="conoceme" class="conoceme-dark py-12 lg:py-16 bg-[#0F2A0C] text-[#F5EFD8]" aria-labelledby="conoceme-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <div class="lg:col-span-7 reveal">
-          <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-territorio">01 · CONÓCEME | De Chosica, al servicio de Chosica</p>
-          <h2 id="conoceme-title" class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-bosque leading-tight">Soy Oswaldo Vargas Cuellar</h2>
-          <blockquote class="mt-5 border-l-4 border-oro pl-5 font-display text-base sm:text-lg font-semibold leading-relaxed text-ink">
+          <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-oro-light">01 · CONÓCEME | De Chosica, al servicio de Chosica</p>
+          <h2 id="conoceme-title" class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-white leading-tight">Soy Oswaldo Vargas Cuellar</h2>
+          <blockquote class="mt-4 border-l-4 border-oro-light pl-5 font-display text-base sm:text-lg font-semibold leading-relaxed text-[#F5EFD8]">
             <p data-scroll-manifesto>«Soy Oswaldo Vargas Cuellar, ingeniero químico de la Universidad Nacional de Ingeniería. Cuento con más de 20 años de experiencia en gestión pública y privada. Trabajé en Sedapal y en el Gobierno Regional de Lima. En enero de 2023 asumí la alcaldía de Lurigancho-Chosica. En esta web comparto las obras, los programas y el trabajo que quedó documentado durante ese periodo.»</p>
           </blockquote>
 
-          <div class="mt-6 grid sm:grid-cols-2 gap-3 text-xs font-semibold text-bosque">
-            <div class="rounded-2xl bg-mist p-3.5 border border-slate-200">
-              <span class="block text-[11px] font-extrabold uppercase tracking-wider text-territorio">Paso 01</span>
-              <span class="mt-0.5 block text-sm font-bold">Formación en la UNI (Ingeniería Química)</span>
-            </div>
-            <div class="rounded-2xl bg-mist p-3.5 border border-slate-200">
-              <span class="block text-[11px] font-extrabold uppercase tracking-wider text-territorio">Paso 02</span>
-              <span class="mt-0.5 block text-sm font-bold">Experiencia en gestión pública (Sedapal y GORE Lima)</span>
-            </div>
-            <div class="rounded-2xl bg-mist p-3.5 border border-slate-200">
-              <span class="block text-[11px] font-extrabold uppercase tracking-wider text-territorio">Paso 03</span>
-              <span class="mt-0.5 block text-sm font-bold">Alcaldía desde enero de 2023 (2023–2026)</span>
-            </div>
-            <div class="rounded-2xl bg-mist p-3.5 border border-slate-200">
-              <span class="block text-[11px] font-extrabold uppercase tracking-wider text-territorio">Paso 04</span>
-              <span class="mt-0.5 block text-sm font-bold">Resultados verificables por sector</span>
-            </div>
-          </div>
-
-          <div class="mt-6 flex flex-wrap items-center gap-3">
-            <a href="https://www.gob.pe/institucion/munilurigancho/funcionarios/81850-oswaldo-vargas-cuellar" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-full bg-mist px-4 py-2 text-xs font-extrabold text-bosque border border-slate-200 hover:bg-oro-light/40">
-              Fuente biográfica oficial en Gob.pe ↗
-            </a>
-            <a href="trayectoria.html" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-territorio hover:underline">
+          <div class="mt-5 flex flex-wrap items-center gap-3">
+            <a href="trayectoria.html" class="inline-flex items-center gap-1.5 text-xs font-extrabold text-oro-light hover:underline">
               Ver trayectoria completa →
             </a>
           </div>
         </div>
 
         <div class="lg:col-span-5 reveal">
-          <button type="button" class="group relative block w-full overflow-hidden rounded-3xl aspect-video bg-bosque shadow-soft text-left"
-                  data-media data-title="Conversando con el Alcalde de Chosica: Oswaldo Vargas Cuellar" data-url="https://www.youtube.com/watch?v=tNKAns7iLUU" aria-label="Ver mi historia en video">
-            <img src="assets/canva_media/imagenes/img_35_485x273.png" alt="Entrevista a Oswaldo Vargas Cuellar" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
-            <span class="absolute inset-0 bg-black/30 transition-colors group-hover:bg-black/40" aria-hidden="true"></span>
-            <span class="absolute inset-0 grid place-items-center">
+          <button type="button" class="group relative mx-auto block w-full max-w-[280px] sm:max-w-[300px] overflow-hidden rounded-3xl aspect-[9/16] bg-bosque shadow-2xl ring-1 ring-white/15 text-left"
+                  data-media data-title="Mi historia: Oswaldo Vargas, el alcalde de los cerros" data-url="https://www.tiktok.com/@oswaldovargasoficial/video/7692182534578294024" aria-label="Ver mi historia en video (TikTok)">
+            <img src="assets/contenido/historia-tiktok.jpg" alt="Oswaldo Vargas de pie en un cerro mirando los barrios de Lurigancho-Chosica" width="540" height="960" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105">
+            <span class="absolute inset-0 bg-gradient-to-t from-black/60 via-black/5 to-transparent transition-colors group-hover:from-black/70" aria-hidden="true"></span>
+            <span class="absolute inset-x-0 bottom-0 flex flex-col items-center gap-2 p-5">
               <span class="inline-flex items-center gap-2.5 rounded-full bg-white/95 px-5 py-3 font-display text-sm font-extrabold text-bosque shadow-xl transition-transform group-hover:scale-105">
-                <svg class="h-5 w-5" data-icon="play" aria-hidden="true"></svg> Ver mi historia (Entrevista)
+                <svg class="h-5 w-5" data-icon="play" aria-hidden="true"></svg> Ver mi historia
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-[11px] font-bold text-white/90">
+                <svg class="h-3.5 w-3.5" data-icon="tiktok" aria-hidden="true"></svg> @oswaldovargasoficial
               </span>
             </span>
           </button>
-          <p class="mt-2.5 text-xs text-muted text-center">Entrevista en «En Punto Municipal» sobre gestión técnica y prevención en Lurigancho-Chosica.</p>
+          <p class="mt-2.5 text-xs text-[#F5EFD8]/75 text-center">«Mi historia me trajo hasta aquí»: el recorrido de Oswaldo Vargas, el alcalde de los cerros.</p>
         </div>
       </div>
     </section>
@@ -191,16 +179,11 @@
       <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div class="flex flex-wrap items-end justify-between gap-6 reveal">
           <div class="max-w-3xl">
-            <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-territorio">02 · IMPACTO EN LA COMUNIDAD | Lo que cambió, cerca de tu casa</p>
+            <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-territorio">IMPACTO EN LA COMUNIDAD</p>
             <h2 id="impacto-title" class="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-bosque leading-tight">201 obras culminadas en 8 sectores del distrito</h2>
             <p class="mt-2 text-sm sm:text-base text-muted max-w-3xl">
-              Busca tu sector para ver las obras, los proyectos y las intervenciones de prevención. Cada ficha explica qué se hizo, quién lo ejecutó y cuál era su estado en la fecha reportada.
+              Elige tu sector y conoce las obras y proyectos de tu comunidad
             </p>
-          </div>
-          <div class="flex flex-wrap gap-2.5">
-            <a href="mapa.html" class="inline-flex items-center gap-2 rounded-full bg-bosque px-6 py-3 text-sm font-extrabold text-white shadow-soft hover:bg-territorio transition-colors">
-              Abrir Mapa Interactivo (2D / 3D) ↗
-            </a>
           </div>
         </div>
 
@@ -226,157 +209,171 @@
         <!-- Desglose por los 8 sectores (uno al costado de otro y debajo en cuadrícula de 4x2 simétrica) -->
         <div class="mt-8 reveal">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h3 class="font-display text-base sm:text-lg font-extrabold text-bosque">Obras culminadas por sector (clic para explorar en el mapa)</h3>
-            <span class="text-xs text-muted font-semibold">Total: 201 obras culminadas · 8 sectores</span>
-          </div>
-          <div class="sectores-grid">
-            <a href="mapa.html?sector=Chosica" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white py-2.5 px-3.5 shadow-xs hover:border-bosque hover:bg-bosque hover:text-white transition-all">
-              <span class="text-xs sm:text-sm font-bold text-ink group-hover:text-white">1. Chosica</span>
-              <span class="font-display text-sm sm:text-base font-extrabold text-bosque group-hover:text-oro-light">94 obras</span>
-            </a>
-            <a href="mapa.html?sector=Cajamarquilla" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white py-2.5 px-3.5 shadow-xs hover:border-bosque hover:bg-bosque hover:text-white transition-all">
-              <span class="text-xs sm:text-sm font-bold text-ink group-hover:text-white">2. Cajamarquilla</span>
-              <span class="font-display text-sm sm:text-base font-extrabold text-bosque group-hover:text-oro-light">26 obras</span>
-            </a>
-            <a href="mapa.html?sector=Jicamarca" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white py-2.5 px-3.5 shadow-xs hover:border-bosque hover:bg-bosque hover:text-white transition-all">
-              <span class="text-xs sm:text-sm font-bold text-ink group-hover:text-white">3. Jicamarca</span>
-              <span class="font-display text-sm sm:text-base font-extrabold text-bosque group-hover:text-oro-light">20 obras</span>
-            </a>
-            <a href="mapa.html?sector=Nievería" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white py-2.5 px-3.5 shadow-xs hover:border-bosque hover:bg-bosque hover:text-white transition-all">
-              <span class="text-xs sm:text-sm font-bold text-ink group-hover:text-white">4. Nievería</span>
-              <span class="font-display text-sm sm:text-base font-extrabold text-bosque group-hover:text-oro-light">19 obras</span>
-            </a>
-            <a href="mapa.html?sector=Ñaña" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white py-2.5 px-3.5 shadow-xs hover:border-bosque hover:bg-bosque hover:text-white transition-all">
-              <span class="text-xs sm:text-sm font-bold text-ink group-hover:text-white">5. Ñaña</span>
-              <span class="font-display text-sm sm:text-base font-extrabold text-bosque group-hover:text-oro-light">17 obras</span>
-            </a>
-            <a href="mapa.html?sector=Carapongo" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white py-2.5 px-3.5 shadow-xs hover:border-bosque hover:bg-bosque hover:text-white transition-all">
-              <span class="text-xs sm:text-sm font-bold text-ink group-hover:text-white">6. Carapongo</span>
-              <span class="font-display text-sm sm:text-base font-extrabold text-bosque group-hover:text-oro-light">15 obras</span>
-            </a>
-            <a href="mapa.html?sector=Huachipa" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white py-2.5 px-3.5 shadow-xs hover:border-bosque hover:bg-bosque hover:text-white transition-all">
-              <span class="text-xs sm:text-sm font-bold text-ink group-hover:text-white">7. Huachipa</span>
-              <span class="font-display text-sm sm:text-base font-extrabold text-bosque group-hover:text-oro-light">5 obras</span>
-            </a>
-            <a href="mapa.html?sector=Huampaní" class="group flex items-center justify-between rounded-xl border border-slate-200 bg-white py-2.5 px-3.5 shadow-xs hover:border-bosque hover:bg-bosque hover:text-white transition-all">
-              <span class="text-xs sm:text-sm font-bold text-ink group-hover:text-white">8. Huampaní</span>
-              <span class="font-display text-sm sm:text-base font-extrabold text-bosque group-hover:text-oro-light">5 obras</span>
-            </a>
+            <h3 class="font-display text-base sm:text-lg font-extrabold text-bosque"><a href="mapa.html" class="hover:text-territorio hover:underline">Abrir Mapa Interactivo</a></h3>
           </div>
         </div>
 
-        <!-- 13 Proyectos e intervenciones destacados del mapa -->
-        <div class="mt-10 reveal">
-          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
-            <h3 class="font-display text-lg font-extrabold text-bosque">Proyectos e intervenciones destacados del mapa (1–13)</h3>
-            <a href="mapa.html" class="text-xs font-extrabold text-territorio hover:underline">Ver las 52 fichas georreferenciadas en el mapa →</a>
+        <!-- 13 Proyectos e intervenciones destacados del mapa (diseño pestañas + carrusel, estilo «Redes») -->
+        <div class="pd-wrap mt-14" id="proyectos-destacados" data-pd>
+          <div class="pd-head reveal">
+            <div class="pd-title-row">
+              <span class="pd-bar" aria-hidden="true"></span>
+              <h3 class="pd-title">Proyectos e intervenciones destacados</h3>
+            </div>
+            <p class="pd-lead">Recorre las <strong>13 fichas destacadas</strong> del mapa, agrupadas por tipo de intervención.</p>
           </div>
-          <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <!-- 1. La Capitana -->
-            <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-card flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
-                  <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-amber-900">1 · HUACHIPA · En ejecución</span>
-                  <span class="text-muted">EMAPE / MML</span>
-                </div>
-                <h4 class="mt-2 font-display text-base font-extrabold text-bosque">Un nuevo cruce sobre el Huaycoloro: Puente La Capitana</h4>
-                <p class="mt-1.5 text-xs text-muted leading-relaxed">Puente definitivo de 50 m, dos carriles y veredas laterales. Inicio informado el 31/08/2026. El Peruano informó más de S/ 25,7 millones al inicio.</p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
-                <a href="mapa.html?obra=1" class="text-bosque hover:text-territorio">Ubicar en el mapa →</a>
-                <a href="https://munichosica.pe/2026/08/31/se-inicia-la-construccion-del-nuevo-puente-la-capitana-en-huachipa/" target="_blank" rel="noopener" class="text-territorio hover:underline">Fuente ↗</a>
-              </div>
-            </article>
 
-            <!-- 2–4. Puentes Modulares Cantuta, Vallecito y Santa Clara -->
-            <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-card flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
-                  <span class="rounded-full bg-amber-100 px-2.5 py-0.5 text-amber-900">2–4 · CANTUTA · VALLECITO · STA. CLARA</span>
-                  <span class="text-muted">EMAPE / MML</span>
-                </div>
-                <h4 class="mt-2 font-display text-base font-extrabold text-bosque">3 Puentes Modulares de Doble Vía (Anuncio 27/08/2026)</h4>
-                <p class="mt-1.5 text-xs text-muted leading-relaxed">Accesos de doble vía en Puente Caracol (La Cantuta), El Cuadro (Vallecito–Chaclacayo) y Santa Clara / Santa Rosa (conexión hacia Ate).</p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-                <div class="flex gap-2">
-                  <a href="mapa.html?obra=2" class="text-bosque hover:underline">Cantuta</a>·
-                  <a href="mapa.html?obra=3" class="text-bosque hover:underline">Vallecito</a>·
-                  <a href="mapa.html?obra=4" class="text-bosque hover:underline">Sta. Clara</a>
-                </div>
-                <a href="https://munichosica.pe/2026/08/27/mas-conectividad-lurigancho-chosica-logra-3-nuevos-puentes-para-el-distrito/" target="_blank" rel="noopener" class="text-territorio hover:underline">Fuente ↗</a>
-              </div>
-            </article>
-
-            <!-- 5–9. Barreras Dinámicas D.U. 008-2026 -->
-            <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-card flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
-                  <span class="rounded-full bg-red-100 px-2.5 py-0.5 text-red-900">5–9 · 5 QUEBRADAS · D.U. 008-2026</span>
-                  <span class="text-muted">ANA</span>
-                </div>
-                <h4 class="mt-2 font-display text-base font-extrabold text-bosque">6 Barreras Dinámicas Previstas en 5 Quebradas</h4>
-                <p class="mt-1.5 text-xs text-muted leading-relaxed">Yanacoto (1), Quirio (1), La Ronda (1), Chacrasana (2) y Señor de los Milagros (1). Intervención autorizada a la ANA mediante D.U. 008-2026.</p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
-                <a href="mapa.html?obra=5" class="text-bosque hover:text-territorio">Ver pines por quebrada →</a>
-                <a href="https://munichosica.pe/2026/08/19/se-oficializa-instalacion-de-barreras-dinamicas-en-chosica/" target="_blank" rel="noopener" class="text-territorio hover:underline">Fuente ↗</a>
-              </div>
-            </article>
-
-            <!-- 10. Río Rímac -->
-            <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-card flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
-                  <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-900">10 · RÍO RÍMAC · BPGP 2026</span>
-                  <span class="text-muted">MDLC / ANA</span>
-                </div>
-                <h4 class="mt-2 font-display text-base font-extrabold text-bosque">Preparar el cauce antes de las lluvias (29 intervenciones)</h4>
-                <p class="mt-1.5 text-xs text-muted leading-relaxed">29 intervenciones de mitigación en el cauce del río Rímac durante 2025–2026 (más 24 en quebradas), logrando cero damnificados en zonas intervenidas.</p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
-                <a href="mapa.html?obra=10" class="text-bosque hover:text-territorio">Ubicar en el mapa →</a>
-                <a href="https://premiobpg.pe/wp-content/uploads/NP-de-la-Ceremonia-de-Premio-BPG-2026-Word-Unificado-VF.pdf" target="_blank" rel="noopener" class="text-territorio hover:underline">Ficha BPGP ↗</a>
-              </div>
-            </article>
-
-            <!-- 11. Las Praderas -->
-            <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-card flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
-                  <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-900">11 · LAS PRADERAS · CUI 2618179</span>
-                  <span class="text-muted">MDLC / MVCS-PMIB</span>
-                </div>
-                <h4 class="mt-2 font-display text-base font-extrabold text-bosque">Calles más accesibles en Cerro Camote (Zona 4, Anexo 08)</h4>
-                <p class="mt-1.5 text-xs text-muted leading-relaxed">Pistas, veredas, áreas verdes y espacios públicos inaugurados el 20/06/2026. S/ 6.781.580,23 y más de 4.600 vecinos beneficiados según MVCS.</p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-bold">
-                <a href="mapa.html?cui=2618179" class="text-bosque hover:text-territorio">Ver ficha CUI 2618179 →</a>
-                <a href="https://www.gob.pe/institucion/vivienda/noticias/1409362-ministerio-de-vivienda-inaugura-modernas-pistas-y-veredas-en-el-distrito-de-lurigancho-chosica-en-beneficio-de-mas-de-4600-vecinos" target="_blank" rel="noopener" class="text-territorio hover:underline">Fuente MVCS ↗</a>
-              </div>
-            </article>
-
-            <!-- 12 & 13. Nicolás de Piérola + Pavimentación Local -->
-            <article class="rounded-3xl border border-slate-200 bg-white p-5 shadow-card flex flex-col justify-between">
-              <div>
-                <div class="flex items-center justify-between gap-2 text-[11px] font-bold">
-                  <span class="rounded-full bg-emerald-100 px-2.5 py-0.5 text-emerald-900">12–13 · DEPORTE Y PAVIMENTACIÓN LOCAL</span>
-                  <span class="text-muted">MDLC</span>
-                </div>
-                <h4 class="mt-2 font-display text-base font-extrabold text-bosque">Cancha Nicolás de Piérola y Pavimentación Barrial</h4>
-                <p class="mt-1.5 text-xs text-muted leading-relaxed">Cancha sintética en Nicolás de Piérola (09/09/2025) y fichas independientes para Av. Carapongo (2461419), Paraíso de Nievería (2542924) y Túpac Amaru (2549529).</p>
-              </div>
-              <div class="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-bold">
-                <div class="flex gap-2">
-                  <a href="mapa.html?obra=12" class="text-bosque hover:underline">Cancha</a>·
-                  <a href="mapa.html?cui=2461419" class="text-bosque hover:underline">2461419</a>·
-                  <a href="mapa.html?cui=2542924" class="text-bosque hover:underline">2542924</a>·
-                  <a href="mapa.html?cui=2549529" class="text-bosque hover:underline">2549529</a>
-                </div>
-                <a href="https://munichosica.pe/2025/09/09/alcalde-inauguro-cancha-sintetica-en-nicolas-de-pierola/" target="_blank" rel="noopener" class="text-territorio hover:underline">Fuente ↗</a>
-              </div>
-            </article>
+          <!-- Pestañas -->
+          <div class="pd-tabs reveal">
+            <button type="button" class="pd-arrow" data-pd-prev aria-label="Grupo anterior">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+            </button>
+            <div class="pd-tablist" role="tablist" aria-label="Tipo de intervención" data-pd-scroller>
+              <span class="pd-indicator" data-pd-indicator aria-hidden="true"></span>
+              <button type="button" role="tab" class="pd-tab" id="pd-tab-conectividad" data-pd-tab="conectividad" aria-controls="pd-panel-conectividad" aria-selected="true" data-active="true">
+                <span class="pd-tab-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 17h20"/><path d="M4 17V11"/><path d="M20 17V11"/><path d="M2 11c4-5 16-5 20 0"/><path d="M8 17v-4"/><path d="M12 17v-5"/><path d="M16 17v-4"/></svg>
+                </span>
+                <span class="pd-tab-txt"><small>Puentes · fichas 1–4</small><b>Conectividad</b></span>
+              </button>
+              <button type="button" role="tab" class="pd-tab" id="pd-tab-prevencion" data-pd-tab="prevencion" aria-controls="pd-panel-prevencion" aria-selected="false" data-active="false" tabindex="-1">
+                <span class="pd-tab-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4v5c0 5-3.5 8-8 9-4.5-1-8-4-8-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+                </span>
+                <span class="pd-tab-txt"><small>Quebradas y río · fichas 5–10</small><b>Prevención</b></span>
+              </button>
+              <button type="button" role="tab" class="pd-tab" id="pd-tab-barrios" data-pd-tab="barrios" aria-controls="pd-panel-barrios" aria-selected="false" data-active="false" tabindex="-1">
+                <span class="pd-tab-ico" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10l9-7 9 7"/><path d="M5 9v11h14V9"/><path d="M10 20v-6h4v6"/></svg>
+                </span>
+                <span class="pd-tab-txt"><small>Pistas y deporte · fichas 11–13</small><b>Barrios</b></span>
+              </button>
+            </div>
+            <button type="button" class="pd-arrow pd-arrow--next" data-pd-next aria-label="Grupo siguiente">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+            </button>
           </div>
+
+          <!-- Panel 1: Conectividad -->
+          <div class="pd-panel" id="pd-panel-conectividad" role="tabpanel" aria-labelledby="pd-tab-conectividad" data-pd-panel="conectividad">
+            <div class="pd-track" data-pd-track>
+              <article class="pd-card">
+                <div class="pd-card-body">
+                  <span class="pd-chip pd-chip--amber">1 · Huachipa · En ejecución</span>
+                  <p class="pd-card-title">Puente definitivo La Capitana</p>
+                  <p class="pd-metric">50 m</p>
+                  <p class="pd-tag">Nuevo cruce sobre el Huaycoloro con dos carriles y veredas. Más de S/ 25,7 millones al inicio (31/08/2026).</p>
+                </div>
+                <div class="pd-card-media"><img src="assets/canva_media/imagenes/img_08_1120x630.png" alt="Puente La Capitana, Huachipa" loading="lazy" decoding="async"></div>
+                <div class="pd-card-foot">
+                  <a href="mapa.html?obra=1">Ubicar en el mapa →</a>
+                  <a href="https://munichosica.pe/2026/08/31/se-inicia-la-construccion-del-nuevo-puente-la-capitana-en-huachipa/" target="_blank" rel="noopener" class="pd-src">Fuente · EMAPE / MML ↗</a>
+                </div>
+              </article>
+
+              <article class="pd-card">
+                <div class="pd-card-body">
+                  <span class="pd-chip pd-chip--amber">2–4 · Cantuta · Vallecito · Sta. Clara</span>
+                  <p class="pd-card-title">Puentes modulares de doble vía</p>
+                  <p class="pd-metric">3</p>
+                  <p class="pd-tag">Puente Caracol (La Cantuta), El Cuadro (Vallecito–Chaclacayo) y Santa Clara / Santa Rosa hacia Ate.</p>
+                </div>
+                <div class="pd-card-media"><img src="assets/canva_media/imagenes/img_09_1076x717.png" alt="Puentes modulares de doble vía" loading="lazy" decoding="async"></div>
+                <div class="pd-card-foot">
+                  <span class="pd-links"><a href="mapa.html?obra=2">Cantuta</a> · <a href="mapa.html?obra=3">Vallecito</a> · <a href="mapa.html?obra=4">Sta. Clara</a></span>
+                  <a href="https://munichosica.pe/2026/08/27/mas-conectividad-lurigancho-chosica-logra-3-nuevos-puentes-para-el-distrito/" target="_blank" rel="noopener" class="pd-src">Fuente ↗</a>
+                </div>
+              </article>
+            </div>
+            <div class="pd-dots" data-pd-dots></div>
+            <div class="pd-cta-row"><a href="mapa.html?obra=1" class="pd-cta">Ver puentes en el mapa <span aria-hidden="true">→</span></a></div>
+          </div>
+
+          <!-- Panel 2: Prevención -->
+          <div class="pd-panel" id="pd-panel-prevencion" role="tabpanel" aria-labelledby="pd-tab-prevencion" data-pd-panel="prevencion" hidden>
+            <div class="pd-track" data-pd-track>
+              <article class="pd-card">
+                <div class="pd-card-body">
+                  <span class="pd-chip pd-chip--red">5–9 · 5 quebradas · D.U. 008-2026</span>
+                  <p class="pd-card-title">Barreras dinámicas previstas</p>
+                  <p class="pd-metric">6</p>
+                  <p class="pd-tag">Yanacoto, Quirio, La Ronda, Chacrasana (2) y Señor de los Milagros. Intervención autorizada a la ANA.</p>
+                </div>
+                <div class="pd-card-media"><img src="assets/canva_media/imagenes/img_10_945x756.png" alt="Barreras dinámicas en quebradas de Chosica" loading="lazy" decoding="async"></div>
+                <div class="pd-card-foot">
+                  <a href="mapa.html?obra=5">Ver pines por quebrada →</a>
+                  <a href="https://munichosica.pe/2026/08/19/se-oficializa-instalacion-de-barreras-dinamicas-en-chosica/" target="_blank" rel="noopener" class="pd-src">Fuente · ANA ↗</a>
+                </div>
+              </article>
+
+              <article class="pd-card">
+                <div class="pd-card-body">
+                  <span class="pd-chip pd-chip--green">10 · Río Rímac · BPGP 2026</span>
+                  <p class="pd-card-title">Preparar el cauce antes de las lluvias</p>
+                  <p class="pd-metric">29</p>
+                  <p class="pd-tag">Intervenciones de mitigación en el río Rímac (más 24 en quebradas), con cero damnificados en zonas intervenidas.</p>
+                </div>
+                <div class="pd-card-media"><img src="assets/img/obras/obra-10.svg" alt="Intervenciones en el cauce del río Rímac" loading="lazy" decoding="async"></div>
+                <div class="pd-card-foot">
+                  <a href="mapa.html?obra=10">Ubicar en el mapa →</a>
+                  <a href="https://premiobpg.pe/wp-content/uploads/NP-de-la-Ceremonia-de-Premio-BPG-2026-Word-Unificado-VF.pdf" target="_blank" rel="noopener" class="pd-src">Ficha BPGP ↗</a>
+                </div>
+              </article>
+            </div>
+            <div class="pd-dots" data-pd-dots></div>
+            <div class="pd-cta-row"><a href="mapa.html?obra=5" class="pd-cta">Ver prevención en el mapa <span aria-hidden="true">→</span></a></div>
+          </div>
+
+          <!-- Panel 3: Barrios -->
+          <div class="pd-panel" id="pd-panel-barrios" role="tabpanel" aria-labelledby="pd-tab-barrios" data-pd-panel="barrios" hidden>
+            <div class="pd-track" data-pd-track>
+              <article class="pd-card">
+                <div class="pd-card-body">
+                  <span class="pd-chip pd-chip--green">11 · Las Praderas · CUI 2618179</span>
+                  <p class="pd-card-title">Calles más accesibles en Cerro Camote</p>
+                  <p class="pd-metric">+4.600</p>
+                  <p class="pd-tag">Vecinos beneficiados con pistas, veredas y áreas verdes. S/ 6.781.580,23 · inaugurado el 20/06/2026.</p>
+                </div>
+                <div class="pd-card-media"><img src="assets/contenido/las-praderas/praderas-1.jpg" alt="Pistas y veredas en Las Praderas, Cerro Camote" loading="lazy" decoding="async"></div>
+                <div class="pd-card-foot">
+                  <a href="mapa.html?cui=2618179">Ver ficha CUI 2618179 →</a>
+                  <a href="https://www.gob.pe/institucion/vivienda/noticias/1409362-ministerio-de-vivienda-inaugura-modernas-pistas-y-veredas-en-el-distrito-de-lurigancho-chosica-en-beneficio-de-mas-de-4600-vecinos" target="_blank" rel="noopener" class="pd-src">Fuente MVCS ↗</a>
+                </div>
+              </article>
+
+              <article class="pd-card">
+                <div class="pd-card-body">
+                  <span class="pd-chip pd-chip--green">12 · Nicolás de Piérola · Deporte</span>
+                  <p class="pd-card-title">Una cancha para volver a jugar</p>
+                  <p class="pd-metric">2025</p>
+                  <p class="pd-tag">Cancha con grass sintético inaugurada el 09/09/2025 en Nicolás de Piérola.</p>
+                </div>
+                <div class="pd-card-media"><img src="assets/canva_media/imagenes/img_04_1008x568.png" alt="Cancha sintética en Nicolás de Piérola" loading="lazy" decoding="async"></div>
+                <div class="pd-card-foot">
+                  <a href="mapa.html?obra=12">Ubicar en el mapa →</a>
+                  <a href="https://munichosica.pe/2025/09/09/alcalde-inauguro-cancha-sintetica-en-nicolas-de-pierola/" target="_blank" rel="noopener" class="pd-src">Fuente ↗</a>
+                </div>
+              </article>
+
+              <article class="pd-card">
+                <div class="pd-card-body">
+                  <span class="pd-chip pd-chip--green">13 · Pavimentación barrial</span>
+                  <p class="pd-card-title">Pistas en Carapongo, Nievería y Huampaní</p>
+                  <p class="pd-metric">3 CUI</p>
+                  <p class="pd-tag">Av. Carapongo (2461419), Paraíso de Nievería (2542924) y Túpac Amaru (2549529), con fichas independientes.</p>
+                </div>
+                <div class="pd-card-media"><img src="assets/canva_media/imagenes/img_14_997x591.png" alt="Pavimentación de la Avenida Carapongo" loading="lazy" decoding="async"></div>
+                <div class="pd-card-foot">
+                  <span class="pd-links"><a href="mapa.html?cui=2461419">2461419</a> · <a href="mapa.html?cui=2542924">2542924</a> · <a href="mapa.html?cui=2549529">2549529</a></span>
+                  <a href="mapa.html" class="pd-src">Mapa ↗</a>
+                </div>
+              </article>
+            </div>
+            <div class="pd-dots" data-pd-dots></div>
+            <div class="pd-cta-row"><a href="mapa.html?cui=2618179" class="pd-cta">Ver barrios en el mapa <span aria-hidden="true">→</span></a></div>
+          </div>
+
+          <p class="pd-more reveal"><a href="mapa.html">Ver las 52 fichas georreferenciadas en el mapa →</a></p>
         </div>
 
         <!-- Bases abiertas del bloque 02 -->
@@ -394,160 +391,153 @@
       </div>
     </section>
 
-    <!-- ============ 03 · RECONOCIMIENTOS | Gestión que fue evaluada ============ -->
-    <section id="reconocimientos" class="py-16 lg:py-24 bg-white border-b border-slate-100" aria-labelledby="rec-title">
-      <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
-        <div class="max-w-3xl reveal mb-8">
-          <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-territorio">03 · RECONOCIMIENTOS | Gestión que fue evaluada</p>
-          <h2 id="rec-title" class="mt-2 font-display text-2xl sm:text-3xl lg:text-4xl font-extrabold text-bosque leading-tight">Prácticas premiadas y evaluadas por entidades externas</h2>
-          <p class="mt-2 text-sm sm:text-base text-muted max-w-3xl">Cada tarjeta explica qué problema enfrentaba el distrito, qué intervención se ejecutó y cuál fue el resultado verificado.</p>
-        </div>
-
-        <!-- Módulo de tarjetas con apilado dinámico y contexto explícito (efecto Obras emblemáticas en 100%) -->
-        <div class="stack-wrap" id="reconocimientos-stack">
-          <!-- Tarjeta 1: 2026 PREVENCIÓN -->
-          <div class="stack-slot" style="top:92px" data-rec-slot="0">
-            <article class="stack-card stack-card-light p-5 sm:p-6 lg:p-7 rec-card-layout">
-              <div class="flex flex-col justify-between w-full">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="inline-block rounded-full bg-amber-100 px-3 py-0.5 text-xs font-extrabold text-amber-900">2026 · PREVENCIÓN</span>
-                    <span class="text-xs font-bold text-territorio">Premio BPGP 2026 (Ciudadanos al Día)</span>
-                  </div>
-                  <h3 class="mt-2 font-display text-lg sm:text-xl font-extrabold text-bosque">Chosica se prepara antes de las lluvias: ingeniería y comunidad que salvan vidas</h3>
-                  
-                  <!-- Desglose de contexto, intervención y resultado verificado -->
-                  <div class="rec-context-box mt-3 text-xs">
-                    <div>
-                      <span class="block font-bold text-territorio uppercase tracking-wider text-[10px]">Contexto / Problema</span>
-                      <p class="mt-0.5 text-muted leading-snug">Riesgo recurrente de huaicos en 24 quebradas críticas y crecidas del río Rímac que amenazaban a miles de familias.</p>
-                    </div>
-                    <div>
-                      <span class="block font-bold text-territorio uppercase tracking-wider text-[10px]">Intervención Ejecutada</span>
-                      <p class="mt-0.5 text-muted leading-snug">Recuperación de 20 de 22 geomallas (90,91 %), 53 intervenciones de descolmatación y 18 equipos del SAT.</p>
-                    </div>
-                    <div>
-                      <span class="block font-bold text-bosque uppercase tracking-wider text-[10px]">Resultado Verificado</span>
-                      <p class="mt-0.5 text-bosque font-bold leading-snug">0 fallecidos, 0 heridos y 0 damnificados en zonas intervenidas durante 2025 y 2026 (BPGP 2026).</p>
-                    </div>
-                  </div>
-
-                  <p class="mt-3 text-xs sm:text-[13px] text-muted leading-relaxed">
-                    Ganador del prestigioso Premio a las Buenas Prácticas en Gestión Pública 2026 (CAD) en la categoría «Prevención y atención de desastres o emergencias».
-                  </p>
-                </div>
-                <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold">
-                  <a href="https://premiobpg.pe/ganadores-2026/" target="_blank" rel="noopener" class="text-bosque hover:text-territorio">Conoce la práctica premiada ↗</a>
-                  <a href="https://premiobpg.pe/wp-content/uploads/NP-de-la-Ceremonia-de-Premio-BPG-2026-Word-Unificado-VF.pdf" target="_blank" rel="noopener" class="text-territorio hover:underline">Acta oficial en PDF ↗</a>
-                </div>
-              </div>
-              <div class="rec-img-wrap">
-                <img src="assets/canva_media/imagenes/img_15_1152x864.png" alt="Premio BPGP 2026 Ciudadanos al Día" loading="lazy">
-              </div>
-            </article>
-          </div>
-
-          <!-- Tarjeta 2: 2025 AGRICULTURA Y ALIMENTACIÓN -->
-          <div class="stack-slot" style="top:116px" data-rec-slot="1">
-            <article class="stack-card stack-card-light p-5 sm:p-6 lg:p-7 rec-card-layout">
-              <div class="flex flex-col justify-between w-full">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="inline-block rounded-full bg-emerald-100 px-3 py-0.5 text-xs font-extrabold text-emerald-900">2025 · DESARROLLO ECONÓMICO</span>
-                    <span class="text-xs font-bold text-territorio">Premio BPGP 2025 (Ciudadanos al Día)</span>
-                  </div>
-                  <h3 class="mt-2 font-display text-lg sm:text-xl font-extrabold text-bosque">Del productor a la olla común: ferias agropecuarias y seguridad alimentaria</h3>
-                  
-                  <!-- Desglose de contexto, intervención y resultado verificado -->
-                  <div class="rec-context-box mt-3 text-xs">
-                    <div>
-                      <span class="block font-bold text-territorio uppercase tracking-wider text-[10px]">Contexto / Problema</span>
-                      <p class="mt-0.5 text-muted leading-snug">Vulnerabilidad alimentaria en ollas comunes por alzas de precios y dificultades de agricultores locales para comercializar sin intermediarios.</p>
-                    </div>
-                    <div>
-                      <span class="block font-bold text-territorio uppercase tracking-wider text-[10px]">Intervención Ejecutada</span>
-                      <p class="mt-0.5 text-muted leading-snug">Práctica «Alianzas que Alimentan», conectando directamente las cosechas del valle con más de 100 ollas comunes a precio de costo.</p>
-                    </div>
-                    <div>
-                      <span class="block font-bold text-bosque uppercase tracking-wider text-[10px]">Resultado Verificado</span>
-                      <p class="mt-0.5 text-bosque font-bold leading-snug">Ganador Nacional BPGP 2025: abastecimiento sostenido de alimentos frescos y dinamización de productores locales.</p>
-                    </div>
-                  </div>
-
-                  <p class="mt-3 text-xs sm:text-[13px] text-muted leading-relaxed">
-                    Ganador en «Promoción del Desarrollo Económico» articulando la agricultura familiar con la red de seguridad alimentaria vecinal.
-                  </p>
-                </div>
-                <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold">
-                  <a href="https://premiobpg.pe/ganadores-2025/" target="_blank" rel="noopener" class="text-bosque hover:text-territorio">Conoce la práctica premiada ↗</a>
-                  <a href="https://munichosica.pe/2025/10/17/chosica-gana-premio-por-buenas-practicas-en-gestion-publica-2025/" target="_blank" rel="noopener" class="text-territorio hover:underline">Nota municipal ↗</a>
-                </div>
-              </div>
-              <div class="rec-img-wrap">
-                <img src="assets/canva_media/imagenes/img_16_1152x864.png" alt="Premio BPGP 2025 Del productor a la olla común" loading="lazy">
-              </div>
-            </article>
-          </div>
-
-          <!-- Tarjeta 3: 2025 INCLUSIÓN SOCIAL -->
-          <div class="stack-slot" style="top:140px" data-rec-slot="2">
-            <article class="stack-card stack-card-light p-5 sm:p-6 lg:p-7 rec-card-layout">
-              <div class="flex flex-col justify-between w-full">
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="inline-block rounded-full bg-amber-100 px-3 py-0.5 text-xs font-extrabold text-amber-900">2025 · INCLUSIÓN SOCIAL</span>
-                    <span class="text-xs font-bold text-territorio">MIDIS (24/04/2025)</span>
-                  </div>
-                  <h3 class="mt-2 font-display text-lg sm:text-xl font-extrabold text-bosque">Sello Municipal Platinum: gestión local orientada al vecino y la primera infancia</h3>
-                  
-                  <!-- Desglose de contexto, intervención y resultado verificado -->
-                  <div class="rec-context-box mt-3 text-xs">
-                    <div>
-                      <span class="block font-bold text-territorio uppercase tracking-wider text-[10px]">Contexto / Problema</span>
-                      <p class="mt-0.5 text-muted leading-snug">Brechas históricas en el seguimiento de programas sociales, registro oportuno del padrón nominal infantil y lucha contra la anemia.</p>
-                    </div>
-                    <div>
-                      <span class="block font-bold text-territorio uppercase tracking-wider text-[10px]">Intervención Ejecutada</span>
-                      <p class="mt-0.5 text-muted leading-snug">Despliegue de la 8va Edición del Premio Nacional Sello Municipal «Incluir para Crecer» con metas del 100 % en servicios básicos.</p>
-                    </div>
-                    <div>
-                      <span class="block font-bold text-bosque uppercase tracking-wider text-[10px]">Resultado Verificado</span>
-                      <p class="mt-0.5 text-bosque font-bold leading-snug">Reconocimiento oficial nivel Platinum del MIDIS por cumplimiento integral de metas públicas y bienestar ciudadano.</p>
-                    </div>
-                  </div>
-
-                  <p class="mt-3 text-xs sm:text-[13px] text-muted leading-relaxed">
-                    Premio Nacional Sello Municipal con nivel Platinum por cumplimiento sobresaliente de metas públicas y padrón nominal.
-                  </p>
-                </div>
-                <div class="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold">
-                  <a href="https://www.gob.pe/institucion/midis/noticias/1155487-midis-reconoce-a-592-municipalidades-por-mejorar-servicios-publicos-en-beneficio-de-mas-de-9-millones-de-ciudadanos" target="_blank" rel="noopener" class="text-bosque hover:text-territorio">Conoce la práctica premiada ↗</a>
-                  <a href="https://drive.google.com/file/d/1RDNPfaD-SxXA0yLJYmb_svJDvSw3KTQv/view" target="_blank" rel="noopener" class="text-territorio hover:underline">Memoria 2025 ↗</a>
-                </div>
-              </div>
-              <div class="rec-img-wrap">
-                <img src="assets/canva_media/imagenes/img_07_1434x956.png" alt="Sello Municipal Platinum MIDIS" loading="lazy">
-              </div>
-            </article>
-          </div>
-        </div>
-
-        <!-- Otras prácticas y distinciones en Memoria Anual 2025 -->
-        <div class="mt-6 rounded-3xl border border-slate-200 bg-mist p-6 reveal">
-          <div class="flex flex-wrap items-center justify-between gap-4">
+    <!-- ============ 03 · RECONOCIMIENTOS | Prácticas premiadas y evaluadas (carrusel estilo «Reconocimientos») ============ -->
+    <section id="reconocimientos" class="rk-section" aria-labelledby="rec-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="rk-head reveal">
+          <div class="pd-title-row">
+            <span class="pd-bar rk-bar" aria-hidden="true"></span>
             <div>
-              <p class="text-xs font-extrabold uppercase tracking-wider text-territorio">Otras distinciones consignadas en la Memoria Anual 2025</p>
-              <p class="mt-1 text-sm text-ink font-semibold">
-                • <strong>Alerta Chosica</strong> (Sistema de Alerta Temprana y monitoreo comunitario) ·
-                <strong>DEMUNA</strong> (Defensoría Municipal del Niño y del Adolescente) ·
-                <strong>Programa de Incentivos a la Mejora de la Gestión Municipal del MEF</strong> (3er año consecutivo, p. 95 de la Memoria Anual 2025).
-              </p>
+              <p class="rk-kicker">03 · Gestión que fue evaluada</p>
+              <h2 id="rec-title" class="rk-title">Reconocimientos</h2>
             </div>
-            <a href="https://drive.google.com/file/d/1RDNPfaD-SxXA0yLJYmb_svJDvSw3KTQv/view" target="_blank" rel="noopener" class="shrink-0 rounded-full bg-white px-4 py-2 text-xs font-extrabold text-bosque border border-slate-300 hover:bg-oro-light/40">
-              Ver Memoria Anual 2025 (p. 95) ↗
-            </a>
           </div>
+          <p class="rk-lead">Prácticas premiadas y evaluadas por <strong>entidades externas</strong></p>
         </div>
+
+        <div class="rk-carousel reveal" data-rk>
+          <button type="button" class="rk-nav rk-nav--prev" data-rk-prev aria-label="Reconocimiento anterior">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button type="button" class="rk-nav rk-nav--next" data-rk-next aria-label="Reconocimiento siguiente">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+
+          <div class="rk-track" data-rk-track>
+            <!-- 1 · BPGP 2026 Prevención -->
+            <div class="rk-slide" data-rk-slide>
+              <span class="rk-badge">2026 · Prevención</span>
+              <div class="rk-card">
+                <img src="assets/canva_media/imagenes/img_15_1152x864.png" alt="Premio BPGP 2026 Ciudadanos al Día" class="rk-photo" loading="lazy" decoding="async">
+                <div class="rk-caption">
+                  <button type="button" class="rk-caption-btn" aria-expanded="false" aria-label="Ver detalle: Chosica se prepara antes de las lluvias"></button>
+                  <div class="rk-cap-inner">
+                    <div class="rk-cap-head"><span class="rk-cap-bar" aria-hidden="true"></span><h3>Chosica se prepara antes de las lluvias</h3></div>
+                    <p class="rk-desc">Ganador del Premio a las Buenas Prácticas en Gestión Pública 2026 (CAD), categoría «Prevención y atención de desastres o emergencias». Se recuperaron 20 de 22 geomallas, se hicieron 53 intervenciones de descolmatación y se instalaron 18 equipos del SAT: 0 fallecidos, 0 heridos y 0 damnificados en zonas intervenidas durante 2025 y 2026.</p>
+                    <div class="rk-links">
+                      <a href="https://premiobpg.pe/ganadores-2026/" target="_blank" rel="noopener">Práctica premiada ↗</a>
+                      <a href="https://premiobpg.pe/wp-content/uploads/NP-de-la-Ceremonia-de-Premio-BPG-2026-Word-Unificado-VF.pdf" target="_blank" rel="noopener">Acta oficial PDF ↗</a>
+                    </div>
+                    <span class="rk-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2 · BPGP 2025 Desarrollo económico -->
+            <div class="rk-slide" data-rk-slide>
+              <span class="rk-badge">2025 · Desarrollo económico</span>
+              <div class="rk-card">
+                <img src="assets/canva_media/imagenes/img_16_1152x864.png" alt="Premio BPGP 2025 Del productor a la olla común" class="rk-photo" loading="lazy" decoding="async">
+                <div class="rk-caption">
+                  <button type="button" class="rk-caption-btn" aria-expanded="false" aria-label="Ver detalle: Del productor a la olla común"></button>
+                  <div class="rk-cap-inner">
+                    <div class="rk-cap-head"><span class="rk-cap-bar" aria-hidden="true"></span><h3>Del productor a la olla común</h3></div>
+                    <p class="rk-desc">Ganador del Premio BPGP 2025 en «Promoción del Desarrollo Económico». La práctica «Alianzas que Alimentan» conectó las cosechas del valle con más de 100 ollas comunes a precio de costo, con abastecimiento sostenido de alimentos frescos y dinamización de productores locales.</p>
+                    <div class="rk-links">
+                      <a href="https://premiobpg.pe/ganadores-2025/" target="_blank" rel="noopener">Práctica premiada ↗</a>
+                      <a href="https://munichosica.pe/2025/10/17/chosica-gana-premio-por-buenas-practicas-en-gestion-publica-2025/" target="_blank" rel="noopener">Nota municipal ↗</a>
+                    </div>
+                    <span class="rk-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 3 · Sello Municipal Platinum MIDIS -->
+            <div class="rk-slide" data-rk-slide>
+              <span class="rk-badge">Abril 2025 · Inclusión social</span>
+              <div class="rk-card">
+                <img src="assets/canva_media/imagenes/img_07_1434x956.png" alt="Sello Municipal Platinum MIDIS" class="rk-photo" loading="lazy" decoding="async">
+                <div class="rk-caption">
+                  <button type="button" class="rk-caption-btn" aria-expanded="false" aria-label="Ver detalle: Sello Municipal Platinum"></button>
+                  <div class="rk-cap-inner">
+                    <div class="rk-cap-head"><span class="rk-cap-bar" aria-hidden="true"></span><h3>Sello Municipal Platinum · MIDIS</h3></div>
+                    <p class="rk-desc">En la 8.ª edición del Premio Nacional Sello Municipal «Incluir para Crecer», el MIDIS otorgó el nivel Platinum por el cumplimiento integral de metas públicas: padrón nominal infantil, lucha contra la anemia y servicios para la primera infancia.</p>
+                    <div class="rk-links">
+                      <a href="https://www.gob.pe/institucion/midis/noticias/1155487-midis-reconoce-a-592-municipalidades-por-mejorar-servicios-publicos-en-beneficio-de-mas-de-9-millones-de-ciudadanos" target="_blank" rel="noopener">Nota MIDIS ↗</a>
+                      <a href="https://drive.google.com/file/d/1RDNPfaD-SxXA0yLJYmb_svJDvSw3KTQv/view" target="_blank" rel="noopener">Memoria 2025 ↗</a>
+                    </div>
+                    <span class="rk-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"></polyline></svg></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="rk-dots" data-rk-dots></div>
+        </div>
+
+        <!-- Otras distinciones en Memoria Anual 2025 -->
+        <div class="rk-extra reveal">
+          <div>
+            <p class="rk-extra-kicker">Otras distinciones consignadas en la Memoria Anual 2025</p>
+            <p class="rk-extra-text">
+              <strong>Alerta Chosica</strong> (Sistema de Alerta Temprana y monitoreo comunitario) ·
+              <strong>DEMUNA</strong> (Defensoría Municipal del Niño y del Adolescente) ·
+              <strong>Programa de Incentivos a la Mejora de la Gestión Municipal del MEF</strong> (3er año consecutivo, p. 95 de la Memoria Anual 2025).
+            </p>
+          </div>
+          <a href="https://drive.google.com/file/d/1RDNPfaD-SxXA0yLJYmb_svJDvSw3KTQv/view" target="_blank" rel="noopener" class="rk-extra-btn">Ver Memoria Anual 2025 (p. 95) ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CONOCE LURIGANCHO-CHOSICA | Geovisor e Infografías ============ -->
+    <section id="conoce-chosica" class="cc-section" aria-labelledby="cc-title">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="pd-title-row reveal">
+          <span class="pd-bar" aria-hidden="true"></span>
+          <h2 id="cc-title" class="cc-title">Conoce<span>Lurigancho-Chosica</span></h2>
+        </div>
+        <ul class="cc-grid">
+          <li class="cc-item reveal">
+            <a href="mapa.html" class="cc-card" data-tilt-card aria-label="Geovisor: mapa interactivo de obras">
+              <img src="assets/contenido/valle-el-triunfo/triunfo-1.jpg" alt="" loading="lazy" decoding="async" class="cc-photo">
+              <span class="cc-tint" aria-hidden="true"></span>
+              <span class="cc-center">
+                <svg class="cc-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M32 6c-8.3 0-15 6.5-15 14.6C17 31.5 32 44 32 44s15-12.5 15-23.4C47 12.5 40.3 6 32 6z"/>
+                  <circle cx="32" cy="20.5" r="5.5"/>
+                  <path d="M22 37l-12 4-6 17h56l-6-17-12-4"/>
+                  <path d="M10 41l20 17M40 41l-14 9M46 47l8 11"/>
+                </svg>
+                <span class="cc-label">Geovisor</span>
+              </span>
+              <span class="cc-glare" data-tilt-glare aria-hidden="true"></span>
+              <span class="cc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+            </a>
+          </li>
+          <li class="cc-item reveal">
+            <a href="#infografias" class="cc-card" data-tilt-card aria-label="Infografías: Chosica en cifras">
+              <img src="assets/contenido/san-fernando-alto/san-fernando-1.jpg" alt="" loading="lazy" decoding="async" class="cc-photo">
+              <span class="cc-tint" aria-hidden="true"></span>
+              <span class="cc-center">
+                <svg class="cc-icon" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M30 8A24 24 0 0 0 8 30h22z"/>
+                  <path d="M34 8v22h22A24 24 0 0 0 34 8z"/>
+                  <path d="M8 34a24 24 0 0 0 22 22V34z"/>
+                  <path d="M34 34v22a24 24 0 0 0 22-22z"/>
+                  <path d="M14 45h10M14 50h6"/>
+                  <path d="M40 40l10 10"/>
+                  <circle cx="54" cy="8" r="3"/><path d="M52 10l-9 9"/>
+                </svg>
+                <span class="cc-label">Infografías</span>
+              </span>
+              <span class="cc-glare" data-tilt-glare aria-hidden="true"></span>
+              <span class="cc-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="7" y1="17" x2="17" y2="7"></line><polyline points="7 7 17 7 17 17"></polyline></svg></span>
+            </a>
+          </li>
+        </ul>
       </div>
     </section>
 
@@ -913,8 +903,7 @@
         <div class="flex flex-wrap items-end justify-between gap-4 reveal">
           <div class="max-w-2xl">
             <p class="text-xs font-extrabold uppercase tracking-[0.18em] text-territorio">09 · GALERÍA DE FOTOS | Chosica, barrio por barrio</p>
-            <h2 id="gal-home-title" class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-bosque">Álbumes verificados con lugar, fecha, crédito y ficha de obra</h2>
-            <p class="mt-2 text-sm sm:text-base text-muted">Filtra por álbum o por sector para recorrer el registro fotográfico real del distrito.</p>
+            <h2 id="gal-home-title" class="mt-2 font-display text-3xl sm:text-4xl font-extrabold text-bosque">GALERIA</h2>
           </div>
           <div class="flex items-center gap-2">
             <label for="gal-sector-select" class="text-xs font-bold text-bosque">Sector:</label>
@@ -1055,6 +1044,6 @@
     </div>
   </dialog>
 
-  <script type="module" src="src/features/home/index.js?v=20261205c"></script>
+  <script type="module" src="src/features/home/index.js?v=20261205d"></script>
 </body>
 </html>

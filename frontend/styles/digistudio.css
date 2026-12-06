@@ -187,14 +187,14 @@
 
 /* ---------- 5. Revelado global por scroll estilo Digistudio (blur + subida) ----------
    Se suma al .reveal bidireccional existente (sube y baja). */
-.reveal {
+html.reveal-on .reveal {
   filter: blur(10px);
   transition:
     opacity var(--digi-dur) var(--digi-ease),
     transform var(--digi-dur) var(--digi-ease),
     filter var(--digi-dur) var(--digi-ease);
 }
-.reveal.is-visible { filter: blur(0); }
+html.reveal-on .reveal.is-visible { filter: blur(0); }
 
 /* Títulos de sección: barrido de máscara al entrar (se repite al subir/bajar) */
 .digi-heading {

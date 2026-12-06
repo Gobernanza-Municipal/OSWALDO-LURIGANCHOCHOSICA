@@ -2,6 +2,7 @@
   "recommendations": [
     "ritwickdey.LiveServer",
     "bradlc.vscode-tailwindcss",
-    "esbenp.prettier-vscode"
+    "esbenp.prettier-vscode",
+    "anthropic.claude-code"
   ]
 }

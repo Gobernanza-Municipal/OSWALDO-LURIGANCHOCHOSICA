@@ -48,6 +48,9 @@ function initScrollProgress() {
 
 export function observeReveals(root = document) {
   initScrollProgress();
+  // Mejora progresiva: el CSS solo oculta .reveal cuando esta clase existe.
+  // Si el JS no carga (p. ej. bloqueado por CORS dentro de un iframe/proxy), todo queda visible.
+  document.documentElement.classList.add('reveal-on');
   const reduce = reduceMotion();
   root.querySelectorAll('.reveal').forEach((el) => {
     if (reduce) { el.classList.add('is-visible'); return; }

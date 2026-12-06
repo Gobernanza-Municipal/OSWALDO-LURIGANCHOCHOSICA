@@ -41,16 +41,16 @@ h1, h2, h3, h4, .font-display { font-family: "Poppins", system-ui, sans-serif; l
 :focus-visible { outline: 3px solid var(--brand-gold); outline-offset: 2px; border-radius: 6px; }
 
 /* Revelado bidireccional GPU (al bajar y al subir con el scroll) */
-.reveal {
+html.reveal-on .reveal {
   opacity: 0;
   transform: translate3d(0, 26px, 0) scale(0.985);
   transition: opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1);
   will-change: opacity, transform;
 }
-.reveal[data-reveal-dir="up"] {
+html.reveal-on .reveal[data-reveal-dir="up"] {
   transform: translate3d(0, -26px, 0) scale(0.985);
 }
-.reveal.is-visible {
+html.reveal-on .reveal.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
 }
@@ -163,7 +163,7 @@ summary:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal, .reveal[data-reveal-dir="up"] { opacity: 1; transform: none; transition: none; }
+  html.reveal-on .reveal, html.reveal-on .reveal[data-reveal-dir="up"] { opacity: 1; transform: none; transition: none; }
   html { scroll-behavior: auto; }
   .float-y, .marquee-track, h1, h2, h3, .text-grad-anim, .praderas-sky-real, .praderas-bird, .praderas-tree, .praderas-leaf { animation: none !important; }
 }

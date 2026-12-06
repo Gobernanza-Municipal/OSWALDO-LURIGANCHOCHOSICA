@@ -13,6 +13,8 @@
   "scripts": {
     "start": "node backend/server.js",
     "dev": "node backend/server.js",
+    "start:local": "node bin/start.js",
+    "tunnel": "node bin/tunnel.js",
     "build:layout": "node scripts/sync-layout.mjs",
     "build:css": "npx tailwindcss -c tailwind.config.cjs -i frontend/styles/tailwind.input.css -o frontend/assets/tailwind.css --minify",
     "build": "npm run build:layout && npm run build:css",

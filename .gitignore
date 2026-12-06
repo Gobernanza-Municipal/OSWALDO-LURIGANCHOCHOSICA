@@ -11,3 +11,4 @@ backend/data/*.json
 frontend/assets/contenido/videos/coliseo-carmela-estrella.mp4
 check_imgs.js
 extract_docx.ps1
+bin/cloudflared.exe

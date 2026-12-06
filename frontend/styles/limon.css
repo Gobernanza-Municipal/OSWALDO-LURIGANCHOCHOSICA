@@ -121,12 +121,12 @@
 .glosario-card.is-open .glosario-cross { color: #2e741e; }
 
 /* 6. CTA "Tu pregunta importa" con entrada cinematográfica al scrollear */
-.cta-scroll-banner.reveal {
+html.reveal-on .cta-scroll-banner.reveal {
   opacity: 0;
   transform: translate3d(0, 34px, 0) scale(0.96);
   transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.cta-scroll-banner.reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+html.reveal-on .cta-scroll-banner.reveal.is-visible { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 
 /* 7. Galería en territorio: desplazamiento vertical arriba/abajo solo en filtro "Todas" */
 @keyframes galSlideUp { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(0, -50%, 0); } }
