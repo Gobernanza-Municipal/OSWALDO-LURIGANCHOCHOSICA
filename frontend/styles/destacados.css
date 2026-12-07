@@ -304,6 +304,21 @@
 }
 .rk-extra-btn:hover { background: var(--pd-lime-2); }
 
+/* Modo infinito (destacados.js): desplazamiento por transform + arrastre */
+.rk-carousel.is-loop { overflow: hidden; }
+.rk-track.is-loop {
+  overflow: visible; scroll-snap-type: none; scroll-behavior: auto;
+  padding-left: 0 !important; padding-right: 0 !important;
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  transition: transform .6s var(--pd-ease); will-change: transform;
+}
+.rk-track.is-loop.is-dragging { cursor: grabbing; }
+.rk-track.is-loop.no-anim,
+.rk-track.is-loop.no-anim .rk-slide,
+.rk-track.is-loop.no-anim .rk-caption,
+.rk-track.is-loop.is-dragging .rk-slide { transition: none !important; }
+.rk-track.is-loop .rk-photo { pointer-events: none; }
+
 @media (max-width: 767px) {
   .rk-track { padding-left: calc(50% - 135px); padding-right: calc(50% - 135px); gap: 1rem; }
   .rk-slide { flex-basis: 270px; height: 382px; }

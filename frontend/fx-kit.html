@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>FX Kit — Catálogo de animaciones (uso interno)</title>
+  <meta name="description" content="Catálogo interno de animaciones para botones, opciones, textos, tarjetas e imágenes del sitio, listas para usar con data-fx.">
+  <meta name="theme-color" content="#1F5216">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231F5216'/%3E%3Ctext x='32' y='43' font-family='Arial' font-weight='800' font-size='30' text-anchor='middle' fill='%2397D13F'%3EFX%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/fx-kit-demo.css?v=20261207">
+</head>
+<body class="fxk-body">
+  <header class="fxk-head">
+    <div class="fxk-wrap">
+      <p class="fxk-eyebrow">Uso interno · no indexado</p>
+      <h1>FX Kit <span id="fxk-total"></span></h1>
+      <p class="fxk-lead">Animaciones para botones, opciones, textos, tarjetas e imágenes, traídas desde Motion Showcase.
+        Pasa el mouse sobre cada muestra, pulsa <b>Reproducir</b> y copia el código.</p>
+      <pre class="fxk-usage"><code>&lt;!-- comportamiento persistente (hover, presión, brillo continuo) --&gt;
+&lt;a class="btn" data-fx="magnetic-button"&gt;Ver obras&lt;/a&gt;
+
+&lt;!-- disparadores: auto (por defecto) | hover | click | view | load --&gt;
+&lt;h2 data-fx="studio-rise-blur" data-fx-on="view" data-fx-duration="0.9"&gt;Título&lt;/h2&gt;
+&lt;button data-fx="fx-confetti-button" data-fx-on="click"&gt;Enviar&lt;/button&gt;
+
+// desde JS
+import { playFx, attachFx, detachFx } from './src/core/index.js';</code></pre>
+      <div class="fxk-controls">
+        <input id="fxk-search" type="search" placeholder="Buscar por nombre o id…" aria-label="Buscar efecto">
+        <select id="fxk-group" aria-label="Filtrar por grupo"><option value="">Todos los grupos</option></select>
+        <span id="fxk-count" class="fxk-count" aria-live="polite"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="fxk-wrap">
+    <div id="fxk-groups"></div>
+  </main>
+
+  <div id="fxk-toast" class="fxk-toast" role="status" aria-live="polite"></div>
+  <script type="module" src="src/features/fxkit/index.js?v=20261207"></script>
+</body>
+</html>

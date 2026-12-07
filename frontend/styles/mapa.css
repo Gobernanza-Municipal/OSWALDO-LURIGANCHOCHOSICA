@@ -34,11 +34,16 @@
   from { opacity: 0; transform: translate3d(0, 12px, 0) scale(0.94); }
   to { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
 }
+/* La ficha de detalle siempre por encima de pines de obras (z 20) y de sectores (z 15/16) */
+.maplibregl-popup { z-index: 50; }
 .maplibregl-popup-content {
-  padding: 0 !important; border-radius: 20px !important; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain;
+  padding: 0 !important; border-radius: 20px !important; overflow: hidden; display: flex; flex-direction: column;
   box-shadow: 0 20px 42px -12px rgba(15,23,42,.45) !important; border: 1px solid rgba(38,88,19,.14); width: 300px;
   animation: popup3DIn .24s cubic-bezier(.22, 1, .36, 1) both;
 }
+
+/* El scroll va dentro de la ficha: la X de cerrar queda fija arriba aunque se baje el contenido */
+.maplibregl-popup-content > article { min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; }
 
 /* Panel izquierdo: animaciones exclusivamente en compositor GPU (sin animar padding-left) */
 .map-list-btn {
@@ -114,3 +119,23 @@
   .pin3d, .map-list-btn, .sector-pin, .popup-photo img, .vr-card-3d { transition: none !important; }
   .maplibregl-popup-content, .btn-orbit-active { animation: none !important; }
 }
+
+/* ===== Panel izquierdo compacto y plegable (escritorio) ===== */
+@media (min-width: 1024px) {
+  .map-app { grid-template-columns: 300px 1fr; transition: grid-template-columns .3s ease; }
+  .map-app.is-collapsed { grid-template-columns: 0px 1fr; }
+  .map-app.is-collapsed > #panel { visibility: hidden; overflow: hidden; border: 0; }
+  .map-app.is-collapsed #panel-open { display: inline-flex; }
+  #panel .panel-toggle { display: inline-flex; }
+}
+@media (min-width: 1280px) { .map-app { grid-template-columns: 330px 1fr; } }
+.panel-toggle { display: none;
+  align-items: center; justify-content: center; width: 28px; height: 28px; border-radius: 9999px;
+  border: 1px solid #cbd5e1; font-weight: 800; color: #1B4332; background: #fff; line-height: 1;
+}
+.panel-toggle:hover { border-color: #1B4332; background: #f1f7f3; }
+.panel-info > summary { list-style: none; }
+.panel-info > summary::-webkit-details-marker { display: none; }
+.panel-info > summary::before { content: '▸ '; }
+.panel-info[open] > summary::before { content: '▾ '; }
+#list > li { font-size: .875rem; }

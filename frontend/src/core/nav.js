@@ -3,6 +3,7 @@ import { initLegalBanner } from './legalBanner.js';
 import { initBottomNav } from './bottomNav.js';
 import { initBackToTop } from './backToTop.js';
 import { initMotionFX } from './motionFX.js';
+import { initFxKit } from './fxKit.js?v=20261207';
 
 export function initNav() {
   const btn = document.getElementById('menu-btn');
@@ -52,4 +53,5 @@ export function initNav() {
   initBottomNav();
   initBackToTop();
   initMotionFX();
+  initFxKit();
 }

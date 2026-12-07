@@ -2,7 +2,7 @@
 // construcción progresiva por RAF, culling por viewport y soporte integrado para Topoexport 3D.
 import { MAP_CENTRO } from './map.data.js?v=20261202a';
 import { createPalette, getSharedGeos } from './map.three.parts.js?v=20261202a';
-import { buildThreeObra } from './map.three.obras.js?v=20261202c';
+import { buildThreeObra, disposeThreeObra } from './map.three.obras.js?v=20261207b';
 import { createSkyEnvironment } from './map.three.env.js?v=20261202a';
 import { createTopoexportManager } from './map.three.topoexport.js?v=20261202c';
 import { createAmbientLifeManager } from './map.three.ambient.js?v=20261202c';
@@ -196,6 +196,7 @@ export function createThreeObrasLayer(initialObras = [], { topoVisible = true, a
       ambientMgr?.dispose();
       topoMgr?.dispose();
       obraCache.forEach((entry) => {
+        disposeThreeObra(entry.group);
         if (entry.nameplate) {
           entry.nameplate.material.map?.dispose();
           entry.nameplate.material.dispose();

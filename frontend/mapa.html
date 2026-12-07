@@ -33,7 +33,7 @@
   <link rel="stylesheet" href="styles/digistudio.css?v=20261205c">
   <link rel="stylesheet" href="styles/limon.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css">
-  <link rel="stylesheet" href="styles/mapa.css?v=20261202a">
+  <link rel="stylesheet" href="styles/mapa.css?v=20261207c">
 </head>
 
 <body class="bg-white text-ink antialiased">
@@ -98,16 +98,19 @@
     </div>
 
     <!-- ============ APP: PANEL + MAPA ============ -->
-    <section class="lg:grid lg:grid-cols-[minmax(360px,430px)_1fr] lg:h-[calc(100dvh-76px)] lg:min-h-[640px] border-b border-slate-200" aria-labelledby="map-title">
+    <section id="map-app" class="map-app lg:grid lg:h-[calc(100dvh-76px)] lg:min-h-[640px] border-b border-slate-200" aria-labelledby="map-title">
 
       <!-- Panel izquierdo -->
       <aside id="panel" class="flex min-h-0 min-w-0 flex-col bg-white lg:border-r lg:border-slate-200" aria-label="Buscador y lista de obras">
-        <div class="shrink-0 border-b border-slate-100 p-5 sm:p-6">
-          <nav aria-label="Ruta de navegación" class="text-xs text-muted">
+        <div class="shrink-0 border-b border-slate-100 p-4">
+          <nav aria-label="Ruta de navegación" class="flex items-center justify-between gap-2 text-xs text-muted">
             <ol class="flex items-center gap-2"><li><a href="index.html" class="hover:underline">Inicio</a></li><li aria-hidden="true">/</li><li aria-current="page" class="font-semibold text-bosque">Mapa de Obras</li></ol>
+            <button type="button" id="panel-toggle" class="panel-toggle" aria-controls="panel" aria-expanded="true" title="Ocultar panel">«<span class="sr-only">Ocultar panel</span></button>
           </nav>
           <p class="mt-2 text-[11px] font-bold uppercase tracking-wider text-territorio">02 · Impacto en la comunidad</p>
-          <h1 id="map-title" class="mt-1 font-display text-xl font-extrabold text-bosque sm:text-2xl">Lo que cambió, cerca de tu casa</h1>
+          <h1 id="map-title" class="mt-1 font-display text-lg font-extrabold text-bosque">Lo que cambió, cerca de tu casa</h1>
+          <details class="panel-info mt-2">
+            <summary class="cursor-pointer text-[11px] font-semibold text-territorio">Resumen y fuentes</summary>
           <p class="mt-1 text-xs leading-relaxed text-muted">Busca tu sector para ver las obras, los proyectos y las intervenciones de prevención. Cada ficha explica qué se hizo, quién lo ejecutó y cuál era su estado en la fecha reportada.</p>
           <div class="mt-3 rounded-xl border border-emerald-200 bg-mist p-2.5 text-[11px] leading-snug text-ink">
             <p class="font-bold text-bosque">201 obras culminadas · 8 sectores · S/ 119.283.483 devengado</p>
@@ -118,22 +121,23 @@
               <a href="https://drive.google.com/file/d/1uOVmqrvp7zuqtGbpFrQ_vfjYRG4HFil2/view" target="_blank" rel="noopener" class="underline hover:text-bosque">Informe Obras Públicas ↗</a>
             </div>
           </div>
+          </details>
 
-          <div class="mt-5 grid grid-cols-1 gap-3">
+          <div class="mt-3 grid grid-cols-1 gap-2.5">
             <div class="relative">
               <label for="q" class="sr-only">Buscar por sector o nombre de obra</label>
               <svg class="pointer-events-none absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" data-icon="search" aria-hidden="true"></svg>
               <input id="q" type="search" autocomplete="off" placeholder="Buscar por sector, nombre o código CUI (ej. 2618179, Ñaña)"
-                     class="w-full rounded-xl border border-slate-300 bg-white py-3 pl-12 pr-4 text-sm text-ink placeholder:text-slate-500 focus:border-territorio focus:outline-none focus:ring-2 focus:ring-territorio-light/40">
+                     class="w-full rounded-xl border border-slate-300 bg-white py-2 pl-12 pr-4 text-sm text-ink placeholder:text-slate-500 focus:border-territorio focus:outline-none focus:ring-2 focus:ring-territorio-light/40">
             </div>
             <div class="grid grid-cols-2 gap-3 [&>*]:min-w-0">
               <div>
                 <label for="f-sector" class="mb-1 block text-xs font-semibold text-bosque">Zona / sector</label>
-                <select id="f-sector" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink focus:border-territorio focus:outline-none focus:ring-2 focus:ring-territorio-light/40"></select>
+                <select id="f-sector" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-ink focus:border-territorio focus:outline-none focus:ring-2 focus:ring-territorio-light/40"></select>
               </div>
               <div>
                 <label for="f-anio" class="mb-1 block text-xs font-semibold text-bosque">Año</label>
-                <select id="f-anio" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-sm text-ink focus:border-territorio focus:outline-none focus:ring-2 focus:ring-territorio-light/40">
+                <select id="f-anio" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-1.5 text-sm text-ink focus:border-territorio focus:outline-none focus:ring-2 focus:ring-territorio-light/40">
                   <option value="todos">Todos</option><option>2023</option><option>2024</option><option>2025</option><option>2026</option>
                 </select>
               </div>
@@ -164,9 +168,9 @@
 
         <!-- Controles 2D / 3D, Relieve Topo 3D, Trazado/Sectores, Nombres y Coordenadas flotantes -->
         <div class="absolute left-3 top-3 z-20 flex flex-wrap gap-2">
+          <button type="button" id="panel-open" class="hidden rounded-full bg-oro px-3.5 py-2 text-xs font-bold text-white shadow-lg" aria-controls="panel">☰ Lista de obras</button>
           <button type="button" id="btn-2d" aria-pressed="true" class="rounded-full bg-bosque px-3.5 py-2 text-xs font-bold text-white shadow-lg hover:bg-territorio transition-colors">Vista 2D</button>
           <button type="button" id="btn-3d" aria-pressed="false" class="rounded-full bg-white/95 px-3.5 py-2 text-xs font-bold text-bosque shadow-lg hover:bg-mist transition-colors">Vista 3D</button>
-          <button type="button" id="btn-topo" aria-pressed="false" class="rounded-full bg-white/95 px-3.5 py-2 text-xs font-bold text-bosque shadow-lg hover:bg-mist transition-colors">🏔️ Relieve 3D (3)</button>
           <button type="button" id="btn-trazado" aria-pressed="true" class="rounded-full bg-bosque px-3.5 py-2 text-xs font-bold text-white shadow-lg hover:bg-territorio transition-colors">Ocultar Trazado</button>
           <button type="button" id="btn-sectores" aria-pressed="true" class="rounded-full bg-bosque px-3.5 py-2 text-xs font-bold text-white shadow-lg hover:bg-mist transition-colors">Ocultar Sectores (8)</button>
           <button type="button" id="btn-nombres" aria-pressed="true" class="rounded-full bg-bosque px-3.5 py-2 text-xs font-bold text-white shadow-lg hover:bg-territorio transition-colors">Ocultar Nombres</button>
@@ -177,15 +181,6 @@
           </button>
         </div>
 
-        <!-- Selector rápido de los 3 modelos Topoexport 3D (Huachipa) -->
-        <div id="topo-bar" class="hidden absolute left-3 top-14 z-20 flex flex-wrap items-center gap-1.5 rounded-2xl border border-emerald-200 bg-white/95 p-2 shadow-xl" role="group" aria-label="Sectores Topoexport 3D">
-          <span class="px-2 text-[11px] font-extrabold uppercase tracking-wider text-bosque">Maqueta 3D:</span>
-          <button type="button" data-topo-id="all" class="rounded-full bg-bosque px-2.5 py-1 text-[11px] font-bold text-white hover:bg-territorio transition-colors">Ver los 3</button>
-          <button type="button" data-topo-id="28DFA6" class="rounded-full bg-mist px-2.5 py-1 text-[11px] font-semibold text-bosque hover:bg-emerald-100 transition-colors">Huachipa Oeste</button>
-          <button type="button" data-topo-id="5A5592" class="rounded-full bg-mist px-2.5 py-1 text-[11px] font-semibold text-bosque hover:bg-emerald-100 transition-colors">Huachipa Centro</button>
-          <button type="button" data-topo-id="CFFC6B" class="rounded-full bg-mist px-2.5 py-1 text-[11px] font-semibold text-bosque hover:bg-emerald-100 transition-colors">Huachipa Este</button>
-          <button type="button" id="btn-ambient" aria-pressed="true" class="rounded-full bg-bosque px-2.5 py-1 text-[11px] font-bold text-white hover:bg-territorio transition-colors">🚗 Tráfico y Aves: Sí</button>
-        </div>
 
         <!-- Ficha flotante del sector seleccionado -->
         <div id="zone-banner" class="hidden absolute bottom-6 right-3 z-20 w-[320px] max-w-[calc(100%-1.5rem)] rounded-2xl border border-emerald-200 bg-white/95 p-3.5 shadow-2xl backdrop-blur" aria-live="polite"></div>
@@ -212,24 +207,9 @@
           </div>
         </aside>
 
-        <div id="legend" class="absolute bottom-6 left-3 z-20 hidden max-w-[230px] rounded-2xl bg-white/95 p-3 text-xs shadow-lg backdrop-blur sm:block" aria-label="Leyenda de categorías"></div>
       </div>
     </section>
 
-    <!-- ============ CÓMO LEER EL MAPA ============ -->
-    <section class="bg-mist py-16 lg:py-20" aria-labelledby="how-title">
-      <div class="mx-auto grid max-w-7xl gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        <div class="reveal lg:col-span-4">
-          <p class="text-sm font-semibold uppercase tracking-[0.18em] text-territorio">Guía rápida</p>
-          <h2 id="how-title" class="mt-3 font-display text-2xl font-extrabold text-bosque sm:text-3xl">Cómo leer este mapa</h2>
-        </div>
-        <ol class="grid gap-6 sm:grid-cols-3 lg:col-span-8">
-          <li class="reveal rounded-2xl bg-white p-6 shadow-card"><span class="grid h-9 w-9 place-items-center rounded-full bg-bosque font-display font-extrabold text-oro-light">1</span><h3 class="mt-4 font-display font-bold text-bosque">Color por eje</h3><p class="mt-1 text-sm leading-relaxed text-muted">Cada pin tiene el color de su eje de gestión. Úsalo como filtro con los botones del panel.</p></li>
-          <li class="reveal rounded-2xl bg-white p-6 shadow-card"><span class="grid h-9 w-9 place-items-center rounded-full bg-bosque font-display font-extrabold text-oro-light">2</span><h3 class="mt-4 font-display font-bold text-bosque">Abre la ficha</h3><p class="mt-1 text-sm leading-relaxed text-muted">Selecciona un pin o un elemento de la lista para ver foto, inversión, beneficiarios y estado.</p></li>
-          <li class="reveal rounded-2xl bg-white p-6 shadow-card"><span class="grid h-9 w-9 place-items-center rounded-full bg-bosque font-display font-extrabold text-oro-light">3</span><h3 class="mt-4 font-display font-bold text-bosque">Profundiza</h3><p class="mt-1 text-sm leading-relaxed text-muted">Desde cada ficha puedes ir al <a class="font-semibold text-territorio underline" href="legado.html">Legado 2023–2026</a> o a la <a class="font-semibold text-territorio underline" href="transparencia.html">rendición de cuentas</a>.</p></li>
-        </ol>
-      </div>
-    </section>
   </main>
 
 
@@ -359,7 +339,7 @@
   </dialog>
 
   <script src="https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
-  <script type="module" src="src/features/mapa/index.js?v=20261202c"></script>
+  <script type="module" src="src/features/mapa/index.js?v=20261207g"></script>
   <script type="module" src="src/core/digistudio.boot.js?v=20261205c"></script>
 </body>
 </html>

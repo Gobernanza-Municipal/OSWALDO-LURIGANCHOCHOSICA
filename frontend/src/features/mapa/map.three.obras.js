@@ -1,8 +1,96 @@
-// Maquetas arquitectónicas PBR 3D: Puentes Definitivos/Modulares, placas optimizadas y enrutador de obras.
-import { addBox, addCyl, addLamp, addPerson, addBoulder, addAO } from './map.three.parts.js';
-import { addSculptedVehicle, addPalmTree } from './map.three.details.js';
-import { buildBarrera, buildDefensa } from './map.three.risk.js?v=20261202b';
-import { buildEstadio, buildVial, buildMuro, buildEscalera, buildParque, buildPlanta, buildEducacion, buildSeguridad } from './map.three.urban.js?v=20261202c';
+// Enrutador de maquetas 3D: elige el modelo de cada obra (los modelados según fotos/videos reales tienen
+// prioridad), fusiona la geometría estática por material (pocas llamadas de dibujo aunque la maqueta tenga
+// miles de piezas) y agrega el letrero flotante con el nombre de la obra.
+import { buildEstadio } from './map.three.urban.js?v=20261202c';
+import { buildBarreraDinamica, buildRimac, buildCanal, buildBocatoma, buildMuroContencion } from './map.three.obras.riesgo.js?v=20261207b';
+import { buildPozoTubular, buildPozoSustituto, buildPTAP, buildRAE10, buildDesague } from './map.three.obras.agua.js?v=20261207b';
+import { buildParqueBarrio, buildColegio, buildSeguridadCentral } from './map.three.obras.equip.js?v=20261207b';
+import { buildCapitana, buildModularParker, buildModularWarren, buildBailey } from './map.three.obras.puentes.js?v=20261207a';
+import { buildPraderas, buildTriunfo, buildEscaleraPiano, buildCalleBarrio, buildAyllu, buildYanacoto, buildSanFernando } from './map.three.obras.calles.js?v=20261207a';
+import { buildCancha, buildCanchaComplejo, buildColiseo } from './map.three.obras.deporte.js?v=20261207a';
+
+/**
+ * Obras con maqueta propia, construida a partir de su material gráfico oficial (map.data.js → foto/galeria/video).
+ * Cualquier obra puede forzar un modelo con el campo `modelo3d`.
+ */
+const MODELOS_POR_OBRA = {
+  1: 'capitana', //        render oficial "¡Pronto! Nuevo puente definitivo La Capitana"
+  2: 'modularParker', //   lámina "3 nuevos puentes modulares" — Puente Caracol (cordón superior curvo)
+  3: 'modularWarren', //   misma lámina — Puente Vallecito
+  4: 'modularWarren', //   misma lámina — Puente Santa Clara
+  11: 'praderas', //       galería Las Praderas (aéreas + lámina "¿Qué cambió en Las Praderas?")
+  12: 'cancha', //         galería Nicolás de Piérola (aérea de la cancha y tribuna)
+  16: 'triunfo', //        galería y video Valle El Triunfo
+  17: 'escaleraPiano', //  foto de la escalinata pintada (triunfo-5)
+  21: 'canchaComplejo',
+  30: 'bailey', //         fotos de montaje del Puente Bailey "Cadena"
+  31: 'ayllu', //          galería y video Las Flores del Ayllu
+  32: 'yanacoto', //       galería y video Pistas de Yanacoto
+  33: 'sanFernando', //    galería San Fernando Alto (óvalo y cruces)
+  48: 'coliseo', //        video de reapertura del Coliseo Carmela Estrella
+  // Maquetas según los componentes que detalla la ficha técnica de cada obra
+  5: 'barrera', 6: 'barrera', 7: 'barrera', 8: 'barrera', 9: 'barrera', // D.U. 008-2026 (8: dos barreras)
+  10: 'rimac', //          29 intervenciones en el cauce: enrocado, gaviones, descolmatación
+  18: 'muroSauce', 19: 'muroPequeno', 37: 'muroColinas', 38: 'muroRoca', 39: 'muroTerrazas',
+  22: 'canalHuachipa', 27: 'canalHuampani', 28: 'canalNana',
+  25: 'bocatoma',
+  29: 'seguridad',
+  43: 'pozoTubular', 44: 'pozoSustituto', 45: 'ptap', 46: 'rae10', 47: 'desague',
+  49: 'parqueCajamarquilla', 50: 'parqueAmistad', 51: 'parqueAviadores',
+  52: 'colegio'
+};
+
+const MODELOS = {
+  capitana: buildCapitana,
+  modularParker: buildModularParker,
+  modularWarren: buildModularWarren,
+  bailey: buildBailey,
+  praderas: buildPraderas,
+  triunfo: buildTriunfo,
+  escaleraPiano: buildEscaleraPiano,
+  ayllu: buildAyllu,
+  yanacoto: buildYanacoto,
+  sanFernando: buildSanFernando,
+  cancha: buildCancha,
+  canchaComplejo: buildCanchaComplejo,
+  coliseo: buildColiseo,
+  barrera: buildBarreraDinamica,
+  rimac: buildRimac,
+  canalHuachipa: (o, P, a) => buildCanal(o, P, a, { mode: 'urbano', label: 'CANAL HUACHIPA\n1,5 km' }),
+  canalHuampani: (o, P, a) => buildCanal(o, P, a, { mode: 'ladera', amp: 4, label: 'CANAL ALTO\nHUAMPANÍ 1,9 km' }),
+  canalNana: (o, P, a) => buildCanal(o, P, a, { mode: 'urbano', building: true, label: 'CANAL MONTE\nBAJO 1,5 km' }),
+  bocatoma: buildBocatoma,
+  muroSauce: (o, P, a) => buildMuroContencion(o, P, a, { tiers: [{ H: 5.5, D: 15, len: 96 }] }),
+  muroPequeno: (o, P, a) => buildMuroContencion(o, P, a, { tiers: [{ H: 2.6, D: 11, len: 30 }] }),
+  muroColinas: (o, P, a) => buildMuroContencion(o, P, a, { tiers: [{ H: 3.6, D: 12, len: 84 }, { H: 3.6, D: 12, len: 72 }], stairs: true }),
+  muroRoca: (o, P, a) => buildMuroContencion(o, P, a, { tiers: [{ H: 6.5, D: 16, len: 78 }], rock: true }),
+  muroTerrazas: (o, P, a) => buildMuroContencion(o, P, a, { tiers: [{ H: 3, D: 10, len: 90 }, { H: 3, D: 10, len: 74 }, { H: 3, D: 10, len: 58 }], stairs: true }),
+  seguridad: buildSeguridadCentral,
+  pozoTubular: buildPozoTubular,
+  pozoSustituto: buildPozoSustituto,
+  ptap: buildPTAP,
+  rae10: buildRAE10,
+  desague: buildDesague,
+  parqueCajamarquilla: (o, P, a) => buildParqueBarrio(o, P, a, { alameda: true }),
+  parqueAmistad: (o, P, a) => buildParqueBarrio(o, P, a, { losa: true }),
+  parqueAviadores: (o, P, a) => buildParqueBarrio(o, P, a, { inclusive: true, mirador: true }),
+  colegio: buildColegio
+};
+
+/** Modelos genéricos por tipo, para las obras sin material gráfico propio. */
+const POR_TIPO = {
+  puente: buildModularWarren,
+  estadio: buildEstadio,
+  barrera: buildBarreraDinamica,
+  defensa: (o, P, anims) => buildCanal(o, P, anims, { mode: 'urbano' }),
+  muro: buildMuroContencion,
+  escalera: (o, P, anims) => buildEscaleraPiano(o, P, anims, { piano: false }),
+  parque: (o, P, anims) => buildParqueBarrio(o, P, anims, { inclusive: true }),
+  planta: buildPozoTubular,
+  educacion: buildColegio,
+  seguridad: buildSeguridadCentral,
+  vial: (o, P, anims) => buildCalleBarrio(o, P, anims, { width: o.id === 13 ? 9 : 7, festoon: false, crowd: 4 })
+};
 
 export function getKind(o) {
   if (o.tipo3d) return o.tipo3d.startsWith('puente') ? 'puente' : o.tipo3d;
@@ -18,128 +106,6 @@ export function getKind(o) {
   if (n.includes('i.e.') || n.includes('educativa') || n.includes('colegio')) return 'educacion';
   if (n.includes('videovigilancia') || n.includes('serenazgo') || n.includes('seguridad')) return 'seguridad';
   return 'vial';
-}
-
-function getBridgeArchGeo(P) {
-  if (P._geos.bridgeArch) return P._geos.bridgeArch;
-  const pts = [];
-  for (let i = -8; i <= 8; i += 1) pts.push(new THREE.Vector3(i * 5.2, 37.2 - i * i * 0.34, 0));
-  P._geos.bridgeArch = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 24, 1.05, 8, false);
-  return P._geos.bridgeArch;
-}
-
-function getNewJerseyGeo(P) {
-  if (P._geos.newJersey) return P._geos.newJersey;
-  const s = new THREE.Shape();
-  s.moveTo(-0.48, 0); s.lineTo(0.48, 0); s.lineTo(0.32, 0.45); s.lineTo(0.18, 1.35);
-  s.lineTo(-0.18, 1.35); s.lineTo(-0.32, 0.45); s.closePath();
-  const g = new THREE.ExtrudeGeometry(s, { depth: 114, bevelEnabled: false });
-  g.rotateY(Math.PI / 2);
-  g.translate(-57, 14.0, 0);
-  P._geos.newJersey = g;
-  return g;
-}
-
-function buildPuente(o, P, anims) {
-  const g = new THREE.Group();
-  const isCap = o.id === 1 || o.tipo3d === 'puente-arco';
-  g.rotation.y = ((isCap ? -18 : 22) * Math.PI) / 180;
-
-  addAO(g, P, 0, 0.9, 0, 134, 38);
-  addBox(g, 52, 0.9, 92, P.water, 0, 0.45, 0);
-  [-30, 30].forEach((rx) => {
-    addBox(g, 14, 3.6, 88, P.rock, rx, 1.8, 0);
-    [-28, 0, 28].forEach((rz) => addBoulder(g, P, rx + (rx > 0 ? -5.5 : 5.5), 0.8, rz, 2.3, rz === 0));
-  });
-
-  [-55, 55].forEach((ax) => {
-    const dir = ax > 0 ? 1 : -1;
-    addBox(g, 15, 12.4, 24, P.concreteDark, ax, 6.2, 0);
-    addBox(g, 10, 9.5, 2.2, P.concrete, ax - dir * 3, 4.75, 13.0, 0, dir * 0.25, 0);
-    addBox(g, 10, 9.5, 2.2, P.concrete, ax - dir * 3, 4.75, -13.0, 0, -dir * 0.25, 0);
-    addBox(g, 36, 2.4, 22, P.asphalt, ax + dir * 20, 6.4, 0, 0, 0, -dir * 0.34);
-  });
-
-  [-6.8, 0, 6.8].forEach((gz) => addBox(g, 114, 1.6, 1.3, P.steel, 0, 11.4, gz));
-  addBox(g, 116, 2.4, 22.8, P.asphalt, 0, 12.9, 0);
-  const njGeo = getNewJerseyGeo(P);
-  [-1, 1].forEach((s) => {
-    addBox(g, 116, 1.1, 3.2, P.concrete, 0, 14.55, s * 9.8);
-    const nj = new THREE.Mesh(njGeo, P.concreteDark);
-    nj.position.z = s * 7.9;
-    g.add(nj);
-    addBox(g, 114, 0.45, 0.42, P.steelGreen, 0, 16.4, s * 11.2);
-    addBox(g, 114, 0.32, 0.35, P.steelLight, 0, 15.5, s * 11.2);
-  });
-
-  [-24, 0, 24].forEach((px) => {
-    addBox(g, 4.8, 1.5, 19.6, P.concrete, px, 10.6, 0);
-    [-6.8, 6.8].forEach((pz) => {
-      addCyl(g, 3.8, 4.3, 0.55, P.foam, px, 0.95, pz, 10);
-      addCyl(g, 2.1, 2.5, 9.4, P.concreteDark, px, 5.1, pz, 10);
-      addCyl(g, 2.6, 2.6, 0.95, P.gold, px, 10.1, pz, 10);
-    });
-  });
-  for (let x = -48; x <= 48; x += 12) {
-    addBox(g, 0.32, 1.9, 0.32, P.steel, x, 15.6, 11.2);
-    addBox(g, 0.32, 1.9, 0.32, P.steel, x, 15.6, -11.2);
-  }
-  const foam1 = addBox(g, 3.4, 0.22, 17, P.foam, -10, 0.95, -18);
-  const foam2 = addBox(g, 3.0, 0.22, 15, P.foam, 11, 0.95, 16);
-  anims.push((t) => { foam1.position.z = ((t * 9 + 10) % 74) - 37; foam2.position.z = ((t * 8 + 46) % 74) - 37; });
-  for (let x = -46; x <= 46; x += 14) addBox(g, 6.8, 0.16, 0.72, P.yellow, x, 14.2, 0);
-
-  if (isCap) {
-    const archGeo = getBridgeArchGeo(P);
-    [-10.8, 10.8].forEach((az) => {
-      const arch = new THREE.Mesh(archGeo, P.steelGreen);
-      arch.position.z = az;
-      g.add(arch);
-      for (let i = -6; i <= 6; i += 2) {
-        const yTop = 37.2 - i * i * 0.34;
-        addCyl(g, 0.24, 0.24, yTop - 14.5, P.white, i * 5.2, 14.5 + (yTop - 14.5) / 2, az, 6);
-        addCyl(g, 0.52, 0.52, 0.9, P.gold, i * 5.2, 14.9, az, 6);
-      }
-    });
-    [-20.8, -10.4, 0, 10.4, 20.8].forEach((cx) => {
-      const i = cx / 5.2;
-      addCyl(g, 0.48, 0.48, 21.6, P.steelLight, cx, 37.2 - i * i * 0.34 - 0.7, 0, 6, Math.PI / 2);
-    });
-    [-50, 50].forEach((px) => {
-      addCyl(g, 0.48, 0.58, 10.8, P.steel, px, 19.4, 10.6, 6);
-      addCyl(g, 0.48, 0.58, 10.8, P.steel, px, 19.4, -10.6, 6);
-      addBox(g, 0.95, 3.6, 15.2, P.bridgeSign, px, 23.5, 0);
-    });
-  } else {
-    [-10.8, 10.8].forEach((tz) => {
-      addBox(g, 94, 1.15, 1.05, P.steelGreen, 0, 25.8, tz);
-      addBox(g, 94, 0.95, 1.05, P.steelGreen, 0, 15.2, tz);
-      for (let x = -42; x <= 42; x += 12) {
-        addBox(g, 0.95, 10.8, 0.95, P.steel, x, 20.5, tz);
-        if (x < 42) {
-          addCyl(g, 0.34, 0.34, 15.6, P.steelLight, x + 6, 20.5, tz, 6, 0, 0.78);
-          addCyl(g, 0.34, 0.34, 15.6, P.steelLight, x + 6, 20.5, tz, 6, 0, -0.78);
-        }
-      }
-    });
-    for (let x = -36; x <= 36; x += 18) {
-      addBox(g, 0.85, 0.85, 21.8, P.steelLight, x, 25.8, 0);
-    }
-  }
-
-  [-36, 0, 36].forEach((x) => { addLamp(g, P, x, 15.0, 10.3, 1); addLamp(g, P, x, 15.0, -10.3, -1); });
-  [-48, 48].forEach((x) => addPalmTree(g, P, x, 2.4, 24, 0.95, anims));
-  addPerson(g, P, -14, 15.1, 9.6, 0xe09f3e, true);
-  addPerson(g, P, 18, 15.1, -9.6, 0x38bdf8);
-  const bus = addSculptedVehicle(g, P, -20, 14.1, 4.1, true, 0x1f5216, 1);
-  const car1 = addSculptedVehicle(g, P, 24, 14.1, 4.1, false, 0xe09f3e, 1);
-  const car2 = addSculptedVehicle(g, P, 10, 14.1, -4.1, false, 0xdc2626, -1);
-  anims.push((t) => {
-    bus.position.x = ((t * 7 + 30) % 92) - 46;
-    car1.position.x = ((t * 10 + 75) % 92) - 46;
-    car2.position.x = 46 - ((t * 9 + 20) % 92);
-  });
-  return g;
 }
 
 function addStructureNameplate(g, o) {
@@ -177,20 +143,90 @@ function addStructureNameplate(g, o) {
   g.add(sp);
 }
 
+// ---------- Fusión de geometría estática ----------
+
+const snap = (o) => [o.position.x, o.position.y, o.position.z, o.rotation.x, o.rotation.y, o.rotation.z, o.scale.x, o.scale.y, o.scale.z, o.visible ? 1 : 0];
+
+/** Detecta los nodos que mueven las animaciones: se ejecutan en varios instantes y se comparan transformaciones. */
+function findDynamic(root, anims) {
+  const nodes = [];
+  root.traverse((n) => nodes.push(n));
+  const base = nodes.map(snap);
+  const dyn = new Set();
+  [0.37, 1.9, 4.3].forEach((t) => {
+    anims.forEach((fn) => fn(t));
+    nodes.forEach((n, i) => {
+      const cur = snap(n);
+      if (cur.some((v, k) => Math.abs(v - base[i][k]) > 1e-6)) dyn.add(n);
+    });
+  });
+  return dyn;
+}
+
+/** Une geometrías no indexadas con los mismos atributos. */
+function mergeGeos(geos) {
+  const out = new THREE.BufferGeometry();
+  Object.keys(geos[0].attributes).forEach((name) => {
+    const itemSize = geos[0].attributes[name].itemSize;
+    let len = 0;
+    geos.forEach((g) => { len += g.attributes[name].array.length; });
+    const arr = new Float32Array(len);
+    let off = 0;
+    geos.forEach((g) => { arr.set(g.attributes[name].array, off); off += g.attributes[name].array.length; });
+    out.setAttribute(name, new THREE.BufferAttribute(arr, itemSize));
+  });
+  return out;
+}
+
+/**
+ * Fusiona por material todas las mallas que no se animan (las que cuelgan de un nodo dinámico quedan intactas).
+ * Reduce cientos de mallas a unas pocas decenas por obra.
+ */
+function bakeStatic(root, anims) {
+  const dyn = findDynamic(root, anims);
+  const underDyn = (n) => { for (let p = n; p && p !== root; p = p.parent) if (dyn.has(p)) return true; return false; };
+  root.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(root.matrixWorld).invert();
+  const buckets = new Map();
+  const victims = [];
+  root.traverse((n) => {
+    if (!n.isMesh || underDyn(n) || Array.isArray(n.material)) return;
+    const m = new THREE.Matrix4().multiplyMatrices(inv, n.matrixWorld);
+    // Las escalas negativas invierten el orden de los triángulos: se dejan sin fusionar.
+    if (m.determinant() < 0) return;
+    const geo = n.geometry;
+    const attrs = Object.keys(geo.attributes).sort().join(',');
+    const key = `${n.material.uuid}|${attrs}|${n.renderOrder}`;
+    const g2 = (geo.index ? geo.toNonIndexed() : geo.clone()).applyMatrix4(m);
+    if (!buckets.has(key)) buckets.set(key, { mat: n.material, order: n.renderOrder, geos: [] });
+    buckets.get(key).geos.push(g2);
+    victims.push(n);
+  });
+  victims.forEach((n) => n.parent.remove(n));
+  buckets.forEach(({ mat, order, geos }) => {
+    const merged = geos.length === 1 ? geos[0] : mergeGeos(geos);
+    if (merged !== geos[0]) geos.forEach((g2) => g2.dispose());
+    merged.computeBoundingSphere();
+    const mesh = new THREE.Mesh(merged, mat);
+    mesh.renderOrder = order;
+    mesh.name = 'baked';
+    root.add(mesh);
+  });
+}
+
 export function buildThreeObra(o, P, anims) {
   const kind = getKind(o);
-  let g;
-  if (kind === 'puente') g = buildPuente(o, P, anims);
-  else if (kind === 'estadio') g = buildEstadio(o, P, anims);
-  else if (kind === 'barrera') g = buildBarrera(o, P, anims);
-  else if (kind === 'defensa') g = buildDefensa(o, P, anims);
-  else if (kind === 'muro') g = buildMuro(o, P, anims);
-  else if (kind === 'escalera') g = buildEscalera(o, P, anims);
-  else if (kind === 'parque') g = buildParque(o, P, anims);
-  else if (kind === 'planta') g = buildPlanta(o, P, anims);
-  else if (kind === 'educacion') g = buildEducacion(o, P, anims);
-  else if (kind === 'seguridad') g = buildSeguridad(o, P, anims);
-  else g = buildVial(o, P, anims);
+  const modelo = o.modelo3d || MODELOS_POR_OBRA[o.id];
+  const builder = MODELOS[modelo] || POR_TIPO[kind] || POR_TIPO.vial;
+  const localAnims = [];
+  const g = builder(o, P, localAnims);
+  bakeStatic(g, localAnims);
+  localAnims.forEach((fn) => anims.push(fn));
   addStructureNameplate(g, o);
   return g;
+}
+
+/** Libera las geometrías propias de una maqueta (las fusionadas no se comparten entre obras). */
+export function disposeThreeObra(group) {
+  group.traverse((n) => { if (n.isMesh && n.name === 'baked') n.geometry.dispose(); });
 }

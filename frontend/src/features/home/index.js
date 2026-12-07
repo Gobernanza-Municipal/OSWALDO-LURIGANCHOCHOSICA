@@ -1,4 +1,4 @@
-import { hydrateIcons, initNav, initNewsletter, observeReveals, initCounters, initMediaModal, initManifesto, initMagnets } from '../../core/index.js?v=20261126r';
+import { hydrateIcons, initNav, initNewsletter, observeReveals, initCounters, initMediaModal, initManifesto, initMagnets } from '../../core/index.js?v=20261207a';
 import { initComparador } from './comparador.js?v=20261126r';
 import { initReelsPhone } from './multimedia.js?v=20261126r';
 import { initEnPantalla } from './enPantalla.js?v=20261126r';

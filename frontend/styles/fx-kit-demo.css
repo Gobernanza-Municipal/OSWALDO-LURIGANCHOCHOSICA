@@ -1,0 +1,76 @@
+/* Página interna fx-kit.html (catálogo del FX Kit). No se carga en el sitio público. */
+.fxk-body {
+  margin: 0;
+  font-family: 'Poppins', system-ui, sans-serif;
+  color: #1B2E17;
+  background: #F4FAEC;
+}
+.fxk-wrap { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+.fxk-head { background: #1F5216; color: #F4FAEC; padding: 36px 0 24px; }
+.fxk-eyebrow { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #97D13F; }
+.fxk-head h1 { margin: 6px 0 8px; color: #ffffff; font-size: clamp(28px, 4vw, 40px); font-weight: 800; }
+.fxk-head h1 span { font-size: .5em; font-weight: 600; color: #A4DC4A; }
+.fxk-lead { margin: 0 0 16px; max-width: 760px; line-height: 1.55; color: #dcecd2; }
+.fxk-usage {
+  margin: 0 0 18px; padding: 14px 16px; overflow-x: auto;
+  background: rgba(0, 0, 0, .28); border-radius: 12px;
+  font-size: 12.5px; line-height: 1.6; color: #e8f5df;
+}
+.fxk-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.fxk-controls input, .fxk-controls select {
+  font: inherit; font-size: 14px; padding: 10px 14px; border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .25); background: #fff; color: #1B2E17;
+}
+.fxk-controls input { flex: 1 1 260px; }
+.fxk-count { font-size: 13px; color: #cfe3c2; }
+
+.fxk-group { padding: 28px 0 8px; }
+.fxk-group h2 { margin: 0 0 14px; font-size: 20px; font-weight: 800; color: #1F5216; }
+.fxk-group h2 small { font-size: 12px; font-weight: 600; color: #4D614A; }
+.fxk-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
+.fxk-card {
+  display: flex; flex-direction: column; background: #fff; border-radius: 16px;
+  box-shadow: 0 4px 22px -4px rgba(31, 82, 22, .09); overflow: hidden;
+}
+.fxk-stage {
+  position: relative; display: grid; place-items: center; min-height: 170px; padding: 18px;
+  background: radial-gradient(circle at 50% 40%, #ffffff, #eef6e4);
+}
+.fxk-meta { padding: 12px 14px 4px; flex: 1; }
+.fxk-meta h3 { margin: 0; font-size: 14px; font-weight: 700; }
+.fxk-meta code { display: inline-block; margin-top: 4px; font-size: 11.5px; color: #2E741E; word-break: break-all; }
+.fxk-meta p { margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: #4D614A; }
+.fxk-actions { display: flex; gap: 8px; padding: 10px 14px 14px; }
+.fxk-actions button {
+  flex: 1; font: inherit; font-size: 12px; font-weight: 600; cursor: pointer;
+  padding: 8px 10px; border-radius: 9px; border: 1px solid #cfe3c2; background: #F4FAEC; color: #1F5216;
+}
+.fxk-actions button:hover { background: #e4f2d6; }
+.fxk-actions button:focus-visible, .fxk-sample:focus-visible { outline: 2px solid #6AB023; outline-offset: 2px; }
+
+/* Muestras */
+.fxk-btn {
+  font: inherit; font-size: 15px; font-weight: 700; cursor: pointer;
+  padding: 12px 24px; border: 0; border-radius: 999px; background: #2E741E; color: #fff;
+}
+.fxk-text { font-size: 22px; font-weight: 800; color: #1F5216; text-align: center; }
+.fxk-img { display: block; width: 220px; height: 140px; object-fit: cover; border-radius: 14px; }
+.fxk-tile {
+  display: flex; flex-direction: column; gap: 2px; width: 190px; padding: 18px;
+  border-radius: 16px; background: #F4FAEC; border: 1px solid #cfe3c2;
+}
+.fxk-tile b { font-size: 22px; color: #1F5216; }
+.fxk-tile span { font-size: 12.5px; color: #4D614A; }
+.fxk-panel {
+  display: grid; place-items: center; width: 100%; height: 140px;
+  border-radius: 14px; background: #1F5216; color: #F4FAEC; font-size: 15px;
+}
+.fxk-panel b { position: relative; z-index: 1; }
+
+.fxk-empty { padding: 40px 0; text-align: center; color: #4D614A; }
+.fxk-toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translate(-50%, 20px); opacity: 0;
+  padding: 10px 16px; border-radius: 10px; background: #1B2E17; color: #fff; font-size: 13px;
+  transition: opacity .2s ease, transform .2s ease; pointer-events: none;
+}
+.fxk-toast.is-on { opacity: 1; transform: translate(-50%, 0); }

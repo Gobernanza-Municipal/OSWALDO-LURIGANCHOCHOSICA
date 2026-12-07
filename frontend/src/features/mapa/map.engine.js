@@ -139,7 +139,7 @@ export function createMapEngine({ onSelectObra, onSelectSector, onSelectTopo, is
       let hasThree = false;
       try { hasThree = Boolean(await loadThree()); } catch { hasThree = false; }
       if (hasThree) {
-        const { createThreeObrasLayer } = await import('./map.three.layer.js?v=20261202c');
+        const { createThreeObrasLayer } = await import('./map.three.layer.js?v=20261207a');
         if (!threeLayer) threeLayer = createThreeObrasLayer(currentItems, { topoVisible: showTopo, ambientVisible: showAmbient });
         if (!map.getLayer('obras-three-pbr')) map.addLayer(threeLayer);
         threeLayer.setNamesVisible(showNames);
@@ -201,6 +201,28 @@ export function createMapEngine({ onSelectObra, onSelectSector, onSelectTopo, is
     });
   };
 
+  // Zona del mapa visible en pantalla: recorta el contenedor con la ventana y con las barras fijas
+  // superiores (header sticky y pestañas Lista/Mapa en móvil). Si el mapa está fuera de vista,
+  // primero desplaza la página para que su borde superior quede justo bajo esas barras.
+  const stickyTop = () => {
+    let bottom = 0;
+    document.querySelectorAll('#site-header, .sticky').forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.height && r.top <= 1 + bottom && r.bottom > bottom && getComputedStyle(el).position === 'sticky') bottom = r.bottom;
+    });
+    return bottom;
+  };
+  const visibleMapBox = () => {
+    let top = stickyTop();
+    let c = map.getContainer().getBoundingClientRect();
+    if (c.top < top - 1 || (c.top > top + 1 && c.bottom > innerHeight)) {
+      window.scrollBy({ top: c.top - top, behavior: 'instant' });
+      top = stickyTop();
+      c = map.getContainer().getBoundingClientRect();
+    }
+    return { left: Math.max(c.left, 0), right: Math.min(c.right, innerWidth), top: Math.max(c.top, top), bottom: Math.min(c.bottom, innerHeight) };
+  };
+
   const stopOrbit = () => { if (orbitRaf) { cancelAnimationFrame(orbitRaf); orbitRaf = null; } };
   const set3D = async (next) => {
     stopOrbit();
@@ -255,20 +277,18 @@ export function createMapEngine({ onSelectObra, onSelectSector, onSelectTopo, is
       if (activePopup) activePopup.remove();
       const popup = new maplibregl.Popup({ offset: 68, maxWidth: '310px', closeOnClick: false }).setLngLat([o.lng, o.lat]).setHTML(popupHtml(o)).addTo(map);
       activePopup = popup;
-      // La ficha nunca debe quedar cortada: limita su alto al del mapa (con scroll interno)
-      // y desplaza el mapa lo justo para que entre completa en pantalla.
+      // La ficha nunca debe quedar cortada (ventana al 50 %, 100 % o móvil): se mide la zona del
+      // mapa que de verdad se ve (dentro de la ventana y bajo el header/pestañas fijos), se limita
+      // el alto de la ficha a esa zona (con scroll interno) y se centra la ficha en ella.
       const content = popup.getElement()?.querySelector('.maplibregl-popup-content');
-      if (content) content.style.maxHeight = `${Math.max(220, map.getContainer().clientHeight - 110)}px`;
+      const view = visibleMapBox();
+      if (content) content.style.maxHeight = `${Math.max(160, Math.round(view.bottom - view.top - 32))}px`;
       const fit = () => {
         if (activePopup !== popup || !popup.getElement()) return;
-        const c = map.getContainer().getBoundingClientRect();
-        const r = popup.getElement().getBoundingClientRect();
-        const m = 12;
-        let dy = 0, dx = 0;
-        if (r.top < c.top + m) dy = r.top - (c.top + m);
-        else if (r.bottom > c.bottom - m) dy = r.bottom - (c.bottom - m);
-        if (r.left < c.left + m) dx = r.left - (c.left + m);
-        else if (r.right > c.right - m) dx = r.right - (c.right - m);
+        const v = visibleMapBox();
+        const r = (content || popup.getElement()).getBoundingClientRect();
+        const dx = (r.left + r.width / 2) - (v.left + v.right) / 2;
+        const dy = (r.top + r.height / 2) - (v.top + v.bottom) / 2;
         if (Math.abs(dx) > 1 || Math.abs(dy) > 1) map.panBy([dx, dy], { duration: 350 });
       };
       if (map.isMoving()) map.once('moveend', () => requestAnimationFrame(fit));

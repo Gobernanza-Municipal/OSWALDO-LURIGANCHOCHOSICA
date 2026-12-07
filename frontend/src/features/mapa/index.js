@@ -2,8 +2,8 @@ import { esc, norm, fmtM, debounce, throttle } from '/shared/index.js';
 import { hydrateIcons, initNav, initNewsletter, reduceMotion, animateMultiNumbers, observeReveals } from '../../core/index.js?v=20261126e';
 import { MAP_CATS, MAP_OBRAS } from './map.data.js?v=20261202a';
 import { getSectoresList, fmtDevengado } from './map.sectores.js?v=20261127d';
-import { createMapEngine } from './map.engine.js?v=20261202c';
-import { initVrModal } from './map.vrModal.js?v=20261202a';
+import { createMapEngine } from './map.engine.js?v=20261207c';
+import { initVrModal } from './map.vrModal.js?v=20261207a';
 import { initCoordPicker } from './map.coords.js?v=20261126e';
 
 initNav();
@@ -20,7 +20,6 @@ const list = document.getElementById('list');
 const count = document.getElementById('count');
 const empty = document.getElementById('empty');
 const zoneBanner = document.getElementById('zone-banner');
-const topoBar = document.getElementById('topo-bar');
 
 let coordPicker = { isActive: () => false };
 
@@ -44,7 +43,7 @@ const renderZoneBanner = () => {
   });
 };
 
-const btn3d = document.getElementById('btn-3d'), btn2d = document.getElementById('btn-2d'), btnTopo = document.getElementById('btn-topo');
+const btn3d = document.getElementById('btn-3d'), btn2d = document.getElementById('btn-2d');
 const togglePill = (b, on) => {
   if (!b) return;
   b.setAttribute('aria-pressed', String(on));
@@ -67,8 +66,6 @@ const engine = createMapEngine({
   onSelectTopo: async (tileId) => {
     await engine.flyToTopo(tileId);
     syncDimBtns(true);
-    togglePill(btnTopo, true);
-    topoBar?.classList.remove('hidden');
   },
   isCoordMode: () => coordPicker.isActive()
 });
@@ -89,8 +86,6 @@ const renderChips = () => {
   fEje.innerHTML = vistaChips + ejeChips;
 };
 
-document.getElementById('legend').innerHTML = '<p class="mb-1.5 font-semibold text-bosque">201 obras · S/ 119,28 M devengado</p><p class="mb-2 text-[11px] text-muted">Obras Públicas al 17/11/2026</p>' +
-  Object.values(MAP_CATS).map((c) => `<p class="flex items-center gap-2 py-0.5 text-ink"><span class="h-3 w-3 shrink-0 rounded-full" style="background:${c.color}"></span>${esc(c.titulo)}</p>`).join('');
 
 const filtered = () => {
   const q = norm(state.q.trim());
@@ -173,38 +168,11 @@ btn3d?.addEventListener('click', async () => {
   try {
     const on = await engine.set3D(true);
     syncDimBtns(on);
-    if (on) topoBar?.classList.remove('hidden');
   }
   finally { btn3d.textContent = orig; btn3d.disabled = false; }
 });
 btn2d?.addEventListener('click', async () => {
   syncDimBtns(await engine.set3D(false));
-  topoBar?.classList.add('hidden');
-});
-
-btnTopo?.addEventListener('click', async () => {
-  btnTopo.disabled = true;
-  try {
-    const wasHidden = topoBar?.classList.contains('hidden');
-    if (wasHidden) {
-      await engine.flyToTopo();
-      syncDimBtns(true);
-      togglePill(btnTopo, true);
-      topoBar?.classList.remove('hidden');
-    } else {
-      const on = await engine.toggleTopo();
-      togglePill(btnTopo, on);
-      topoBar?.classList.toggle('hidden', !on);
-    }
-  } finally { btnTopo.disabled = false; }
-});
-
-topoBar?.addEventListener('click', async (e) => {
-  const b = e.target.closest('[data-topo-id]');
-  if (!b) return;
-  const tid = b.dataset.topoId === 'all' ? null : b.dataset.topoId;
-  await engine.flyToTopo(tid);
-  syncDimBtns(true);
 });
 
 document.getElementById('btn-trazado')?.addEventListener('click', (e) => {
@@ -269,3 +237,22 @@ observeReveals(document);
 window.addEventListener('resize', throttle(() => engine.map.resize(), 150));
 initNewsletter();
 hydrateIcons();
+
+/* Panel izquierdo plegable (escritorio) */
+(() => {
+  const app = document.getElementById('map-app');
+  const btnHide = document.getElementById('panel-toggle');
+  const btnShow = document.getElementById('panel-open');
+  if (!app || !btnHide || !btnShow) return;
+  const set = (collapsed) => {
+    app.classList.toggle('is-collapsed', collapsed);
+    btnHide.setAttribute('aria-expanded', String(!collapsed));
+    try { localStorage.setItem('mapa-panel-collapsed', collapsed ? '1' : '0'); } catch {}
+    const t0 = performance.now();
+    const tick = () => { engine.map.resize(); if (performance.now() - t0 < 400) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  };
+  btnHide.addEventListener('click', () => set(true));
+  btnShow.addEventListener('click', () => set(false));
+  try { if (localStorage.getItem('mapa-panel-collapsed') === '1') set(true); } catch {}
+})();

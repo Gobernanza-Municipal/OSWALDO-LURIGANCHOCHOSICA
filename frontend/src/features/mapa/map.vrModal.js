@@ -52,9 +52,9 @@ export function initVrModal() {
   const start360 = async (o) => {
     if (!canvasWrap) return;
     try { await loadThree(); } catch { return; }
-    const [{ createPalette }, { buildThreeObra }] = await Promise.all([
+    const [{ createPalette }, { buildThreeObra, disposeThreeObra }] = await Promise.all([
       import('./map.three.parts.js?v=20261202a'),
-      import('./map.three.obras.js?v=20261202a')
+      import('./map.three.obras.js?v=20261207b')
     ]);
     if (viewMode !== '360' || currentObra?.id !== o.id) return;
     const canvas = document.getElementById('vr-canvas-3d');
@@ -75,7 +75,7 @@ export function initVrModal() {
       palette = createPalette();
     }
     renderer.setSize(w, h, false);
-    if (currentGroup) scene.remove(currentGroup);
+    if (currentGroup) { scene.remove(currentGroup); disposeThreeObra(currentGroup); }
     anims = [];
     currentGroup = buildThreeObra(o, palette, anims);
     scene.add(currentGroup);

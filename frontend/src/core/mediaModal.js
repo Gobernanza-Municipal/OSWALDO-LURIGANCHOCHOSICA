@@ -32,6 +32,29 @@ function resolveEmbed(url) {
   return null;
 }
 
+/* Reproduce el video dentro de la misma tarjeta (sin modal ni salir a la red social).
+   Prioriza un archivo local (data-video); si no existe, usa el reproductor embebido
+   sin descripción, música ni videos relacionados. */
+function playInline(el) {
+  const local = el.dataset.video;
+  const info = local ? { src: local, isVideoFile: true } : resolveEmbed(el.dataset.url);
+  if (!info) return false;
+  const t = el.dataset.title || 'Video';
+  const wrap = document.createElement('div');
+  wrap.className = el.className.replace(/\bgroup\b|\btext-left\b/g, '').trim() + ' bg-black';
+  if (info.isVideoFile) {
+    wrap.innerHTML = `<video class="absolute inset-0 h-full w-full object-cover bg-black" src="${esc(info.src)}" poster="${esc(el.querySelector('img')?.getAttribute('src') || '')}" controls autoplay playsinline aria-label="${esc(t)}"></video>`;
+  } else {
+    let src = info.src;
+    if (src.includes('tiktok.com/player/')) {
+      src += (src.includes('?') ? '&' : '?') + 'music_info=0&description=0&rel=0&native_context_menu=0&closed_caption=0';
+    }
+    wrap.innerHTML = `<iframe class="absolute inset-0 h-full w-full" src="${esc(src)}" title="${esc(t)}" allow="autoplay; fullscreen; picture-in-picture; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>`;
+  }
+  el.replaceWith(wrap);
+  return true;
+}
+
 export function initMediaModal() {
   const dlg = document.getElementById('media-modal');
   const body = document.getElementById('modal-body');
@@ -61,7 +84,9 @@ export function initMediaModal() {
   document.getElementById('modal-close')?.addEventListener('click', close);
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-media]');
-    if (b) open(b.dataset.title, b.dataset.url);
+    if (!b) return;
+    if (b.hasAttribute('data-inline') && playInline(b)) return;
+    open(b.dataset.title, b.dataset.url);
   });
 
   return { open, close };
